@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SU Planner Admin – Overall schedule</title>
   <meta name="description" content="Every block plan put together: all classes and their times in one Fall and one Spring week.">
-  <link rel="stylesheet" href="css/admin.css?v=202612092057">
-  <link rel="stylesheet" href="css/overall.css?v=202612092057">
+  <link rel="stylesheet" href="css/admin.css?v=202612092146">
+  <link rel="stylesheet" href="css/overall.css?v=202612092146">
 </head>
 <body>
   <header class="topbar">
@@ -26,7 +26,9 @@
     <section class="page-head">
       <h2>Overall schedule</h2>
       <p>All block plans put together: every class and its times in one week, for Fall or Spring. Each class shows the program semesters that use it.
-        A class placed at different times in two block plans is marked, because one class can only have one time.</p>
+        A class placed at different times in two block plans is marked, because one class can only have one time.
+        Required and core courses open every Fall and Spring at the same time: a class placed only in the other term's plans is shown again (dashed).
+        First-year courses and HUM 2xx / SPS 3xx keep SU's own timetable.</p>
     </section>
 
     <div id="tiles" class="tiles"></div>
@@ -36,6 +38,7 @@
       <div id="view" class="seg" role="group" aria-label="View"></div>
       <select id="prog" aria-label="Program"></select>
       <label class="check"><input type="checkbox" id="slots"> Show elective placeholders</label>
+      <label class="check"><input type="checkbox" id="mirror"> Show courses opened again from the other term</label>
       <input id="q" type="search" placeholder="Find a course, e.g. IE 305" aria-label="Find a course">
     </div>
     <div class="legend-row" id="legend"></div>
@@ -45,13 +48,13 @@
     <p class="note">Built from the Block plans tab: the saved file plus this browser's edits there.</p>
   </main>
 
-  <script src="data/courses.js?v=202612092057"></script>
-  <script src="data/schedule-202602.js?v=202612092057"></script>
-  <script src="data/requirements.js?v=202612092057"></script>
-  <script src="data/block-plans.js?v=202612092057"></script>
-  <script src="js/programs.js?v=202612092057"></script>
-  <script src="js/shared.js?v=202612092057"></script>
-  <script src="js/common.js?v=202612092057"></script>
-  <script src="js/overall.js?v=202612092057"></script>
+  <script src="data/courses.js?v=202612092146"></script>
+  <script src="data/schedule-202602.js?v=202612092146"></script>
+  <script src="data/requirements.js?v=202612092146"></script>
+  <script src="data/block-plans.js?v=202612092146"></script>
+  <script src="js/programs.js?v=202612092146"></script>
+  <script src="js/shared.js?v=202612092146"></script>
+  <script src="js/common.js?v=202612092146"></script>
+  <script src="js/overall.js?v=202612092146"></script>
 </body>
 </html>

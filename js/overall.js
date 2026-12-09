@@ -47,13 +47,31 @@
       }));
     }
     // a class's times: the union; "split" when cohorts disagree
+    const timesOf = (slots) => [...slots].sort((a, b) => a - b).join(',');
     for (const m of Object.values(out)) for (const c of m.values()) {
-      const sets = [...c.uses.values()].map((u) => [...u.slots].sort((a, b) => a - b).join(','));
+      const sets = [...c.uses.values()].map((u) => timesOf(u.slots));
       c.split = new Set(sets).size > 1;
       c.slots = new Set([...c.uses.values()].flatMap((u) => [...u.slots]));
     }
+    // Required and core courses open every term at the same time: a class placed only in one
+    // term is opened again in the other (for students out of step). First-year courses and
+    // HUM 2xx / SPS 3xx keep SU's own timetable, so they are not copied.
+    const own = { fall: new Map(out.fall), spring: new Map(out.spring) };
+    const copyable = (c) => !c.other && !SU_TIMES.test(c.code) && [...c.uses.values()].every((u) => u.sem >= 2);
+    for (const [term, other] of [['fall', 'spring'], ['spring', 'fall']]) {
+      for (const [k, c] of own[term]) {
+        if (!copyable(c)) continue;
+        const there = own[other].get(k);
+        if (there) {                       // in both terms: must be the same hours
+          if (timesOf(there.slots) !== timesOf(c.slots)) { c.split = true; c.termSplit = true; }
+          continue;
+        }
+        out[other].set(k, { ...c, mirror: true, split: false });
+      }
+    }
     return out;
   }
+  const SU_TIMES = /^(HUM 2\d\d|SPS 3\d\d)/;
   const ALL = build();
 
   const state = {
@@ -61,6 +79,7 @@
     view: A.remember('ov-view', 'grid'),
     prog: A.remember('ov-prog', 'all'),
     slots: A.remember('ov-slots', false),
+    mirror: A.remember('ov-mirror', true),
     q: '',
   };
   const progs = [...new Set(Object.keys(PLANS).map((k) => k.split('|')[0]))].sort();
@@ -73,6 +92,7 @@
   $('prog').innerHTML = `<option value="all">All programs</option>${progs.map((p) => `<option value="${esc(p)}">${esc(p.toUpperCase())} – ${esc(A.programName(p))}</option>`).join('')}`;
   $('prog').value = state.prog;
   $('slots').checked = state.slots;
+  $('mirror').checked = state.mirror;
 
   const timetableFor = (term) => (term === 'spring' ? Object.values(window.SU_SCHEDULES || {}).find((d) => d?.term?.endsWith('02')) : window.COURSE_DATA);
   const nameOf = (code) => {
@@ -85,6 +105,7 @@
     const q = state.q.trim().toUpperCase().replace(/\s+/g, ' ');
     return [...ALL[state.term].values()].filter((c) => {
       if (c.other && !state.slots) return false;
+      if (c.mirror && !state.mirror) return false;
       if (state.prog !== 'all' && ![...c.uses.values()].some((u) => u.prog === state.prog)) return false;
       if (q && !c.code.includes(q) && !nameOf(c.code).toUpperCase().includes(q)) return false;
       return true;
@@ -99,14 +120,16 @@
     const courses = new Set(real.map((c) => c.code));
     const hours = real.reduce((t, c) => t + c.slots.size, 0);
     const split = real.filter((c) => c.split).length;
+    const again = new Set(real.filter((c) => c.mirror).map((c) => c.code)).size;
     let busiest = 0;
     for (let s = 0; s < 5 * ROWS; s++) busiest = Math.max(busiest, real.filter((c) => c.slots.has(s)).length);
     $('tiles').innerHTML = [
       [courses.size, 'courses'],
       [`${hours} h`, 'class hours a week (lectures, recitations, labs)'],
       [busiest, 'classes at the busiest hour'],
+      [again, `courses opened again from ${state.term === 'fall' ? 'Spring' : 'Fall'} (same time)`],
       [split, 'classes with different times in two plans'],
-    ].map(([b, t], i) => `<div class="tile"><b${i === 3 && split ? ' class="bad-num"' : ''}>${esc(String(b))}</b><span>${esc(t)}</span></div>`).join('');
+    ].map(([b, t], i) => `<div class="tile"><b${i === 4 && split ? ' class="bad-num"' : ''}>${esc(String(b))}</b><span>${esc(t)}</span></div>`).join('');
   }
 
   function renderGrid(list) {
@@ -121,7 +144,8 @@
         if (!here.length && prayer) h += '<span class="muted small">prayer</span>';
         for (const c of here) {
           const who = cohortsOf(c).filter((k) => c.uses.get(k).slots.has(slot));
-          h += `<div class="ov-chip y${minYear(c)}${c.other ? ' slot' : ''}${c.split ? ' split' : ''}" title="${esc(`${label(c)} ${nameOf(c.code)} · ${who.join(', ')}`)}">`
+          const again = c.mirror ? ` · opened again: placed for ${who.join(', ')}, same time as in ${state.term === 'fall' ? 'Spring' : 'Fall'}` : ` · ${who.join(', ')}`;
+          h += `<div class="ov-chip y${minYear(c)}${c.other ? ' slot' : ''}${c.mirror ? ' mirror' : ''}${c.split ? ' split' : ''}" title="${esc(`${label(c)} ${nameOf(c.code)}${again}`)}">`
             + `<b>${esc(label(c))}</b> <span>${esc(who.join(' · '))}</span></div>`;
         }
         h += '</td>';
@@ -140,7 +164,7 @@
         : esc(A.slotsLabel([...c.slots].map((s) => Math.floor(s / ROWS) * A.ROWS + (s % ROWS))));
       h += `<tr><td class="nowrap"><b>${esc(c.code)}</b></td><td>${esc(c.sec || '–')}</td><td>${esc(nameOf(c.code))}</td><td>${esc(TYPE[c.type] || c.type)}</td>`
         + `<td>${times}</td><td>${cohortsOf(c).map((k) => `<span class="badge plain">${esc(k)}</span>`).join(' ')}</td>`
-        + `<td>${c.split ? '<span class="badge bad">Different times</span>' : ''}</td></tr>`;
+        + `<td>${c.split ? `<span class="badge bad">${c.termSplit ? 'Different times in Fall and Spring' : 'Different times'}</span>` : ''}${c.mirror ? '<span class="badge plain">Opened again</span>' : ''}</td></tr>`;
     }
     $('out').innerHTML = h + '</tbody></table></div>' + (rows.length ? '' : '<p class="muted">No classes.</p>');
   }
@@ -149,6 +173,7 @@
     seg($('term'), [['fall', 'Fall'], ['spring', 'Spring']], state.term, (v) => { state.term = v; A.save('ov-term', v); render(); });
     seg($('view'), [['grid', 'Week grid'], ['list', 'Course list']], state.view, (v) => { state.view = v; A.save('ov-view', v); render(); });
     $('legend').innerHTML = [1, 2, 3, 4].map((y) => `<span class="ov-key y${y}">Year ${y}</span>`).join(' ')
+      + ' <span class="ov-key mirror">Opened again from the other term</span>'
       + ' <span class="ov-key split">Different times in two plans</span>';
     const list = visible();
     tiles(list);
@@ -157,6 +182,7 @@
 
   $('prog').addEventListener('change', () => { state.prog = $('prog').value; A.save('ov-prog', state.prog); render(); });
   $('slots').addEventListener('change', () => { state.slots = $('slots').checked; A.save('ov-slots', state.slots); render(); });
+  $('mirror').addEventListener('change', () => { state.mirror = $('mirror').checked; A.save('ov-mirror', state.mirror); render(); });
   $('q').addEventListener('input', () => { state.q = $('q').value; render(); });
   render();
 })();

@@ -18,6 +18,7 @@ table.ov-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .y3 { background: #fdf3e4; border-color: #d99a2b; }
 .y4 { background: #f5eefa; border-color: #9a6cc4; }
 .ov-chip.slot { background: #fff; border-style: dashed; color: var(--muted); }
+.ov-chip.mirror, .ov-key.mirror { border-style: dashed; opacity: .72; }
 .ov-chip.split, .ov-key.split { outline: 2px solid var(--bad); outline-offset: -2px; }
 .ov-key.split { background: var(--bad-bg); border-color: var(--bad); }
 .bad-num { color: var(--bad); }
