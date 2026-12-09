@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SU Planner Admin – Simulation</title>
+  <meta name="description" content="Student profiles run through the block plans: who fits, how many students each class gets, and the busiest hours.">
+  <link rel="stylesheet" href="css/admin.css?v=202612092153">
+  <link rel="stylesheet" href="css/simulation.css?v=202612092153">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand"><a href="bigrooms.html">SU<span class="bp"> Planner</span> <small>Admin</small></a></h1>
+    <nav class="page-tabs" aria-label="Pages">
+      <a href="bigrooms.html"><span class="long">Big rooms</span><span class="short">Big rooms</span></a>
+      <a href="currentschedule.html"><span class="long">Current schedule</span><span class="short">Current</span></a>
+      <a href="newschedule.html"><span class="long">New schedule</span><span class="short">New</span></a>
+      <a href="blocks.html"><span class="long">Block plans</span><span class="short">Blocks</span></a>
+      <a href="overall.html"><span class="long">Overall schedule</span><span class="short">Overall</span></a>
+      <a href="simulation.html" aria-current="page"><span class="long">Simulation</span><span class="short">Simulation</span></a>
+      <a href="others.html"><span class="long">Others</span><span class="short">Others</span></a>
+    </nav>
+    <a class="student-link" href="https://atamolla.github.io/su-planner/">Student site ↗</a>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h2>Simulation</h2>
+      <p>Add student profiles: program, year, double major, minors and how many students. Each student takes the required courses
+        of their semester (from the program's block plan) and their number of core electives. Required and core courses run in both
+        Fall and Spring at one time, so a core can come from any year's plan.</p>
+      <p class="small muted">How it counts: a profile's students are spread evenly over every clash-free choice of sections for their
+        required courses. Core picks are spread evenly over the core courses that fit around those weeks. A double major adds the second
+        program's required courses that its own plan puts in the same semester; each minor adds one of its required courses a term.
+        Area and free electives are not counted.</p>
+    </section>
+
+    <div id="tiles" class="tiles"></div>
+
+    <div class="controls">
+      <div id="term" class="seg" role="group" aria-label="Term"></div>
+      <button type="button" id="add" class="sim-btn">+ Add profile</button>
+      <button type="button" id="example" class="sim-btn ghost">Reset to example</button>
+    </div>
+
+    <h3 class="sim-h">Student profiles</h3>
+    <div id="profiles"></div>
+
+    <h3 class="sim-h">Students in class, hour by hour</h3>
+    <div id="heat"></div>
+
+    <h3 class="sim-h">Students per class</h3>
+    <div class="controls"><input id="q" type="search" placeholder="Find a course, e.g. IE 305" aria-label="Find a course"></div>
+    <div id="classes"></div>
+
+    <p class="note">Built from the Block plans tab: the saved file plus this browser's edits there. Profiles are kept in this browser.
+      Seats are SU's Fall 2026 quotas for the section with the same name; Spring quotas are not published yet.</p>
+  </main>
+
+  <script src="data/courses.js?v=202612092153"></script>
+  <script src="data/schedule-202602.js?v=202612092153"></script>
+  <script src="data/requirements.js?v=202612092153"></script>
+  <script src="data/block-plans.js?v=202612092153"></script>
+  <script src="data/quota.js?v=202612092153"></script>
+  <script src="js/programs.js?v=202612092153"></script>
+  <script src="js/shared.js?v=202612092153"></script>
+  <script src="js/common.js?v=202612092153"></script>
+  <script src="js/plan-core.js?v=202612092153"></script>
+  <script src="js/simulation.js?v=202612092153"></script>
+</body>
+</html>

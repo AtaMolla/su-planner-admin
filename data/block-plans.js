@@ -68,15 +68,15 @@ window.BLOCK_PLANS = {
     ]
   },
   "bio|4": {
-    "note": "BIO 301, BIO 332 (3 h labs) and ENS 210 on Mon/Wed. The two 3 h labs take Friday, so ENS 210's lab is on Thursday 16:40–18:30. BIO 301 and BIO 332 are only in SU's Spring timetable, so their hours are Spring's. 2 cores: BIO 423 (Mon/Wed) or BIO 407, BIO 363 (same time as Year 2), BIO 444 (Tue/Thu).",
+    "note": "BIO 301, BIO 332 (3 h labs) and ENS 210 on Mon/Wed. The two 3 h labs take Friday, so ENS 210's lab is on Thursday 16:40–18:30. BIO 301 and BIO 332 are only in SU's Spring timetable, so their hours are Spring's. 2 cores: BIO 423 (Mon/Wed) or BIO 407, BIO 363 (same time as Year 2), BIO 444 (Tue/Thu). More core electives placed here so every core course has a time and runs in both terms: BIO 304, BIO 308, BIO 415, BIO 452, BIO 468, NS 208. BIO 304, BIO 308, BIO 415, BIO 452, BIO 468, NS 208 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["BIO 301", "", "BIO 301", "", "BIO 301 L"],
-      ["BIO 301", "", "BIO 423", "BIO 407", "BIO 301 L"],
-      ["BIO 423", "BIO 407", "BIO 423", "BIO 407", "BIO 301 L"],
-      ["BIO 332", "BIO 363", "BIO 332", "BIO 363", "PRAYER"],
-      ["BIO 332", "BIO 363", "", "", "PRAYER"],
-      ["", "", "", "", "BIO 332 L"],
+      ["BIO 301", "BIO 304 / BIO 415", "BIO 301", "BIO 304 / BIO 415", "BIO 301 L"],
+      ["BIO 301", "BIO 304 / BIO 415", "BIO 423", "BIO 407 / BIO 452", "BIO 301 L"],
+      ["BIO 423", "BIO 407 / BIO 452", "BIO 423", "BIO 407 / BIO 452", "BIO 301 L"],
+      ["BIO 332", "BIO 363 / BIO 468", "BIO 332", "BIO 363 / BIO 468", "PRAYER"],
+      ["BIO 332", "BIO 363 / BIO 468", "", "BIO 308 / NS 208", "PRAYER"],
+      ["", "BIO 308 / NS 208", "", "BIO 308 / NS 208", "BIO 332 L"],
       ["ENS 210", "BIO 444", "ENS 210", "BIO 444", "BIO 332 L"],
       ["ENS 210", "BIO 444", "", "ENS 210 L", "BIO 332 L"],
       ["", "", "", "ENS 210 L", ""],
@@ -84,11 +84,11 @@ window.BLOCK_PLANS = {
     ]
   },
   "bio|5": {
-    "note": "NS 216 (no recitation) on Tue/Thu. SPS 303 keeps this year's SU times and discussion groups. 4 cores from 5, at the same times as Year 2: BIO 460, PHYS 412 (Mon/Wed), BIO 436, BIO 446, BIO 467 (Tue/Thu). BIO 310 is not an option here: its lab meets SPS 303.",
+    "note": "NS 216 (no recitation) on Tue/Thu. SPS 303 keeps this year's SU times and discussion groups. 4 cores from 5, at the same times as Year 2: BIO 460, PHYS 412 (Mon/Wed), BIO 436, BIO 446, BIO 467 (Tue/Thu). BIO 310 is not an option here: its lab meets SPS 303. More core electives placed here so every core course has a time and runs in both terms: MATH 202.",
     "grid": [
       ["", "", "", "", ""],
-      ["", "BIO 436", "", "BIO 436", ""],
-      ["", "BIO 436", "", "BIO 446", "SPS 303-A / SPS 303-B"],
+      ["MATH 202", "BIO 436", "MATH 202", "BIO 436", "MATH 202 R"],
+      ["MATH 202", "BIO 436", "", "BIO 446", "SPS 303-A / SPS 303-B"],
       ["", "BIO 446", "", "BIO 446", "SPS 303-A / SPS 303-B"],
       ["", "BIO 467", "", "BIO 467", "PRAYER"],
       ["", "BIO 467", "BIO 460", "", "PRAYER"],
@@ -100,34 +100,34 @@ window.BLOCK_PLANS = {
     ]
   },
   "bio|6": {
-    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). 1 core: BIO 407, BIO 363, BIO 444 (Tue/Thu, same times as Year 3). Area and free electives are other departments' courses: placeholders show where they should go.",
+    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). 1 core: BIO 407, BIO 363, BIO 444 (Tue/Thu, same times as Year 3). Area and free electives are other departments' courses: placeholders show where they should go. More core electives placed here so every core course has a time and runs in both terms: BIO 306, BIO 421.",
     "grid": [
       ["", "", "", "", ""],
       ["AREA A", "", "AREA A", "", "ENS 491 R"],
       ["AREA A", "", "AREA B", "BIO 407", "ENS 491 R"],
       ["AREA B", "BIO 407", "AREA B", "BIO 407", ""],
       ["AREA C", "BIO 363", "AREA C", "BIO 363", "PRAYER"],
-      ["AREA C", "BIO 363", "", "", "PRAYER"],
-      ["", "", "", "", ""],
-      ["FREE A", "BIO 444", "FREE A", "BIO 444", ""],
-      ["FREE A", "BIO 444", "", "", ""],
-      ["", "", "", "", ""],
+      ["AREA C", "BIO 363", "BIO 306", "", "PRAYER"],
+      ["BIO 306", "", "BIO 306", "", "BIO 306 L / BIO 421 L"],
+      ["FREE A", "BIO 444", "FREE A", "BIO 444", "BIO 306 L / BIO 421 L"],
+      ["FREE A", "BIO 444", "BIO 421", "", "BIO 306 L / BIO 421 L"],
+      ["BIO 421", "", "BIO 421", "", "BIO 306 L"],
       ["", "", "", "", ""]
     ]
   },
   "bio|7": {
-    "note": "ENS 492 has no fixed time. 4 free electives (placeholders) on Mon/Wed.",
+    "note": "ENS 492 has no fixed time. 4 free electives (placeholders) on Mon/Wed. More core electives placed here so every core course has a time and runs in both terms: BIO 310, BIO 322, CHEM 301, CHEM 302.",
     "grid": [
       ["", "", "", "", ""],
-      ["FREE A", "", "FREE A", "", ""],
-      ["FREE A", "", "FREE B", "", ""],
-      ["FREE B", "", "FREE B", "", ""],
+      ["FREE A", "", "FREE A", "", "BIO 310 L / CHEM 302 L"],
+      ["FREE A", "", "FREE B", "", "BIO 310 L / CHEM 302 L"],
+      ["FREE B", "", "FREE B", "", "CHEM 302 L"],
       ["FREE C", "", "FREE C", "", "PRAYER"],
       ["FREE C", "", "FREE D", "", "PRAYER"],
-      ["FREE D", "", "FREE D", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
+      ["FREE D", "", "FREE D", "", "BIO 322 R"],
+      ["BIO 310 / CHEM 301", "", "BIO 310 / CHEM 301", "", "BIO 322 R / CHEM 301 L"],
+      ["BIO 310 / CHEM 301", "", "BIO 322 / CHEM 302", "", "CHEM 301 L"],
+      ["BIO 322 / CHEM 302", "", "BIO 322 / CHEM 302", "", "CHEM 301 L"],
       ["", "", "", "", ""]
     ]
   },
@@ -196,18 +196,18 @@ window.BLOCK_PLANS = {
     ]
   },
   "cs|4": {
-    "note": "CS 300, CS 306, CS 308 on Mon/Wed; recitations and CS 308's 3 h lab on Friday. Needs 3 cores: 5 options on Tue/Thu plus MATH 306 section B (Mon/Wed block 3; its A and C meet CS 308 and CS 300). CS 305 at the same time as for Year 2.",
+    "note": "CS 300, CS 306, CS 308 on Mon/Wed; recitations and CS 308's 3 h lab on Friday. Needs 3 cores: 5 options on Tue/Thu plus MATH 306 section B (Mon/Wed block 3; its A and C meet CS 308 and CS 300). CS 305 at the same time as for Year 2. More core electives placed here so every core course has a time and runs in both terms: CS 302, CS 307, CS 400, CS 406, CS 411, CS 432. CS 400, CS 432 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["CS 300", "CS 449", "CS 300", "CS 449", "CS 306 R"],
-      ["CS 300", "CS 449", "CS 306", "CS 437", "CS 300 R"],
-      ["CS 306", "CS 437", "CS 306", "CS 437", "CS 300 R"],
-      ["CS 308", "CS 310", "CS 308", "CS 310", "PRAYER"],
-      ["CS 308", "CS 310", "", "CS 445", "PRAYER"],
-      ["", "CS 445", "", "CS 445", "CS 308 L"],
-      ["", "", "", "", "CS 308 L"],
-      ["", "", "MATH 306-B", "CS 305", "CS 308 L"],
-      ["MATH 306-B", "CS 305", "MATH 306-B", "CS 305", ""],
+      ["CS 300", "CS 449 / CS 406", "CS 300", "CS 449 / CS 406", "CS 306 R"],
+      ["CS 300", "CS 449 / CS 406", "CS 306", "CS 437 / CS 411", "CS 300 R"],
+      ["CS 306", "CS 437 / CS 411", "CS 306", "CS 437 / CS 411", "CS 300 R"],
+      ["CS 308", "CS 310 / CS 432", "CS 308", "CS 310 / CS 432", "PRAYER"],
+      ["CS 308", "CS 310 / CS 432", "CS 302", "CS 445", "PRAYER"],
+      ["CS 302", "CS 445", "CS 302", "CS 445", "CS 308 L"],
+      ["CS 307", "CS 400", "CS 307", "CS 400", "CS 308 L"],
+      ["CS 307", "CS 400", "MATH 306-B", "CS 305", "CS 308 L"],
+      ["MATH 306-B", "CS 305", "MATH 306-B", "CS 305", "CS 302 R / CS 307 R"],
       ["", "", "", "", ""]
     ]
   },
@@ -228,34 +228,34 @@ window.BLOCK_PLANS = {
     ]
   },
   "cs|6": {
-    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). 1 core on Tue/Thu (kept open). Area and free electives are other departments' courses: placeholders show where they should go.",
+    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). 1 core on Tue/Thu (kept open). Area and free electives are other departments' courses: placeholders show where they should go. More core electives placed here so every core course has a time and runs in both terms: CS 401, CS 407, CS 419.",
     "grid": [
       ["", "", "", "", ""],
       ["AREA A", "", "AREA A", "", "ENS 491 R"],
       ["AREA A", "", "AREA B", "", "ENS 491 R"],
-      ["AREA B", "", "AREA B", "", ""],
+      ["AREA B", "", "AREA B", "", "CS 407 R"],
       ["AREA C", "", "AREA C", "", "PRAYER"],
       ["AREA C", "", "FREE A", "", "PRAYER"],
-      ["FREE A", "", "FREE A", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", "CS 401 L"],
+      ["CS 401 / CS 419", "", "CS 401 / CS 419", "", "CS 401 L"],
+      ["CS 401 / CS 419", "", "CS 407", "", "CS 401 L / CS 419 L"],
+      ["CS 407", "", "CS 407", "", "CS 419 L"],
       ["", "", "", "", ""]
     ]
   },
   "cs|7": {
-    "note": "ENS 492 has no fixed time. 4 free electives (placeholders) on Mon/Wed.",
+    "note": "ENS 492 has no fixed time. 4 free electives (placeholders) on Mon/Wed. More core electives placed here so every core course has a time and runs in both terms: CS 403, CS 405, CS 408.",
     "grid": [
       ["", "", "", "", ""],
-      ["FREE A", "", "FREE A", "", ""],
-      ["FREE A", "", "FREE B", "", ""],
+      ["FREE A", "", "FREE A", "", "CS 403 L"],
+      ["FREE A", "", "FREE B", "", "CS 403 L"],
       ["FREE B", "", "FREE B", "", ""],
       ["FREE C", "", "FREE C", "", "PRAYER"],
       ["FREE C", "", "FREE D", "", "PRAYER"],
-      ["FREE D", "", "FREE D", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
+      ["FREE D", "", "FREE D", "", "CS 405 L"],
+      ["CS 403 / CS 408", "", "CS 403 / CS 408", "", "CS 405 L"],
+      ["CS 403 / CS 408", "", "CS 405", "", "CS 408 L"],
+      ["CS 405", "", "CS 405", "", "CS 408 L"],
       ["", "", "", "", ""]
     ]
   },
@@ -324,43 +324,43 @@ window.BLOCK_PLANS = {
     ]
   },
   "dsa|4": {
-    "note": "DSA 301, ECON 301, OPIM 390 on Mon/Wed. DSA 301 is only in SU's Spring timetable, so its hours are Spring's. 2 cores: CS 306 and MATH 204 section B (same times as CS/IE; A meets OPIM 390), ENS 208 (A or B), DSA 440, OPIM 410.",
+    "note": "DSA 301, ECON 301, OPIM 390 on Mon/Wed. DSA 301 is only in SU's Spring timetable, so its hours are Spring's. 2 cores: CS 306 and MATH 204 section B (same times as CS/IE; A meets OPIM 390), ENS 208 (A or B), DSA 440, OPIM 410. More core electives placed here so every core course has a time and runs in both terms: CS 414, DSA 428, DSA 473, ECON 401, ECON 494, ECON 495, OPIM 407, ORG 405. CS 414, DSA 428, DSA 473, ECON 495, OPIM 407 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["", "ENS 208-A", "", "ENS 208-A", "CS 306 R"],
-      ["", "ENS 208-A", "CS 306 / MATH 204-B", "", "DSA 301 R"],
-      ["CS 306 / MATH 204-B", "", "CS 306 / MATH 204-B", "", "DSA 301 R"],
-      ["DSA 301", "ENS 208-B", "DSA 301", "ENS 208-B", "PRAYER"],
-      ["DSA 301", "ENS 208-B", "ECON 301", "", "PRAYER"],
-      ["ECON 301", "", "ECON 301", "", "ECON 301 R"],
-      ["OPIM 390", "DSA 440", "OPIM 390", "DSA 440", "OPIM 390 R"],
-      ["OPIM 390", "DSA 440", "", "OPIM 410", "MATH 204-B R"],
-      ["", "OPIM 410", "", "OPIM 410", ""],
+      ["", "ENS 208-A / DSA 473", "", "ENS 208-A / DSA 473", "CS 306 R"],
+      ["", "ENS 208-A / DSA 473", "CS 306 / MATH 204-B", "CS 414 / ECON 401", "DSA 301 R"],
+      ["CS 306 / MATH 204-B", "CS 414 / ECON 401", "CS 306 / MATH 204-B", "CS 414 / ECON 401", "DSA 301 R"],
+      ["DSA 301", "ENS 208-B / ECON 494", "DSA 301", "ENS 208-B / ECON 494", "PRAYER"],
+      ["DSA 301", "ENS 208-B / ECON 494", "ECON 301", "DSA 428 / ECON 495", "PRAYER"],
+      ["ECON 301", "DSA 428 / ECON 495", "ECON 301", "DSA 428 / ECON 495", "ECON 301 R"],
+      ["OPIM 390", "DSA 440 / OPIM 407", "OPIM 390", "DSA 440 / OPIM 407", "OPIM 390 R"],
+      ["OPIM 390", "DSA 440 / OPIM 407", "", "OPIM 410 / ORG 405", "MATH 204-B R"],
+      ["", "OPIM 410 / ORG 405", "", "OPIM 410 / ORG 405", ""],
       ["", "", "", "", ""]
     ]
   },
   "dsa|5": {
-    "note": "CS 412 on Mon/Wed block 3 (1st half). Needs 4 cores: IE 311-A (section B meets with CS 412) and 5 on Tue/Thu (OPIM 402, OPIM 408, ENS 311 as in Year 2; MKTG 401, VA 345).",
+    "note": "CS 412 on Mon/Wed block 3 (1st half). Needs 4 cores: IE 311-A (section B meets with CS 412) and 5 on Tue/Thu (OPIM 402, OPIM 408, ENS 311 as in Year 2; MKTG 401, VA 345). More core electives placed here so every core course has a time and runs in both terms: CS 455, MKTG 414, OPIM 404.",
     "grid": [
       ["", "", "", "", ""],
-      ["IE 311-A", "MKTG 401", "IE 311-A", "MKTG 401", ""],
-      ["IE 311-A", "MKTG 401", "", "VA 345", "IE 311 R"],
-      ["", "VA 345", "", "VA 345", "IE 311 R"],
-      ["", "OPIM 402", "", "OPIM 402", "PRAYER"],
-      ["", "OPIM 402", "", "OPIM 408", "PRAYER"],
+      ["IE 311-A", "MKTG 401", "IE 311-A", "MKTG 401", "MKTG 414 R"],
+      ["IE 311-A", "MKTG 401", "MKTG 414", "VA 345", "IE 311 R"],
+      ["MKTG 414", "VA 345", "MKTG 414", "VA 345", "IE 311 R"],
+      ["OPIM 404", "OPIM 402", "OPIM 404", "OPIM 402", "PRAYER"],
+      ["OPIM 404", "OPIM 402", "", "OPIM 408", "PRAYER"],
       ["", "OPIM 408", "", "OPIM 408", "CS 412 R"],
       ["CS 412", "ENS 311", "CS 412", "ENS 311", "CS 412 R"],
-      ["CS 412", "ENS 311", "", "", ""],
-      ["", "", "", "", ""],
+      ["CS 412", "ENS 311", "", "CS 455", "OPIM 404 R"],
+      ["", "CS 455", "", "CS 455", ""],
       ["", "", "", "", ""]
     ]
   },
   "dsa|6": {
-    "note": "DSA 492 has no fixed time. 4 area electives (placeholders) on Mon/Wed.",
+    "note": "DSA 492 has no fixed time. 4 area electives (placeholders) on Mon/Wed. More core electives placed here so every core course has a time and runs in both terms: TS 320. TS 320 has no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["AREA A", "", "AREA A", "", ""],
-      ["AREA A", "", "AREA B", "", ""],
+      ["AREA A", "TS 320", "AREA A", "TS 320", ""],
+      ["AREA A", "TS 320", "AREA B", "", ""],
       ["AREA B", "", "AREA B", "", ""],
       ["AREA C", "", "AREA C", "", "PRAYER"],
       ["AREA C", "", "AREA D", "", "PRAYER"],
@@ -452,34 +452,34 @@ window.BLOCK_PLANS = {
     ]
   },
   "econ|4": {
-    "note": "ECON 301 at DSA's time. 3 cores: all three Fall cores, ECON 330 (Mon/Wed, recitation Friday) and ECON 350, ECON 430 (Tue/Thu). 1 area elective (placeholder).",
+    "note": "ECON 301 at DSA's time. 3 cores: all three Fall cores, ECON 330 (Mon/Wed, recitation Friday) and ECON 350, ECON 430 (Tue/Thu). 1 area elective (placeholder). More core electives placed here so every core course has a time and runs in both terms: ECON 340, ECON 370. ECON 340, ECON 370 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
       ["ECON 330", "ECON 350", "ECON 330", "ECON 350", ""],
       ["ECON 330", "ECON 350", "", "ECON 430", ""],
       ["", "ECON 430", "", "ECON 430", ""],
       ["", "AREA A", "", "AREA A", "PRAYER"],
-      ["", "AREA A", "ECON 301", "", "PRAYER"],
-      ["ECON 301", "", "ECON 301", "", "ECON 301 R"],
-      ["", "", "", "", "ECON 330 R"],
-      ["", "", "", "", ""],
+      ["", "AREA A", "ECON 301", "ECON 340", "PRAYER"],
+      ["ECON 301", "ECON 340", "ECON 301", "ECON 340", "ECON 301 R"],
+      ["", "ECON 370", "", "ECON 370", "ECON 330 R"],
+      ["", "ECON 370", "", "", ""],
       ["", "", "", "", ""],
       ["", "", "", "", ""]
     ]
   },
   "econ|5": {
-    "note": "5 area electives (placeholders) on Mon/Wed.",
+    "note": "5 area electives (placeholders) on Mon/Wed. More core electives placed here so every core course has a time and runs in both terms: ECON 310.",
     "grid": [
       ["", "", "", "", ""],
-      ["AREA A", "", "AREA A", "", ""],
+      ["AREA A", "", "AREA A", "", "ECON 310 R"],
       ["AREA A", "", "AREA B", "", ""],
       ["AREA B", "", "AREA B", "", ""],
       ["AREA C", "", "AREA C", "", "PRAYER"],
       ["AREA C", "", "AREA D", "", "PRAYER"],
       ["AREA D", "", "AREA D", "", ""],
       ["AREA E", "", "AREA E", "", ""],
-      ["AREA E", "", "", "", ""],
-      ["", "", "", "", ""],
+      ["AREA E", "", "ECON 310", "", ""],
+      ["ECON 310", "", "ECON 310", "", ""],
       ["", "", "", "", ""]
     ]
   },
@@ -580,66 +580,66 @@ window.BLOCK_PLANS = {
     ]
   },
   "ee|4": {
-    "note": "MATH 212 A (block 1) or B (block 3); section C meets with PHYS 113. PHYS 113 at the shared time; EE 308 (only in SU's Spring timetable, so Spring hours) on block 2. 2 cores: EE 414 (Mon/Wed), EE 409 (Tue/Thu), EE 234 (Thu). PROJ 201 has no fixed time. EE 311 is not an option here: its recitation (Fri 17:40) meets MATH 212 R.",
+    "note": "MATH 212 A (block 1) or B (block 3); section C meets with PHYS 113. PHYS 113 at the shared time; EE 308 (only in SU's Spring timetable, so Spring hours) on block 2. 2 cores: EE 414 (Mon/Wed), EE 409 (Tue/Thu), EE 234 (Thu). PROJ 201 has no fixed time. EE 311 is not an option here: its recitation (Fri 17:40) meets MATH 212 R. More core electives placed here so every core course has a time and runs in both terms: EE 405, EE 408, EE 415, EE 419, EE 420, EE 444. EE 405, EE 408, EE 415, EE 419, EE 420, EE 444 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["MATH 212-A", "EE 409", "MATH 212-A", "EE 409", "EE 414 R"],
-      ["MATH 212-A", "EE 409", "MATH 212-A", "", "EE 308 L"],
-      ["", "", "", "", "EE 308 L"],
-      ["EE 308", "", "EE 308", "EE 234", "PRAYER"],
-      ["EE 308", "", "PHYS 113", "EE 234", "PRAYER"],
-      ["PHYS 113", "", "PHYS 113", "", "PHYS 113 L"],
-      ["EE 414 / MATH 212-B", "", "EE 414 / MATH 212-B", "", "PHYS 113 L"],
-      ["EE 414 / MATH 212-B", "", "MATH 212-B", "", ""],
-      ["", "", "", "", "MATH 212 R"],
+      ["MATH 212-A", "EE 409 / EE 444", "MATH 212-A", "EE 409 / EE 444", "EE 414 R"],
+      ["MATH 212-A", "EE 409 / EE 444", "MATH 212-A", "EE 405", "EE 308 L"],
+      ["", "EE 405", "", "EE 405", "EE 308 L"],
+      ["EE 308", "EE 419", "EE 308", "EE 234 / EE 419", "PRAYER"],
+      ["EE 308", "EE 419", "PHYS 113", "EE 234 / EE 420", "PRAYER"],
+      ["PHYS 113", "EE 420", "PHYS 113", "EE 420", "PHYS 113 L"],
+      ["EE 414 / MATH 212-B", "EE 408", "EE 414 / MATH 212-B", "EE 408", "PHYS 113 L"],
+      ["EE 414 / MATH 212-B", "EE 408", "MATH 212-B", "EE 415", ""],
+      ["", "EE 415", "", "EE 415", "MATH 212 R"],
       ["", "", "", "", ""]
     ]
   },
   "ee|5": {
-    "note": "Needs 4 cores: EE 410, EE 314, EE 413, EE 402 (Mon/Wed) and EE 406, ENS 311 (Tue/Thu), at the same times as Year 2. SPS 303 keeps this year's SU times and discussion groups.",
+    "note": "Needs 4 cores: EE 410, EE 314, EE 413, EE 402 (Mon/Wed) and EE 406, ENS 311 (Tue/Thu), at the same times as Year 2. SPS 303 keeps this year's SU times and discussion groups. More core electives placed here so every core course has a time and runs in both terms: EE 401, EE 440.",
     "grid": [
       ["", "", "", "", ""],
-      ["", "EE 406", "", "EE 406", "EE 410 R"],
-      ["", "EE 406", "EE 410", "", "SPS 303-A / SPS 303-B"],
+      ["EE 401", "EE 406", "EE 401", "EE 406", "EE 410 R / EE 401 L"],
+      ["EE 401", "EE 406", "EE 410", "", "SPS 303-A / SPS 303-B"],
       ["EE 410", "", "EE 410", "", "SPS 303-A / SPS 303-B"],
       ["EE 314", "", "EE 314", "", "PRAYER"],
-      ["EE 314", "", "", "", "PRAYER"],
-      ["", "", "", "", "SPS 303-1 D / EE 314 R"],
+      ["EE 314", "", "EE 440", "", "PRAYER"],
+      ["EE 440", "", "EE 440", "", "SPS 303-1 D / EE 314 R"],
       ["EE 413", "ENS 311", "EE 413", "ENS 311", "SPS 303-2 D / EE 314 R"],
       ["EE 413", "ENS 311", "EE 402", "", "SPS 303-3 D / EE 402 L"],
-      ["EE 402", "", "EE 402", "", "EE 413 R"],
+      ["EE 402", "", "EE 402", "", "EE 413 R / EE 440 L"],
       ["", "", "", "", ""]
     ]
   },
   "ee|6": {
-    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). Area and free electives are other departments' courses: placeholders show where they should go.",
+    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). Area and free electives are other departments' courses: placeholders show where they should go. More core electives placed here so every core course has a time and runs in both terms: EE 303, EE 307, EE 313, EE 403, EE 417, EE 423.",
     "grid": [
       ["", "", "", "", ""],
-      ["AREA A", "", "AREA A", "", "ENS 491 R"],
-      ["AREA A", "", "AREA B", "", "ENS 491 R"],
-      ["AREA B", "", "AREA B", "", ""],
+      ["AREA A / EE 417", "", "AREA A / EE 417", "", "ENS 491 R"],
+      ["AREA A / EE 417", "", "AREA B / EE 423", "", "ENS 491 R"],
+      ["AREA B / EE 423", "", "AREA B / EE 423", "", ""],
       ["AREA C", "", "AREA C", "", "PRAYER"],
       ["AREA C", "", "FREE A", "", "PRAYER"],
-      ["FREE A", "", "FREE A", "", ""],
-      ["", "FREE B", "", "FREE B", ""],
-      ["", "FREE B", "", "", ""],
-      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", "EE 303 R / EE 313 R / EE 417 L"],
+      ["EE 303 / EE 313", "FREE B", "EE 303 / EE 313", "FREE B", "EE 303 R / EE 313 R / EE 417 L"],
+      ["EE 303 / EE 313", "FREE B", "EE 307 / EE 403", "", "EE 307 R / EE 403 R / EE 423 L"],
+      ["EE 307 / EE 403", "", "EE 307 / EE 403", "", "EE 307 R / EE 403 R / EE 423 L"],
       ["", "", "", "", ""]
     ]
   },
   "ee|7": {
-    "note": "ENS 492 has no fixed time. 3 free electives (placeholders) on Mon/Wed.",
+    "note": "ENS 492 has no fixed time. 3 free electives (placeholders) on Mon/Wed. More core electives placed here so every core course has a time and runs in both terms: EE 302, EE 306, EE 310, EE 312, EE 404, EE 407, EE 411, EE 412, EE 426, EE 473.",
     "grid": [
       ["", "", "", "", ""],
-      ["FREE A", "", "FREE A", "", ""],
-      ["FREE A", "", "FREE B", "", ""],
-      ["FREE B", "", "FREE B", "", ""],
-      ["FREE C", "", "FREE C", "", "PRAYER"],
-      ["FREE C", "", "", "", "PRAYER"],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
+      ["FREE A / EE 411", "", "FREE A / EE 411", "", "EE 302 L / EE 407 L / EE 426 L"],
+      ["FREE A / EE 411", "", "FREE B / EE 412", "", "EE 302 L / EE 312 R / EE 407 L / EE 426 L"],
+      ["FREE B / EE 412", "", "FREE B / EE 412", "", "EE 312 R / EE 407 L"],
+      ["FREE C / EE 426", "", "FREE C / EE 426", "", "PRAYER"],
+      ["FREE C / EE 426", "", "EE 302 / EE 312 / EE 473", "", "PRAYER"],
+      ["EE 302 / EE 312 / EE 473", "", "EE 302 / EE 312 / EE 473", "", "EE 306 R / EE 411 L / EE 473 L"],
+      ["EE 306 / EE 404", "", "EE 306 / EE 404", "", "EE 306 R / EE 310 L / EE 411 L / EE 473 L"],
+      ["EE 306 / EE 404", "", "EE 310 / EE 407", "", "EE 310 L / EE 404 L / EE 412 L"],
+      ["EE 310 / EE 407", "", "EE 310 / EE 407", "", "EE 310 L / EE 404 L / EE 412 L"],
       ["", "", "", "", ""]
     ]
   },
@@ -708,18 +708,18 @@ window.BLOCK_PLANS = {
     ]
   },
   "ie|4": {
-    "note": "SU's lecture sections each get their own half-block: IE 312-A and IE 305-A (Mon/Wed block 1), IE 305-B (block 2), IE 312-B and IE 305-C (block 3), so any IE 312 section fits any IE 305 section. PHYS 113 keeps its shared spot. IE 303 (no recitation) on Tue/Thu block 3. Recitations: all groups of a course at one Friday hour, any lecture section.",
+    "note": "SU's lecture sections each get their own half-block: IE 312-A and IE 305-A (Mon/Wed block 1), IE 305-B (block 2), IE 312-B and IE 305-C (block 3), so any IE 312 section fits any IE 305 section. PHYS 113 keeps its shared spot. IE 303 (no recitation) on Tue/Thu block 3. Recitations: all groups of a course at one Friday hour, any lecture section. More core electives placed here so every core course has a time and runs in both terms: ENRG 420, IE 403, IE 409, IE 411, IE 413, IE 414. IE 411, IE 414 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["IE 312-A", "IE 304", "IE 312-A", "IE 304", "IE 312 R"],
-      ["IE 312-A", "IE 304", "IE 305-A", "IE 401", "IE 305 R"],
-      ["IE 305-A", "IE 401", "IE 305-A", "IE 401", "IE 305 R"],
-      ["IE 305-B", "IE 404", "IE 305-B", "IE 404", "PRAYER"],
-      ["IE 305-B", "IE 404", "PHYS 113", "IE 405", "PRAYER"],
-      ["PHYS 113", "IE 405", "PHYS 113", "IE 405", "PHYS 113 L"],
+      ["IE 312-A", "IE 304 / IE 403", "IE 312-A", "IE 304 / IE 403", "IE 312 R"],
+      ["IE 312-A", "IE 304 / IE 403", "IE 305-A", "IE 401 / IE 409", "IE 305 R"],
+      ["IE 305-A", "IE 401 / IE 409", "IE 305-A", "IE 401 / IE 409", "IE 305 R"],
+      ["IE 305-B", "IE 404 / IE 411", "IE 305-B", "IE 404 / IE 411", "PRAYER"],
+      ["IE 305-B", "IE 404 / IE 411", "PHYS 113", "IE 405 / IE 413", "PRAYER"],
+      ["PHYS 113", "IE 405 / IE 413", "PHYS 113", "IE 405 / IE 413", "PHYS 113 L"],
       ["IE 312-B", "IE 303", "IE 312-B", "IE 303", "PHYS 113 L"],
-      ["IE 312-B", "IE 303", "IE 305-C", "", ""],
-      ["IE 305-C", "", "IE 305-C", "", ""],
+      ["IE 312-B", "IE 303", "IE 305-C", "ENRG 420 / IE 414", ""],
+      ["IE 305-C", "ENRG 420 / IE 414", "IE 305-C", "ENRG 420 / IE 414", ""],
       ["", "", "", "", ""]
     ]
   },
@@ -740,18 +740,18 @@ window.BLOCK_PLANS = {
     ]
   },
   "ie|6": {
-    "note": "ENS 491 has no fixed lecture time; its recitation on Friday. Area and free electives are other departments' courses: the placeholders show where they should go. Tue/Thu blocks 1-2 stay open for IE cores.",
+    "note": "ENS 491 has no fixed lecture time; its recitation on Friday. Area and free electives are other departments' courses: the placeholders show where they should go. Tue/Thu blocks 1-2 stay open for IE cores. More core electives placed here so every core course has a time and runs in both terms: IE 402, IE 416, IE 430, IE 432, IE 435, IE 436, IE 451. IE 432, IE 435, IE 436 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["AREA A", "", "AREA A", "", "ENS 491 R"],
-      ["AREA A", "", "AREA B", "", "ENS 491 R"],
-      ["AREA B", "", "AREA B", "", ""],
-      ["AREA C", "", "AREA C", "", "PRAYER"],
-      ["AREA C", "", "FREE A", "", "PRAYER"],
-      ["FREE A", "", "FREE A", "", ""],
-      ["", "FREE B", "", "FREE B", ""],
-      ["", "FREE B", "", "", ""],
-      ["", "", "", "", ""],
+      ["AREA A", "IE 430", "AREA A", "IE 430", "ENS 491 R"],
+      ["AREA A", "IE 430", "AREA B", "IE 432", "ENS 491 R"],
+      ["AREA B", "IE 432", "AREA B", "IE 432", ""],
+      ["AREA C", "IE 435", "AREA C", "IE 435", "PRAYER"],
+      ["AREA C", "IE 435", "FREE A", "IE 436", "PRAYER"],
+      ["FREE A", "IE 436", "FREE A", "IE 436", "IE 402 L"],
+      ["IE 402", "FREE B", "IE 402", "FREE B", "IE 402 L"],
+      ["IE 402", "FREE B", "IE 416", "IE 451", "IE 416 L"],
+      ["IE 416", "IE 451", "IE 416", "IE 451", "IE 416 L"],
       ["", "", "", "", ""]
     ]
   },
@@ -836,39 +836,39 @@ window.BLOCK_PLANS = {
     ]
   },
   "mat|4": {
-    "note": "MATH 212 A (block 1) or B (block 3); section C meets PHYS 113. PHYS 113 at the shared time. NS 218 (only in SU's Spring timetable, so Spring hours) on Tue/Thu. 3 cores: MAT 307 (Mon/Wed) or MAT 305, MAT 401 (same times as Year 2), PHYS 411 (Tue/Thu).",
+    "note": "MATH 212 A (block 1) or B (block 3); section C meets PHYS 113. PHYS 113 at the shared time. NS 218 (only in SU's Spring timetable, so Spring hours) on Tue/Thu. 3 cores: MAT 307 (Mon/Wed) or MAT 305, MAT 401 (same times as Year 2), PHYS 411 (Tue/Thu). More core electives placed here so every core course has a time and runs in both terms: CHEM 405, MAT 404, PHYS 302, PHYS 303, PHYS 401. PHYS 303 has no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["MATH 212-A", "MAT 305", "MATH 212-A", "MAT 305", ""],
-      ["MATH 212-A", "MAT 305", "MATH 212-A", "PHYS 411", "MAT 307 R"],
-      ["", "PHYS 411", "", "PHYS 411", "MAT 307 R"],
-      ["MAT 307", "NS 218", "MAT 307", "NS 218", "PRAYER"],
-      ["MAT 307", "NS 218", "PHYS 113", "", "PRAYER"],
-      ["PHYS 113", "", "PHYS 113", "", "PHYS 113 L"],
-      ["MATH 212-B", "", "MATH 212-B", "", "PHYS 113 L"],
-      ["MATH 212-B", "", "MATH 212-B", "MAT 401", ""],
+      ["MATH 212-A", "MAT 305", "MATH 212-A", "MAT 305", "PHYS 302 R"],
+      ["MATH 212-A", "MAT 305", "MATH 212-A / PHYS 303", "PHYS 411 / PHYS 401", "MAT 307 R"],
+      ["PHYS 303", "PHYS 411 / PHYS 401", "PHYS 303", "PHYS 411 / PHYS 401", "MAT 307 R"],
+      ["MAT 307 / PHYS 302", "NS 218", "MAT 307 / PHYS 302", "NS 218", "PRAYER"],
+      ["MAT 307 / PHYS 302", "NS 218", "PHYS 113", "CHEM 405", "PRAYER"],
+      ["PHYS 113", "CHEM 405", "PHYS 113", "CHEM 405", "PHYS 113 L"],
+      ["MATH 212-B", "MAT 404", "MATH 212-B", "MAT 404", "PHYS 113 L"],
+      ["MATH 212-B", "MAT 404", "MATH 212-B", "MAT 401", ""],
       ["", "MAT 401", "", "MAT 401", "MATH 212 R"],
       ["", "", "", "", ""]
     ]
   },
   "mat|5": {
-    "note": "SPS 303 keeps this year's SU times and discussion groups. 5 cores from 7: MAT 308, MAT 309 (Mon/Wed) and MAT 406, MAT 402, MAT 408, MAT 416, MAT 424 (Tue/Thu), at the same times as Year 2. MAT 206 is not an option here: its recitation meets SPS 303.",
+    "note": "SPS 303 keeps this year's SU times and discussion groups. 5 cores from 7: MAT 308, MAT 309 (Mon/Wed) and MAT 406, MAT 402, MAT 408, MAT 416, MAT 424 (Tue/Thu), at the same times as Year 2. MAT 206 is not an option here: its recitation meets SPS 303. More core electives placed here so every core course has a time and runs in both terms: ENS 410, MAT 302.",
     "grid": [
       ["", "", "", "", ""],
-      ["", "MAT 406", "", "MAT 406", "MAT 309 R"],
-      ["", "MAT 406", "MAT 308", "MAT 402", "SPS 303-A / SPS 303-B"],
+      ["ENS 410", "MAT 406", "ENS 410", "MAT 406", "MAT 309 R / MAT 302 L"],
+      ["ENS 410", "MAT 406", "MAT 308", "MAT 402", "SPS 303-A / SPS 303-B"],
       ["MAT 308", "MAT 402", "MAT 308", "MAT 402", "SPS 303-A / SPS 303-B"],
-      ["", "", "", "", "PRAYER"],
-      ["", "", "", "MAT 408", "PRAYER"],
+      ["MAT 302", "", "MAT 302", "", "PRAYER"],
+      ["MAT 302", "", "", "MAT 408", "PRAYER"],
       ["", "MAT 408", "", "MAT 408", "SPS 303-1 D"],
       ["MAT 309", "MAT 416", "MAT 309", "MAT 416", "SPS 303-2 D"],
       ["MAT 309", "MAT 416", "", "MAT 424", "SPS 303-3 D"],
-      ["", "MAT 424", "", "MAT 424", ""],
+      ["", "MAT 424", "", "MAT 424", "ENS 410 R"],
       ["", "", "", "", ""]
     ]
   },
   "mat|6": {
-    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). Area and free electives are other departments' courses: placeholders show where they should go.",
+    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). Area and free electives are other departments' courses: placeholders show where they should go. More core electives placed here so every core course has a time and runs in both terms: MAT 405.",
     "grid": [
       ["", "", "", "", ""],
       ["AREA A", "", "AREA A", "", "ENS 491 R"],
@@ -876,23 +876,23 @@ window.BLOCK_PLANS = {
       ["AREA B", "", "AREA B", "", ""],
       ["AREA C", "", "AREA C", "", "PRAYER"],
       ["AREA C", "", "FREE A", "", "PRAYER"],
-      ["FREE A", "", "FREE A", "", ""],
-      ["FREE B", "", "FREE B", "", ""],
-      ["FREE B", "", "", "", ""],
-      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", "MAT 405 L"],
+      ["FREE B", "", "FREE B", "", "MAT 405 L"],
+      ["FREE B", "", "MAT 405", "", ""],
+      ["MAT 405", "", "MAT 405", "", ""],
       ["", "", "", "", ""]
     ]
   },
   "mat|7": {
-    "note": "ENS 492 has no fixed time. 3 free electives (placeholders) on Mon/Wed.",
+    "note": "ENS 492 has no fixed time. 3 free electives (placeholders) on Mon/Wed. More core electives placed here so every core course has a time and runs in both terms: CHEM 202.",
     "grid": [
       ["", "", "", "", ""],
-      ["FREE A", "", "FREE A", "", ""],
-      ["FREE A", "", "FREE B", "", ""],
-      ["FREE B", "", "FREE B", "", ""],
+      ["FREE A", "", "FREE A", "", "CHEM 202 L"],
+      ["FREE A", "", "FREE B", "", "CHEM 202 L"],
+      ["FREE B", "", "FREE B", "", "CHEM 202 L"],
       ["FREE C", "", "FREE C", "", "PRAYER"],
-      ["FREE C", "", "", "", "PRAYER"],
-      ["", "", "", "", ""],
+      ["FREE C", "", "CHEM 202", "", "PRAYER"],
+      ["CHEM 202", "", "CHEM 202", "", ""],
       ["", "", "", "", ""],
       ["", "", "", "", ""],
       ["", "", "", "", ""],
@@ -964,12 +964,12 @@ window.BLOCK_PLANS = {
     ]
   },
   "me|4": {
-    "note": "ME 303, ME 305 and PHYS 113 (shared time) on Mon/Wed. Friday cannot hold everything: SPS 303 (SU's times) and PHYS 113's lab take it, so ME 305's lab and recitation are on Tuesday afternoon and ME 303's lab on Thursday afternoon (SU runs ME labs on Mon/Thu too). ME 305 is only in SU's Spring timetable, so its hours are Spring's. 2 cores on Tue/Thu: ME 405, ME 435, ME 408.",
+    "note": "ME 303, ME 305 and PHYS 113 (shared time) on Mon/Wed. Friday cannot hold everything: SPS 303 (SU's times) and PHYS 113's lab take it, so ME 305's lab and recitation are on Tuesday afternoon and ME 303's lab on Thursday afternoon (SU runs ME labs on Mon/Thu too). ME 305 is only in SU's Spring timetable, so its hours are Spring's. 2 cores on Tue/Thu: ME 405, ME 435, ME 408. More core electives placed here so every core course has a time and runs in both terms: ME 312, ME 409. ME 312, ME 409 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["ME 303", "ME 405", "ME 303", "ME 405", ""],
-      ["ME 303", "ME 405", "ME 305", "ME 435", "SPS 303-A / SPS 303-B"],
-      ["ME 305", "ME 435", "ME 305", "ME 435", "SPS 303-A / SPS 303-B"],
+      ["ME 303", "ME 405 / ME 312", "ME 303", "ME 405 / ME 312", ""],
+      ["ME 303", "ME 405 / ME 312", "ME 305", "ME 435 / ME 409", "SPS 303-A / SPS 303-B"],
+      ["ME 305", "ME 435 / ME 409", "ME 305", "ME 435 / ME 409", "SPS 303-A / SPS 303-B"],
       ["", "ME 408", "", "ME 408", "PRAYER"],
       ["", "ME 408", "PHYS 113", "", "PRAYER"],
       ["PHYS 113", "ME 305 L", "PHYS 113", "", "SPS 303-1 D / PHYS 113 L"],
@@ -980,12 +980,12 @@ window.BLOCK_PLANS = {
     ]
   },
   "me|5": {
-    "note": "CS 404 and CS 412 at their shared times; ME 403 on Mon/Wed block 1 with recitation and lab on Friday. 2 cores on Tue/Thu: ME 402, ME 441 (same as Year 2), ME 437.",
+    "note": "CS 404 and CS 412 at their shared times; ME 403 on Mon/Wed block 1 with recitation and lab on Friday. 2 cores on Tue/Thu: ME 402, ME 441 (same as Year 2), ME 437. More core electives placed here so every core course has a time and runs in both terms: ME 412.",
     "grid": [
       ["", "", "", "", ""],
-      ["ME 403", "ME 402", "ME 403", "ME 402", ""],
-      ["ME 403", "ME 402", "", "ME 441", "ME 403 R"],
-      ["", "ME 441", "", "ME 441", "ME 403 R"],
+      ["ME 403", "ME 402", "ME 403", "ME 402", "ME 412 L"],
+      ["ME 403", "ME 402", "ME 412", "ME 441", "ME 403 R"],
+      ["ME 412", "ME 441", "ME 412", "ME 441", "ME 403 R"],
       ["", "CS 404", "", "CS 404", "PRAYER"],
       ["", "CS 404", "", "", "PRAYER"],
       ["", "", "", "", "CS 412 R"],
@@ -996,7 +996,7 @@ window.BLOCK_PLANS = {
     ]
   },
   "me|6": {
-    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). ME 425 on Mon/Wed with its lab on Friday. Area and free electives are other departments' courses: placeholders show where they should go.",
+    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). ME 425 on Mon/Wed with its lab on Friday. Area and free electives are other departments' courses: placeholders show where they should go. More core electives placed here so every core course has a time and runs in both terms: ENS 207, ME 415.",
     "grid": [
       ["", "", "", "", ""],
       ["ME 425", "", "ME 425", "", "ENS 491 R"],
@@ -1006,24 +1006,24 @@ window.BLOCK_PLANS = {
       ["AREA B", "", "AREA C", "", "PRAYER"],
       ["AREA C", "", "AREA C", "", "ME 425 L"],
       ["FREE A", "", "FREE A", "", "ME 425 L"],
-      ["FREE A", "", "", "", ""],
-      ["", "", "", "", ""],
+      ["FREE A", "", "ENS 207 / ME 415", "", "ENS 207 R / ME 415 R"],
+      ["ENS 207 / ME 415", "", "ENS 207 / ME 415", "", "ENS 207 R / ME 415 R"],
       ["", "", "", "", ""]
     ]
   },
   "me|7": {
-    "note": "ENS 492 has no fixed time. 4 free electives (placeholders) on Mon/Wed.",
+    "note": "ENS 492 has no fixed time. 4 free electives (placeholders) on Mon/Wed. More core electives placed here so every core course has a time and runs in both terms: ME 302, ME 304, ME 307, ME 308, ME 420.",
     "grid": [
       ["", "", "", "", ""],
-      ["FREE A", "", "FREE A", "", ""],
-      ["FREE A", "", "FREE B", "", ""],
-      ["FREE B", "", "FREE B", "", ""],
+      ["FREE A / ME 420", "", "FREE A / ME 420", "", "ME 302 L / ME 420 R"],
+      ["FREE A / ME 420", "", "FREE B", "", "ME 302 L / ME 307 R / ME 420 R"],
+      ["FREE B", "", "FREE B", "", "ME 307 R"],
       ["FREE C", "", "FREE C", "", "PRAYER"],
       ["FREE C", "", "FREE D", "", "PRAYER"],
-      ["FREE D", "", "FREE D", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
+      ["FREE D", "", "FREE D", "", "ME 302 R / ME 308 L"],
+      ["ME 302 / ME 307", "", "ME 302 / ME 307", "", "ME 302 R / ME 308 L"],
+      ["ME 302 / ME 307", "", "ME 304 / ME 308", "", "ME 304 L / ME 308 L"],
+      ["ME 304 / ME 308", "", "ME 304 / ME 308", "", "ME 304 L"],
       ["", "", "", "", ""]
     ]
   },
@@ -1092,18 +1092,18 @@ window.BLOCK_PLANS = {
     ]
   },
   "mgmt|4": {
-    "note": "3 cores: FIN 301, OPIM 301, OPIM 302 (Mon/Wed, recitations Friday) or MGMT 403, ORG 302 (PSY's time), MGMT 402, MKTG 402 (Tue/Thu). 2 area electives (placeholders).",
+    "note": "3 cores: FIN 301, OPIM 301, OPIM 302 (Mon/Wed, recitations Friday) or MGMT 403, ORG 302 (PSY's time), MGMT 402, MKTG 402 (Tue/Thu). 2 area electives (placeholders). More core electives placed here so every core course has a time and runs in both terms: ACC 201, MKTG 301, ORG 301.",
     "grid": [
       ["", "", "", "", ""],
-      ["FIN 301", "MGMT 403", "FIN 301", "MGMT 403", "FIN 301 R"],
-      ["FIN 301", "MGMT 403", "OPIM 301", "ORG 302", "OPIM 301 R"],
+      ["FIN 301", "MGMT 403 / ORG 301", "FIN 301", "MGMT 403 / ORG 301", "FIN 301 R"],
+      ["FIN 301", "MGMT 403 / ORG 301", "OPIM 301", "ORG 302", "OPIM 301 R"],
       ["OPIM 301", "ORG 302", "OPIM 301", "ORG 302", "OPIM 302 R"],
       ["OPIM 302", "MGMT 402", "OPIM 302", "MGMT 402", "PRAYER"],
-      ["OPIM 302", "MGMT 402", "AREA A", "", "PRAYER"],
-      ["AREA A", "", "AREA A", "", ""],
+      ["OPIM 302", "MGMT 402", "AREA A", "ACC 201", "PRAYER"],
+      ["AREA A", "ACC 201", "AREA A", "ACC 201", ""],
       ["AREA B", "MKTG 402", "AREA B", "MKTG 402", ""],
-      ["AREA B", "MKTG 402", "", "", ""],
-      ["", "", "", "", ""],
+      ["AREA B", "MKTG 402", "", "MKTG 301", ""],
+      ["", "MKTG 301", "", "MKTG 301", ""],
       ["", "", "", "", ""]
     ]
   },
@@ -1220,18 +1220,18 @@ window.BLOCK_PLANS = {
     ]
   },
   "psir|4": {
-    "note": "3 cores from list 1 and 2 from list 2, but SU offers only 2 of each in Fall: SOC 201 (Mon/Wed, discussion Friday), POLS 455 (list 1) and IR 405, IR 489 (list 2) on Tue/Thu. IR 405 is a 3 h Friday afternoon class at SU; here it moves to Tue/Thu.",
+    "note": "3 cores from list 1 and 2 from list 2, but SU offers only 2 of each in Fall: SOC 201 (Mon/Wed, discussion Friday), POLS 455 (list 1) and IR 405, IR 489 (list 2) on Tue/Thu. IR 405 is a 3 h Friday afternoon class at SU; here it moves to Tue/Thu. More core electives placed here so every core course has a time and runs in both terms: CONF 400, IR 301, IR 394, LAW 311, POLS 251, POLS 353, POLS 404, POLS 492. CONF 400, IR 301, IR 394, LAW 311, POLS 251, POLS 353, POLS 404, POLS 492 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["SOC 201", "POLS 455", "SOC 201", "POLS 455", ""],
-      ["SOC 201", "POLS 455", "", "IR 405", "SOC 201 D"],
-      ["", "IR 405", "", "IR 405", ""],
-      ["", "IR 489", "", "IR 489", "PRAYER"],
-      ["", "IR 489", "", "", "PRAYER"],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
+      ["SOC 201", "POLS 455 / LAW 311", "SOC 201", "POLS 455 / LAW 311", ""],
+      ["SOC 201", "POLS 455 / LAW 311", "", "IR 405 / POLS 251", "SOC 201 D"],
+      ["", "IR 405 / POLS 251", "", "IR 405 / POLS 251", ""],
+      ["", "IR 489 / POLS 353", "", "IR 489 / POLS 353", "PRAYER"],
+      ["", "IR 489 / POLS 353", "", "CONF 400 / POLS 404", "PRAYER"],
+      ["", "CONF 400 / POLS 404", "", "CONF 400 / POLS 404", ""],
+      ["", "IR 301 / POLS 492", "", "IR 301 / POLS 492", ""],
+      ["", "IR 301 / POLS 492", "", "IR 394", ""],
+      ["", "IR 394", "", "IR 394", ""],
       ["", "", "", "", ""]
     ]
   },
@@ -1348,18 +1348,18 @@ window.BLOCK_PLANS = {
     ]
   },
   "psy|4": {
-    "note": "PSY 350 on Mon/Wed. SPS 303 keeps this year's SU times and discussion groups. 3 cores from 5 on Tue/Thu, at the same times as Year 2: ORG 302, PSY 311, PSY 360, PSY 315, PSY 314.",
+    "note": "PSY 350 on Mon/Wed. SPS 303 keeps this year's SU times and discussion groups. 3 cores from 5 on Tue/Thu, at the same times as Year 2: ORG 302, PSY 311, PSY 360, PSY 315, PSY 314. More core electives placed here so every core course has a time and runs in both terms: PSY 203, PSY 306, PSY 316, PSY 341, PSY 361, PSY 364, PSY 443. PSY 203, PSY 306, PSY 316, PSY 341, PSY 361, PSY 364, PSY 443 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
-      ["", "", "", "", ""],
-      ["", "", "", "ORG 302", "SPS 303-A / SPS 303-B"],
-      ["", "ORG 302", "", "ORG 302", "SPS 303-A / SPS 303-B"],
-      ["PSY 350", "PSY 311", "PSY 350", "PSY 311", "PRAYER"],
-      ["PSY 350", "PSY 311", "", "PSY 360", "PRAYER"],
-      ["", "PSY 360", "", "PSY 360", "SPS 303-1 D"],
-      ["", "PSY 315", "", "PSY 315", "SPS 303-2 D"],
-      ["", "PSY 315", "", "PSY 314", "SPS 303-3 D"],
-      ["", "PSY 314", "", "PSY 314", ""],
+      ["", "PSY 203 / PSY 306", "", "PSY 203 / PSY 306", ""],
+      ["", "PSY 203 / PSY 306", "", "ORG 302 / PSY 316", "SPS 303-A / SPS 303-B"],
+      ["", "ORG 302 / PSY 316", "", "ORG 302 / PSY 316", "SPS 303-A / SPS 303-B"],
+      ["PSY 350", "PSY 311 / PSY 341", "PSY 350", "PSY 311 / PSY 341", "PRAYER"],
+      ["PSY 350", "PSY 311 / PSY 341", "", "PSY 360 / PSY 361", "PRAYER"],
+      ["", "PSY 360 / PSY 361", "", "PSY 360 / PSY 361", "SPS 303-1 D"],
+      ["", "PSY 315 / PSY 364", "", "PSY 315 / PSY 364", "SPS 303-2 D"],
+      ["", "PSY 315 / PSY 364", "", "PSY 314 / PSY 443", "SPS 303-3 D"],
+      ["", "PSY 314 / PSY 443", "", "PSY 314 / PSY 443", ""],
       ["", "", "", "", ""]
     ]
   },
@@ -1476,18 +1476,18 @@ window.BLOCK_PLANS = {
     ]
   },
   "vacd|4": {
-    "note": "3 cores from list 2, but SU offers list 2 only in Spring: VA 402, VA 404 and VA 234 are placed here with their Spring hours (VA 234 also in Year 2 Spring, a different term). 3 area electives (placeholders) on Tue/Thu.",
+    "note": "3 cores from list 2, but SU offers list 2 only in Spring: VA 402, VA 404 and VA 234 are placed here with their Spring hours (VA 234 also in Year 2 Spring, a different term). 3 area electives (placeholders) on Tue/Thu. More core electives placed here so every core course has a time and runs in both terms: HART 413, HART 426, VA 304, VA 420. HART 413, HART 426, VA 304, VA 420 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
       ["VA 402", "AREA A", "VA 402", "AREA A", ""],
-      ["VA 402", "AREA A", "VA 402", "", ""],
-      ["", "", "", "", ""],
+      ["VA 402", "AREA A", "VA 402", "HART 413 / VA 304", ""],
+      ["", "HART 413 / VA 304", "", "HART 413 / VA 304", ""],
       ["", "AREA B", "", "AREA B", "PRAYER"],
-      ["", "AREA B", "", "VA 234", "PRAYER"],
-      ["", "VA 234", "", "VA 234", ""],
+      ["", "AREA B", "", "VA 234 / VA 420", "PRAYER"],
+      ["", "VA 234 / VA 420", "", "VA 234 / VA 420", ""],
       ["VA 404", "AREA C", "VA 404", "AREA C", ""],
-      ["VA 404", "AREA C", "", "", ""],
-      ["", "", "", "", ""],
+      ["VA 404", "AREA C", "", "HART 426", ""],
+      ["", "HART 426", "", "HART 426", ""],
       ["", "", "", "", ""]
     ]
   },

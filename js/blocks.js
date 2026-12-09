@@ -47,7 +47,17 @@
   const SPRING = Object.values(window.SU_SCHEDULES || {}).find((d) => d?.term?.endsWith('02')) || window.COURSE_DATA;
   const timetable = () => (state.sem % 2 ? SPRING : window.COURSE_DATA);
   const seasonName = () => (state.sem % 2 ? 'Spring' : 'Fall');
-  const course = (code) => timetable().courses.find((c) => S.canonicalCode(c.code) === S.canonicalCode(code));
+  const otherTimetable = () => (state.sem % 2 ? window.COURSE_DATA : SPRING);
+  // Required and core courses run in both terms at one time: a course SU teaches only in the other
+  // term uses that term's hours.
+  const find = (tt, code) => tt.courses.find((c) => S.canonicalCode(c.code) === S.canonicalCode(code));
+  const course = (code) => find(timetable(), code) || find(otherTimetable(), code);
+  // Courses written in any block plan (either term)
+  const anyPlan = () => {
+    const out = new Set();
+    for (const p of Object.values({ ...FILE, ...local })) for (const row of p.grid || []) for (const cell of row) for (const e of entries(cell)) if (!e.other) out.add(e.code);
+    return out;
+  };
   // Hours per week in SU's timetable by class type ('' lecture, R, L, …), from each type's first section.
   function hoursOf(code) {
     const c = course(code);
@@ -165,7 +175,7 @@
     function hoursLine(code) {
       const need = hoursOf(code);
       const bySec = placed.get(code) || new Map();
-      if (!need) return `<span class="muted">not in the ${seasonName()} timetable</span>`;
+      if (!need) return '<span class="muted">not in SU’s timetable this year (3 h lecture assumed)</span>';
       if (!Object.values(need).some((n) => n > 0)) return '<span class="badge plain">no fixed time</span>';
       const named = [...bySec.keys()].filter(Boolean).sort();
       const base = bySec.get('') || {};
@@ -196,13 +206,14 @@
     }
     for (const [id, n] of slots) {
       const cat = catName(id);
-      const offered = cat.courses.filter((c) => course(c));
+      const everywhere = anyPlan();
+      const offered = cat.courses.filter((c) => course(c) || everywhere.has(c));
       const used = offered.filter((c) => placed.has(c));
       h += `<li><span class="chip ${esc(cat.kind)}">${n} × ${esc(cat.name)}</span>`;
       if (offered.length && offered.length <= 40) {
-        h += `<div class="small">Offered this ${seasonName()}: ${offered.map((c) => `<span class="${placed.has(c) ? 'in' : 'muted'}">${esc(c)}</span>`).join(', ')}</div>`;
+        h += `<div class="small">Run in Fall and Spring (bold: in this grid): ${offered.map((c) => `<span class="${placed.has(c) ? 'in' : 'muted'}">${esc(c)}</span>`).join(', ')}</div>`;
         for (const c of used) h += `<div>${esc(c)} ${hoursLine(c)}</div>`;
-      } else if (offered.length) h += `<div class="small muted">${offered.length} offered this ${seasonName()}</div>`;
+      } else if (offered.length) h += `<div class="small muted">${offered.length} run in Fall and Spring</div>`;
       h += '</li>';
     }
     // courses in the grid that are not in this semester's plan
