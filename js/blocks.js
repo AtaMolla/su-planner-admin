@@ -41,7 +41,11 @@
   fillEntries();
 
   // ---------- course facts ----------
-  const course = (code) => window.COURSE_DATA.courses.find((c) => S.canonicalCode(c.code) === S.canonicalCode(code));
+  // Fall semesters (even index) use the Fall timetable, Spring ones the Spring timetable.
+  const SPRING = Object.values(window.SU_SCHEDULES || {}).find((d) => d?.term?.endsWith('02')) || window.COURSE_DATA;
+  const timetable = () => (state.sem % 2 ? SPRING : window.COURSE_DATA);
+  const seasonName = () => (state.sem % 2 ? 'Spring' : 'Fall');
+  const course = (code) => timetable().courses.find((c) => S.canonicalCode(c.code) === S.canonicalCode(code));
   // Hours per week in SU's timetable by class type ('' lecture, R, L, …), from each type's first section.
   function hoursOf(code) {
     const c = course(code);
@@ -84,8 +88,9 @@
   function colourMap(grid) {
     const m = new Map();
     for (const row of grid) for (const cell of row) for (const e of entries(cell)) {
-      if (e.other || m.has(e.code)) continue;
-      m.set(e.code, PALETTE[m.size % PALETTE.length]);
+      const k = e.other ? e.raw : e.code;
+      if (BLOCKED.has(k) || m.has(k)) continue;
+      m.set(k, PALETTE[m.size % PALETTE.length]);
     }
     return m;
   }
@@ -102,7 +107,7 @@
         const es = entries(text);
         let style = '';
         if (BLOCKED.has(text.trim().toUpperCase())) style = 'class="blocked"';
-        else if (es.length === 1 && !es[0].other) style = `style="background:${colours.get(es[0].code)}"`;
+        else if (es.length === 1) style = `style="background:${colours.get(es[0].other ? es[0].raw : es[0].code)}"`;
         else if (es.length > 1) style = 'class="multi"';
         const edge = r === 0 || r === ROWS - 1 ? ' edge' : '';
         const block = r >= 1 && r <= 9 && (r - 1) % 3 === 2 ? ' block-end' : '';
@@ -134,7 +139,7 @@
     function hoursLine(code) {
       const need = hoursOf(code);
       const have = placed.get(code) || {};
-      if (!need) return '<span class="muted">not in the Fall timetable</span>';
+      if (!need) return `<span class="muted">not in the ${seasonName()} timetable</span>`;
       if (!Object.values(need).some((n) => n > 0)) return '<span class="badge plain">no fixed time</span>';
       const types = [...new Set([...Object.keys(need), ...Object.keys(have)])].filter((t) => typeShort[t] !== undefined);
       return types.map((t) => {
@@ -159,9 +164,9 @@
       const used = offered.filter((c) => placed.has(c));
       h += `<li><span class="chip ${esc(cat.kind)}">${n} × ${esc(cat.name)}</span>`;
       if (offered.length && offered.length <= 40) {
-        h += `<div class="small">Offered this Fall: ${offered.map((c) => `<span class="${placed.has(c) ? 'in' : 'muted'}">${esc(c)}</span>`).join(', ')}</div>`;
+        h += `<div class="small">Offered this ${seasonName()}: ${offered.map((c) => `<span class="${placed.has(c) ? 'in' : 'muted'}">${esc(c)}</span>`).join(', ')}</div>`;
         for (const c of used) h += `<div>${esc(c)} ${hoursLine(c)}</div>`;
-      } else if (offered.length) h += `<div class="small muted">${offered.length} offered this Fall</div>`;
+      } else if (offered.length) h += `<div class="small muted">${offered.length} offered this ${seasonName()}</div>`;
       h += '</li>';
     }
     // courses in the grid that are not in this semester's plan
