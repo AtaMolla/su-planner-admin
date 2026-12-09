@@ -3,6 +3,134 @@
    grid = 11 rows (08:40 … 18:40) × 5 days (Mon … Fri); a cell holds course codes, several split by " / ".
    Edits on the page are kept in the browser; "Download data file" writes this file again. */
 window.BLOCK_PLANS = {
+  "bio|0": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 191", "SPS 101", "", "", ""],
+      ["HIST 191", "SPS 101", "", "NS 101 R", "MATH 101 R"],
+      ["", "MATH 101", "", "NS 101 R", "MATH 101 R"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "bio|1": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 192", "SPS 102", "", "AL 102", ""],
+      ["HIST 192", "SPS 102", "", "NS 102 R", "MATH 102 R"],
+      ["", "MATH 102", "", "NS 102 R", "MATH 102 R"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "bio|2": {
+    "note": "NS 207 (lab) on Mon/Wed, NS 201 (no recitation) on Tue/Thu, CHEM 212 at MAT's time (lab Thu 16:40). NS 207 is only in SU's Spring timetable, so its hours are Spring's. 1 core: MATH 203-B, ENS 205 (shared times) or BIO 363 (Tue/Thu). University course: HUM 201, 202, 207 at this year's SU times. PROJ 201 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["NS 207", "NS 201", "NS 207", "NS 201", "MATH 203 R"],
+      ["NS 207", "NS 201", "MATH 203-B / HUM 202", "HUM 201-A D / HUM 202-A D / HUM 207-A D", ""],
+      ["MATH 203-B", "", "MATH 203-B / HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", ""],
+      ["ENS 205", "BIO 363 / HUM 201", "ENS 205", "BIO 363", "PRAYER"],
+      ["ENS 205", "BIO 363 / HUM 201", "", "", "PRAYER"],
+      ["", "HUM 207", "", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "ENS 205 R"],
+      ["", "HUM 207", "", "HUM 201-D D / HUM 202-D D / HUM 207-D D", "ENS 205 R"],
+      ["", "", "CHEM 212", "CHEM 212 L", "NS 207 L"],
+      ["CHEM 212", "", "CHEM 212", "CHEM 212 L", "NS 207 L"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "bio|3": {
+    "note": "BIO 321, BIO 303, BIO 335 (3 h labs) on Mon/Wed. Three 3 h labs don't fit in Friday's 7 hours, so BIO 303's lab is on Thursday 14:40–17:30 (SU's day for it). All three are only in SU's Fall timetable, so their hours are Fall's. 2 cores: BIO 460, PHYS 412 (Mon/Wed) or BIO 436, BIO 446, BIO 467 (Tue/Thu).",
+    "grid": [
+      ["", "", "", "", ""],
+      ["BIO 321", "BIO 436", "BIO 321", "BIO 436", "BIO 321 L"],
+      ["BIO 321", "BIO 436", "", "BIO 446", "BIO 321 L"],
+      ["", "BIO 446", "", "BIO 446", "BIO 321 L"],
+      ["BIO 303", "BIO 467", "BIO 303", "BIO 467", "PRAYER"],
+      ["BIO 303", "BIO 467", "BIO 460", "", "PRAYER"],
+      ["BIO 460", "", "BIO 460", "BIO 303 L", "BIO 335 L"],
+      ["BIO 335", "", "BIO 335", "BIO 303 L", "BIO 335 L"],
+      ["BIO 335", "", "PHYS 412", "BIO 303 L", "BIO 335 L"],
+      ["PHYS 412", "", "PHYS 412", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "bio|4": {
+    "note": "BIO 301, BIO 332 (3 h labs) and ENS 210 on Mon/Wed. The two 3 h labs take Friday, so ENS 210's lab is on Thursday 16:40–18:30. BIO 301 and BIO 332 are only in SU's Spring timetable, so their hours are Spring's. 2 cores: BIO 423 (Mon/Wed) or BIO 407, BIO 363 (same time as Year 2), BIO 444 (Tue/Thu).",
+    "grid": [
+      ["", "", "", "", ""],
+      ["BIO 301", "", "BIO 301", "", "BIO 301 L"],
+      ["BIO 301", "", "BIO 423", "BIO 407", "BIO 301 L"],
+      ["BIO 423", "BIO 407", "BIO 423", "BIO 407", "BIO 301 L"],
+      ["BIO 332", "BIO 363", "BIO 332", "BIO 363", "PRAYER"],
+      ["BIO 332", "BIO 363", "", "", "PRAYER"],
+      ["", "", "", "", "BIO 332 L"],
+      ["ENS 210", "BIO 444", "ENS 210", "BIO 444", "BIO 332 L"],
+      ["ENS 210", "BIO 444", "", "ENS 210 L", "BIO 332 L"],
+      ["", "", "", "ENS 210 L", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "bio|5": {
+    "note": "NS 216 (no recitation) on Tue/Thu. SPS 303 keeps this year's SU times and discussion groups. 4 cores from 5, at the same times as Year 2: BIO 460, PHYS 412 (Mon/Wed), BIO 436, BIO 446, BIO 467 (Tue/Thu). BIO 310 is not an option here: its lab meets SPS 303.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["", "BIO 436", "", "BIO 436", ""],
+      ["", "BIO 436", "", "BIO 446", "SPS 303-A / SPS 303-B"],
+      ["", "BIO 446", "", "BIO 446", "SPS 303-A / SPS 303-B"],
+      ["", "BIO 467", "", "BIO 467", "PRAYER"],
+      ["", "BIO 467", "BIO 460", "", "PRAYER"],
+      ["BIO 460", "", "BIO 460", "", "SPS 303-1 D"],
+      ["", "NS 216", "", "NS 216", "SPS 303-2 D"],
+      ["", "NS 216", "PHYS 412", "", "SPS 303-3 D"],
+      ["PHYS 412", "", "PHYS 412", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "bio|6": {
+    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). 1 core: BIO 407, BIO 363, BIO 444 (Tue/Thu, same times as Year 3). Area and free electives are other departments' courses: placeholders show where they should go.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "", "AREA A", "", "ENS 491 R"],
+      ["AREA A", "", "AREA B", "BIO 407", "ENS 491 R"],
+      ["AREA B", "BIO 407", "AREA B", "BIO 407", ""],
+      ["AREA C", "BIO 363", "AREA C", "BIO 363", "PRAYER"],
+      ["AREA C", "BIO 363", "", "", "PRAYER"],
+      ["", "", "", "", ""],
+      ["FREE A", "BIO 444", "FREE A", "BIO 444", ""],
+      ["FREE A", "BIO 444", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "bio|7": {
+    "note": "ENS 492 has no fixed time. 4 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "FREE D", "", "PRAYER"],
+      ["FREE D", "", "FREE D", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
   "cs|0": {
     "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
     "grid": [
