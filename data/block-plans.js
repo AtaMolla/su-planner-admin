@@ -164,7 +164,7 @@ window.BLOCK_PLANS = {
     ]
   },
   "dsa|2": {
-    "note": "MATH 212 and MATH 203 at the same times as IE; DSA 201 on Mon/Wed block 2 (2nd half). 11:40 free for lunch. 1 core: MATH 204 or ENS 208 (section A or B). PROJ 201 has no fixed time. Sections: MATH 212 A or B (blocks 1/3; C on block 2 meets with DSA 201), MATH 203-B is on block 1. Pick one section of each that fits. University course: HUM 201, 202 and 207 keep this year's SU times and discussion groups (Thu 10:40 A, 11:40 B, 14:40 C, 15:40 D).",
+    "note": "MATH 212 and MATH 203 at the same times as IE; DSA 201 on Mon/Wed block 2 (2nd half). 11:40 free for lunch. 1 core: MATH 204 or ENS 208 (section A or B). PROJ 201 has no fixed time. Sections: MATH 212 A or B (blocks 1/3; C on block 2 meets with DSA 201), MATH 203-B is on block 1. Pick one section of each that fits. University course: HUM 201, 202 and 207 keep this year's SU times and discussion groups (Thu 10:40 A, 11:40 B, 14:40 C, 15:40 D). MATH 212 R on Fri 17:40 (not 14:40) so it does not meet PHYS 113 L (EE Year 3 takes both).",
     "grid": [
       ["", "", "", "", ""],
       ["MATH 212-A", "ENS 208-A", "MATH 212-A", "ENS 208-A", "MATH 203 R"],
@@ -172,10 +172,10 @@ window.BLOCK_PLANS = {
       ["MATH 203-B", "", "MATH 203-B / HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", "DSA 201 R"],
       ["MATH 203-A", "ENS 208-B / HUM 201", "MATH 203-A", "ENS 208-B", "PRAYER"],
       ["MATH 203-A", "ENS 208-B / HUM 201", "DSA 201", "", "PRAYER"],
-      ["DSA 201", "HUM 207", "DSA 201", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "MATH 212 R"],
+      ["DSA 201", "HUM 207", "DSA 201", "HUM 201-C D / HUM 202-C D / HUM 207-C D", ""],
       ["MATH 212-B", "HUM 207", "MATH 212-B", "HUM 201-D D / HUM 202-D D / HUM 207-D D", ""],
       ["MATH 212-B", "", "MATH 204 / MATH 212-B", "", "MATH 204 R"],
-      ["MATH 204", "", "MATH 204", "", ""],
+      ["MATH 204", "", "MATH 204", "", "MATH 212 R"],
       ["", "", "", "", ""]
     ]
   },
@@ -259,6 +259,134 @@ window.BLOCK_PLANS = {
       ["", "", "", "", ""]
     ]
   },
+  "ee|0": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 191", "SPS 101", "", "", ""],
+      ["HIST 191", "SPS 101", "", "NS 101 R", "MATH 101 R"],
+      ["", "MATH 101", "", "NS 101 R", "MATH 101 R"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "ee|1": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 192", "SPS 102", "", "AL 102", ""],
+      ["HIST 192", "SPS 102", "", "NS 102 R", "MATH 102 R"],
+      ["", "MATH 102", "", "NS 102 R", "MATH 102 R"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "ee|2": {
+    "note": "ENS 203, ENS 201 and ENS 211 (recitations) each get a Mon/Wed half-block; MATH 203 A or B at the shared times. ENS 201 is only in SU's Spring timetable, so its hours are Spring's. 1 core: EE 311 (Mon/Wed block 3) or EE 234 (Thu 12:40–14:30, SU's 2 h course). University course: HUM 201, 202 and 207 at this year's SU times and discussion groups. Recitations fill Friday.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["ENS 203", "", "ENS 203", "", "MATH 203 R"],
+      ["ENS 203", "", "MATH 203-B / HUM 202", "HUM 201-A D / HUM 202-A D / HUM 207-A D", "ENS 201 R"],
+      ["MATH 203-B", "", "MATH 203-B / HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", "ENS 201 R"],
+      ["MATH 203-A", "HUM 201", "MATH 203-A", "EE 234", "PRAYER"],
+      ["MATH 203-A", "HUM 201", "ENS 201", "EE 234", "PRAYER"],
+      ["ENS 201", "HUM 207", "ENS 201", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "ENS 211 R"],
+      ["ENS 211", "HUM 207", "ENS 211", "HUM 201-D D / HUM 202-D D / HUM 207-D D", "ENS 211 R"],
+      ["ENS 211", "", "EE 311", "", "EE 311 R"],
+      ["EE 311", "", "EE 311", "", "ENS 203 R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "ee|3": {
+    "note": "EE 202, EE 321 (same time as CS) and MATH 204 sections A/B on Mon/Wed; EE 200 (no recitation) on Tue/Thu block 2. Recitations and labs fill Friday. 2 cores: EE 314 (Mon/Wed), EE 406, ENS 311 (Tue/Thu).",
+    "grid": [
+      ["", "", "", "", ""],
+      ["EE 202", "EE 406", "EE 202", "EE 406", "MATH 204 R"],
+      ["EE 202", "EE 406", "MATH 204-B", "", "EE 202 R"],
+      ["MATH 204-B", "", "MATH 204-B", "", "EE 202 R"],
+      ["EE 314", "EE 200", "EE 314", "EE 200", "PRAYER"],
+      ["EE 314", "EE 200", "EE 321", "", "PRAYER"],
+      ["EE 321", "", "EE 321", "", "EE 314 R"],
+      ["MATH 204-A", "ENS 311", "MATH 204-A", "ENS 311", "EE 314 R"],
+      ["MATH 204-A", "ENS 311", "", "", "EE 321 L"],
+      ["", "", "", "", "EE 321 L"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "ee|4": {
+    "note": "MATH 212 A (block 1) or B (block 3); section C meets with PHYS 113. PHYS 113 at the shared time; EE 308 (only in SU's Spring timetable, so Spring hours) on block 2. 2 cores: EE 414, EE 311 (Mon/Wed), EE 409 (Tue/Thu), EE 234 (Thu). PROJ 201 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["MATH 212-A", "EE 409", "MATH 212-A", "EE 409", "EE 414 R"],
+      ["MATH 212-A", "EE 409", "MATH 212-A", "", "EE 308 L"],
+      ["", "", "", "", "EE 308 L"],
+      ["EE 308", "", "EE 308", "EE 234", "PRAYER"],
+      ["EE 308", "", "PHYS 113", "EE 234", "PRAYER"],
+      ["PHYS 113", "", "PHYS 113", "", "PHYS 113 L"],
+      ["MATH 212-B / EE 414", "", "MATH 212-B / EE 414", "", "PHYS 113 L"],
+      ["MATH 212-B / EE 414", "", "MATH 212-B / EE 311", "", "EE 311 R"],
+      ["EE 311", "", "EE 311", "", "MATH 212 R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "ee|5": {
+    "note": "Needs 4 cores: EE 410, EE 314, EE 413, EE 402 (Mon/Wed) and EE 406, ENS 311 (Tue/Thu), at the same times as Year 2. SPS 303 keeps this year's SU times and discussion groups.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["", "EE 406", "", "EE 406", "EE 410 R"],
+      ["", "EE 406", "EE 410", "", "SPS 303-A / SPS 303-B"],
+      ["EE 410", "", "EE 410", "", "SPS 303-A / SPS 303-B"],
+      ["EE 314", "", "EE 314", "", "PRAYER"],
+      ["EE 314", "", "", "", "PRAYER"],
+      ["", "", "", "", "SPS 303-1 D / EE 314 R"],
+      ["EE 413", "ENS 311", "EE 413", "ENS 311", "SPS 303-2 D / EE 314 R"],
+      ["EE 413", "ENS 311", "EE 402", "", "SPS 303-3 D / EE 402 L"],
+      ["EE 402", "", "EE 402", "", "EE 413 R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "ee|6": {
+    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). Area and free electives are other departments' courses: placeholders show where they should go.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "", "AREA A", "", "ENS 491 R"],
+      ["AREA A", "", "AREA B", "", "ENS 491 R"],
+      ["AREA B", "", "AREA B", "", ""],
+      ["AREA C", "", "AREA C", "", "PRAYER"],
+      ["AREA C", "", "FREE A", "", "PRAYER"],
+      ["FREE A", "", "FREE A", "", ""],
+      ["", "FREE B", "", "FREE B", ""],
+      ["", "FREE B", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "ee|7": {
+    "note": "ENS 492 has no fixed time. 3 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "", "", "PRAYER"],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
   "ie|0": {
     "note": "First-year courses keep SU's times (locked). One clash-free set of SU sections: SPS 101 A, HIST 191 A, IF 100 A + R C1, MATH 101 A + R B1, NS 101 C + R B1, SPS 101 D A1, TLL 101 E1. CIP 101N has no fixed time.",
     "grid": [
@@ -292,7 +420,7 @@ window.BLOCK_PLANS = {
     ]
   },
   "ie|2": {
-    "note": "MATH 212 (4 h) takes a whole Mon/Wed block; 11:40 left free for lunch. Core options CS 201 and MATH 204 (block 3) never clash with required courses. CS 201 sits in block 3 so it does not meet with PHYS 113 (CS Year 2 Fall needs both); DSA 210 is left out of Fall for that reason. ENS 208 sections A and B on Tue/Thu blocks 1 and 2. PROJ 201 has no fixed time. Sections: MATH 212 A/B/C take Mon/Wed blocks 1/3/2 (SU's 4th section D has no Mon/Wed block left), MATH 203-B is on block 1. Pick one section of each that fits. University course: HUM 201, 202 and 207 keep this year's SU times and discussion groups (Thu 10:40 A, 11:40 B, 14:40 C, 15:40 D).",
+    "note": "MATH 212 (4 h) takes a whole Mon/Wed block; 11:40 left free for lunch. Core options CS 201 and MATH 204 (block 3) never clash with required courses. CS 201 sits in block 3 so it does not meet with PHYS 113 (CS Year 2 Fall needs both); DSA 210 is left out of Fall for that reason. ENS 208 sections A and B on Tue/Thu blocks 1 and 2. PROJ 201 has no fixed time. Sections: MATH 212 A/B/C take Mon/Wed blocks 1/3/2 (SU's 4th section D has no Mon/Wed block left), MATH 203-B is on block 1. Pick one section of each that fits. University course: HUM 201, 202 and 207 keep this year's SU times and discussion groups (Thu 10:40 A, 11:40 B, 14:40 C, 15:40 D). MATH 212 R on Fri 17:40 (not 14:40) so it does not meet PHYS 113 L (EE Year 3 takes both).",
     "grid": [
       ["", "", "", "", ""],
       ["MATH 212-A / CS 201-B", "ENS 208-A", "MATH 212-A / CS 201-B", "ENS 208-A", "MATH 203 R"],
@@ -300,10 +428,10 @@ window.BLOCK_PLANS = {
       ["MATH 203-B", "", "MATH 203-B / HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", "CS 201 R"],
       ["MATH 203-A / MATH 212-C", "ENS 208-B / HUM 201", "MATH 203-A / MATH 212-C", "ENS 208-B", "PRAYER"],
       ["MATH 203-A / MATH 212-C", "ENS 208-B / HUM 201", "MATH 212-C", "", "PRAYER"],
-      ["", "HUM 207", "", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "MATH 212 R"],
+      ["", "HUM 207", "", "HUM 201-C D / HUM 202-C D / HUM 207-C D", ""],
       ["CS 201-A / MATH 212-B", "HUM 207", "CS 201-A / MATH 212-B", "HUM 201-D D / HUM 202-D D / HUM 207-D D", ""],
       ["CS 201-A / MATH 212-B", "", "MATH 204 / MATH 212-B", "", "MATH 204 R"],
-      ["MATH 204", "", "MATH 204", "", ""],
+      ["MATH 204", "", "MATH 204", "", "MATH 212 R"],
       ["", "", "", "", ""]
     ]
   },
