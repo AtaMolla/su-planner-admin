@@ -292,7 +292,7 @@ window.BLOCK_PLANS = {
     ]
   },
   "ee|2": {
-    "note": "ENS 203, ENS 201 and ENS 211 (recitations) each get a Mon/Wed half-block; MATH 203 A or B at the shared times. ENS 201 is only in SU's Spring timetable, so its hours are Spring's. 1 core: EE 311 (Mon/Wed block 3) or EE 234 (Thu 12:40–14:30, SU's 2 h course). University course: HUM 201, 202 and 207 at this year's SU times and discussion groups. Recitations fill Friday.",
+    "note": "ENS 203, ENS 201 and ENS 211 (recitations) each get a Mon/Wed half-block; MATH 203 A or B at the shared times. ENS 201 is only in SU's Spring timetable, so its hours are Spring's. 1 core: EE 311 (Mon/Wed block 3) or EE 234 (Thu 12:40–14:30, SU's 2 h course). University course: HUM 201, 202 and 207 at this year's SU times and discussion groups. Recitations fill Friday. ENS 203 R Fri 16:40 and EE 311 R 17:40 (ENS 203 R must miss MATH 212 R at 17:40 for ME Year 2).",
     "grid": [
       ["", "", "", "", ""],
       ["ENS 203", "", "ENS 203", "", "MATH 203 R"],
@@ -302,8 +302,8 @@ window.BLOCK_PLANS = {
       ["MATH 203-A", "HUM 201", "ENS 201", "EE 234", "PRAYER"],
       ["ENS 201", "HUM 207", "ENS 201", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "ENS 211 R"],
       ["ENS 211", "HUM 207", "ENS 211", "HUM 201-D D / HUM 202-D D / HUM 207-D D", "ENS 211 R"],
-      ["ENS 211", "", "EE 311", "", "EE 311 R"],
-      ["EE 311", "", "EE 311", "", "ENS 203 R"],
+      ["ENS 211", "", "EE 311", "", "ENS 203 R"],
+      ["EE 311", "", "EE 311", "", "EE 311 R"],
       ["", "", "", "", ""]
     ]
   },
@@ -324,7 +324,7 @@ window.BLOCK_PLANS = {
     ]
   },
   "ee|4": {
-    "note": "MATH 212 A (block 1) or B (block 3); section C meets with PHYS 113. PHYS 113 at the shared time; EE 308 (only in SU's Spring timetable, so Spring hours) on block 2. 2 cores: EE 414, EE 311 (Mon/Wed), EE 409 (Tue/Thu), EE 234 (Thu). PROJ 201 has no fixed time.",
+    "note": "MATH 212 A (block 1) or B (block 3); section C meets with PHYS 113. PHYS 113 at the shared time; EE 308 (only in SU's Spring timetable, so Spring hours) on block 2. 2 cores: EE 414 (Mon/Wed), EE 409 (Tue/Thu), EE 234 (Thu). PROJ 201 has no fixed time. EE 311 is not an option here: its recitation (Fri 17:40) meets MATH 212 R.",
     "grid": [
       ["", "", "", "", ""],
       ["MATH 212-A", "EE 409", "MATH 212-A", "EE 409", "EE 414 R"],
@@ -334,8 +334,8 @@ window.BLOCK_PLANS = {
       ["EE 308", "", "PHYS 113", "EE 234", "PRAYER"],
       ["PHYS 113", "", "PHYS 113", "", "PHYS 113 L"],
       ["MATH 212-B / EE 414", "", "MATH 212-B / EE 414", "", "PHYS 113 L"],
-      ["MATH 212-B / EE 414", "", "MATH 212-B / EE 311", "", "EE 311 R"],
-      ["EE 311", "", "EE 311", "", "MATH 212 R"],
+      ["MATH 212-B / EE 414", "", "MATH 212-B", "", ""],
+      ["", "", "", "", "MATH 212 R"],
       ["", "", "", "", ""]
     ]
   },
@@ -509,6 +509,134 @@ window.BLOCK_PLANS = {
       ["FREE C", "", "FREE C", "", "PRAYER"],
       ["FREE C", "", "", "", "PRAYER"],
       ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "me|0": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 191", "SPS 101", "", "", ""],
+      ["HIST 191", "SPS 101", "", "NS 101 R", "MATH 101 R"],
+      ["", "MATH 101", "", "NS 101 R", "MATH 101 R"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "me|1": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 192", "SPS 102", "", "AL 102", ""],
+      ["HIST 192", "SPS 102", "", "NS 102 R", "MATH 102 R"],
+      ["", "MATH 102", "", "NS 102 R", "MATH 102 R"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "me|2": {
+    "note": "ENS 203 (EE's time) and CS 201-A leave MATH 212-C as the only section that fits; ENS 204 on Mon/Wed block 3. 1 core on Tue/Thu: ME 405, ME 435, ME 408. University course: HUM 201, 202, 207 at this year's SU times. Recitations fill Friday.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["ENS 203", "ME 405", "ENS 203", "ME 405", ""],
+      ["ENS 203", "ME 405", "HUM 202", "ME 435 / HUM 201-A D / HUM 202-A D / HUM 207-A D", "CS 201 R"],
+      ["", "ME 435", "HUM 202", "ME 435 / HUM 201-B D / HUM 202-B D / HUM 207-B D", "CS 201 R"],
+      ["MATH 212-C", "ME 408 / HUM 201", "MATH 212-C", "ME 408", "PRAYER"],
+      ["MATH 212-C", "ME 408 / HUM 201", "MATH 212-C", "", "PRAYER"],
+      ["", "HUM 207", "", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "ENS 204 R"],
+      ["CS 201-A", "HUM 207", "CS 201-A", "HUM 201-D D / HUM 202-D D / HUM 207-D D", "ENS 204 R"],
+      ["CS 201-A", "", "ENS 204", "", "ENS 203 R"],
+      ["ENS 204", "", "ENS 204", "", "MATH 212 R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "me|3": {
+    "note": "ENS 206, ENS 214, ME 301 on Mon/Wed; ENS 311 at its shared Tue/Thu time. ME 301 is only in SU's Fall timetable, so its hours are Fall's. 2 cores: ME 309 (Mon/Wed), ME 402, ME 441, EE 200 (Tue/Thu, EE's time). PROJ 201 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["ENS 206", "ME 402", "ENS 206", "ME 402", "ME 301 R"],
+      ["ENS 206", "ME 402", "ME 309", "ME 441", "ENS 206 R"],
+      ["ME 309", "ME 441", "ME 309", "ME 441", "ENS 206 R"],
+      ["ENS 214", "EE 200", "ENS 214", "EE 200", "PRAYER"],
+      ["ENS 214", "EE 200", "", "", "PRAYER"],
+      ["", "", "", "", "ENS 214 R"],
+      ["ME 301", "ENS 311", "ME 301", "ENS 311", "ENS 214 R"],
+      ["ME 301", "ENS 311", "", "", "ME 309 R"],
+      ["", "", "", "", "ME 309 R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "me|4": {
+    "note": "ME 303, ME 305 and PHYS 113 (shared time) on Mon/Wed. Friday cannot hold everything: SPS 303 (SU's times) and PHYS 113's lab take it, so ME 305's lab and recitation are on Tuesday afternoon and ME 303's lab on Thursday afternoon (SU runs ME labs on Mon/Thu too). ME 305 is only in SU's Spring timetable, so its hours are Spring's. 2 cores on Tue/Thu: ME 405, ME 435, ME 408.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["ME 303", "ME 405", "ME 303", "ME 405", ""],
+      ["ME 303", "ME 405", "ME 305", "ME 435", "SPS 303-A / SPS 303-B"],
+      ["ME 305", "ME 435", "ME 305", "ME 435", "SPS 303-A / SPS 303-B"],
+      ["", "ME 408", "", "ME 408", "PRAYER"],
+      ["", "ME 408", "PHYS 113", "", "PRAYER"],
+      ["PHYS 113", "ME 305 L", "PHYS 113", "", "SPS 303-1 D / PHYS 113 L"],
+      ["", "ME 305 L", "", "ME 303 L", "SPS 303-2 D / PHYS 113 L"],
+      ["", "ME 305 R", "", "ME 303 L", "SPS 303-3 D"],
+      ["", "ME 305 R", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "me|5": {
+    "note": "CS 404 and CS 412 at their shared times; ME 403 on Mon/Wed block 1 with recitation and lab on Friday. 2 cores on Tue/Thu: ME 402, ME 441 (same as Year 2), ME 437.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["ME 403", "ME 402", "ME 403", "ME 402", ""],
+      ["ME 403", "ME 402", "", "ME 441", "ME 403 R"],
+      ["", "ME 441", "", "ME 441", "ME 403 R"],
+      ["", "CS 404", "", "CS 404", "PRAYER"],
+      ["", "CS 404", "", "", "PRAYER"],
+      ["", "", "", "", "CS 412 R"],
+      ["CS 412", "", "CS 412", "", "CS 412 R"],
+      ["CS 412", "", "", "ME 437", "ME 403 L"],
+      ["", "ME 437", "", "ME 437", "ME 403 L"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "me|6": {
+    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). ME 425 on Mon/Wed with its lab on Friday. Area and free electives are other departments' courses: placeholders show where they should go.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["ME 425", "", "ME 425", "", "ENS 491 R"],
+      ["ME 425", "", "AREA A", "", "ENS 491 R"],
+      ["AREA A", "", "AREA A", "", ""],
+      ["AREA B", "", "AREA B", "", "PRAYER"],
+      ["AREA B", "", "AREA C", "", "PRAYER"],
+      ["AREA C", "", "AREA C", "", "ME 425 L"],
+      ["FREE A", "", "FREE A", "", "ME 425 L"],
+      ["FREE A", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "me|7": {
+    "note": "ENS 492 has no fixed time. 4 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "FREE D", "", "PRAYER"],
+      ["FREE D", "", "FREE D", "", ""],
       ["", "", "", "", ""],
       ["", "", "", "", ""],
       ["", "", "", "", ""],
