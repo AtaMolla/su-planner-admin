@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SU Planner Admin – Block plans</title>
+  <meta name="description" content="A week grid per program and semester: which block each course of the suggested plan goes into.">
+  <link rel="stylesheet" href="css/admin.css?v=202612091904">
+  <link rel="stylesheet" href="css/blocks.css?v=202612091904">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand"><a href="bigrooms.html">SU<span class="bp"> Planner</span> <small>Admin</small></a></h1>
+    <nav class="page-tabs" aria-label="Pages">
+      <a href="bigrooms.html"><span class="long">Big rooms</span><span class="short">Big rooms</span></a>
+      <a href="currentschedule.html"><span class="long">Current schedule</span><span class="short">Current</span></a>
+      <a href="newschedule.html"><span class="long">New schedule</span><span class="short">New</span></a>
+      <a href="blocks.html" aria-current="page"><span class="long">Block plans</span><span class="short">Blocks</span></a>
+      <a href="others.html"><span class="long">Others</span><span class="short">Others</span></a>
+    </nav>
+    <a class="student-link" href="https://atamolla.github.io/su-planner/">Student site ↗</a>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h2>Block plans</h2>
+      <p>One week grid per program and semester. Type a course code in a cell (<code>IE 305</code>, recitation <code>IE 305 R</code>, lab <code>ENS 209 L</code>;
+        two courses in one cell: <code>IE 404 / IE 405</code>). The list on the right shows the semester's courses in the suggested plan and the hours each has in SU's timetable.</p>
+    </section>
+
+    <div class="controls">
+      <select id="prog" aria-label="Program"></select>
+      <select id="sem" aria-label="Semester"></select>
+      <select id="entry" aria-label="Curriculum of entry year"></select>
+      <span class="bp-actions">
+        <button type="button" id="copy">Copy for Google Sheets</button>
+        <button type="button" id="paste">Paste from Google Sheets</button>
+        <button type="button" id="clear">Clear</button>
+        <button type="button" id="reset">Reset to saved file</button>
+        <button type="button" id="download">Download data file</button>
+      </span>
+      <span id="status" class="count" aria-live="polite"></span>
+    </div>
+
+    <div class="bp-layout">
+      <div class="table-wrap"><table class="bp-grid" id="grid"></table></div>
+      <aside class="bp-side">
+        <h3>Courses this semester</h3>
+        <div id="courses"></div>
+        <h3 id="clash-h">Checks</h3>
+        <div id="clashes"></div>
+        <label class="bp-note">Note<textarea id="note" rows="3"></textarea></label>
+      </aside>
+    </div>
+
+    <dialog id="paste-dlg">
+      <form method="dialog">
+        <p>Select the grid in Google Sheets with the day header row and the time column (or only the cells), copy, and paste here.</p>
+        <textarea id="paste-text" rows="12"></textarea>
+        <menu><button value="cancel">Cancel</button> <button value="ok" id="paste-ok">Use it</button></menu>
+      </form>
+    </dialog>
+
+    <p class="note">Edits are kept in this browser. To keep them for everyone, use "Download data file" and replace <code>data/block-plans.js</code> in the repository.</p>
+  </main>
+
+  <script src="data/courses.js?v=202612091904"></script>
+  <script src="data/requirements.js?v=202612091904"></script>
+  <script src="data/block-plans.js?v=202612091904"></script>
+  <script src="js/programs.js?v=202612091904"></script>
+  <script src="js/shared.js?v=202612091904"></script>
+  <script src="js/common.js?v=202612091904"></script>
+  <script src="js/plan-core.js?v=202612091904"></script>
+  <script src="js/blocks.js?v=202612091904"></script>
+</body>
+</html>
