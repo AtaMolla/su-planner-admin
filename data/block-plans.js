@@ -387,6 +387,134 @@ window.BLOCK_PLANS = {
       ["", "", "", "", ""]
     ]
   },
+  "econ|0": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 191", "SPS 101", "", "", ""],
+      ["HIST 191", "SPS 101", "", "NS 101 R", "MATH 101 R"],
+      ["", "MATH 101", "", "NS 101 R", "MATH 101 R"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "econ|1": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 192", "SPS 102", "", "AL 102", ""],
+      ["HIST 192", "SPS 102", "", "NS 102 R", "MATH 102 R"],
+      ["", "MATH 102", "", "NS 102 R", "MATH 102 R"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "econ|2": {
+    "note": "ECON 201 and ECON 202 keep SU's 3 lecture sections each, one Mon/Wed half-block per section; MATH 203 A/B at the shared times. ECON 202 B and C share a half-block with MATH 203, so they go with the other MATH 203 section. Recitation groups A/B/C spread over Friday. University courses: HUM 201, 202, 207 at this year's SU times. PROJ 201 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["ECON 201-A", "", "ECON 201-A", "", "MATH 203 R"],
+      ["ECON 201-A", "", "MATH 203-B / ECON 202-C / HUM 202", "HUM 201-A D / HUM 202-A D / HUM 207-A D", "ECON 201-A R"],
+      ["MATH 203-B / ECON 202-C", "", "MATH 203-B / ECON 202-C / HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", "ECON 202-A R"],
+      ["MATH 203-A / ECON 202-B", "HUM 201", "MATH 203-A / ECON 202-B", "", "PRAYER"],
+      ["MATH 203-A / ECON 202-B", "HUM 201", "ECON 201-B", "", "PRAYER"],
+      ["ECON 201-B", "HUM 207", "ECON 201-B", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "ECON 201-B R"],
+      ["ECON 201-C", "HUM 207", "ECON 201-C", "HUM 201-D D / HUM 202-D D / HUM 207-D D", "ECON 202-B R"],
+      ["ECON 201-C", "", "ECON 202-A", "", "ECON 201-C R"],
+      ["ECON 202-A", "", "ECON 202-A", "", "ECON 202-C R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "econ|3": {
+    "note": "MATH 306 A/B/C at the shared times; ECON 204 keeps SU's 3 lecture sections. ECON 204-C shares block 1a with MATH 306-C, so its students take MATH 306 A or B. SPS 303 keeps this year's SU times. Friday holds MATH 306 R, SPS 303 and one recitation group each of ECON 204 and MATH 201. 1 core on Tue/Thu: ECON 320, ECON 360. ECON 300 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["MATH 306-C / ECON 204-C", "ECON 320", "MATH 306-C / ECON 204-C", "ECON 320", "MATH 306 R"],
+      ["MATH 306-C / ECON 204-C", "ECON 320", "ECON 204-A", "ECON 360", "SPS 303-A / SPS 303-B"],
+      ["ECON 204-A", "ECON 360", "ECON 204-A", "ECON 360", "SPS 303-A / SPS 303-B"],
+      ["MATH 306-A", "", "MATH 306-A", "", "PRAYER"],
+      ["MATH 306-A", "", "ECON 204-B", "", "PRAYER"],
+      ["ECON 204-B", "", "ECON 204-B", "", "SPS 303-1 D / MATH 201-A R"],
+      ["MATH 201", "", "MATH 201", "", "SPS 303-2 D / ECON 204-A R"],
+      ["MATH 201", "", "MATH 306-B", "", "SPS 303-3 D / ECON 204-B R"],
+      ["MATH 306-B", "", "MATH 306-B", "", "ECON 204-C R / MATH 201-B R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "econ|4": {
+    "note": "ECON 301 at DSA's time. 3 cores: all three Fall cores, ECON 330 (Mon/Wed, recitation Friday) and ECON 350, ECON 430 (Tue/Thu). 1 area elective (placeholder).",
+    "grid": [
+      ["", "", "", "", ""],
+      ["ECON 330", "ECON 350", "ECON 330", "ECON 350", ""],
+      ["ECON 330", "ECON 350", "", "ECON 430", ""],
+      ["", "ECON 430", "", "ECON 430", ""],
+      ["", "AREA A", "", "AREA A", "PRAYER"],
+      ["", "AREA A", "ECON 301", "", "PRAYER"],
+      ["ECON 301", "", "ECON 301", "", "ECON 301 R"],
+      ["", "", "", "", "ECON 330 R"],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "econ|5": {
+    "note": "5 area electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "", "AREA A", "", ""],
+      ["AREA A", "", "AREA B", "", ""],
+      ["AREA B", "", "AREA B", "", ""],
+      ["AREA C", "", "AREA C", "", "PRAYER"],
+      ["AREA C", "", "AREA D", "", "PRAYER"],
+      ["AREA D", "", "AREA D", "", ""],
+      ["AREA E", "", "AREA E", "", ""],
+      ["AREA E", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "econ|6": {
+    "note": "5 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "FREE D", "", "PRAYER"],
+      ["FREE D", "", "FREE D", "", ""],
+      ["FREE E", "", "FREE E", "", ""],
+      ["FREE E", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "econ|7": {
+    "note": "5 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "FREE D", "", "PRAYER"],
+      ["FREE D", "", "FREE D", "", ""],
+      ["FREE E", "", "FREE E", "", ""],
+      ["FREE E", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
   "ee|0": {
     "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
     "grid": [
