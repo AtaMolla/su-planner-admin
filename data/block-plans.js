@@ -515,6 +515,134 @@ window.BLOCK_PLANS = {
       ["", "", "", "", ""]
     ]
   },
+  "mat|0": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 191", "SPS 101", "", "", ""],
+      ["HIST 191", "SPS 101", "", "NS 101 R", "MATH 101 R"],
+      ["", "MATH 101", "", "NS 101 R", "MATH 101 R"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mat|1": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 192", "SPS 102", "", "AL 102", ""],
+      ["HIST 192", "SPS 102", "", "NS 102 R", "MATH 102 R"],
+      ["", "MATH 102", "", "NS 102 R", "MATH 102 R"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mat|2": {
+    "note": "ENS 202, ENS 205, MAT 204 and CHEM 212 each get a Mon/Wed half-block. Their recitations and lab need 8 Friday hours but Friday has 7, so CHEM 212's lab is on Thursday 16:40–18:30. MAT 204 is only in SU's Spring timetable, so its hours are Spring's. 1 core on Tue/Thu: MAT 305, PHYS 411 (same times as Year 3; MAT 401 would meet the CHEM 212 lab). University course: HUM 201, 202, 207 at this year's SU times.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["ENS 202", "MAT 305", "ENS 202", "MAT 305", "ENS 202 R"],
+      ["ENS 202", "MAT 305", "HUM 202", "HUM 201-A D / HUM 202-A D / HUM 207-A D / PHYS 411", "ENS 202 R"],
+      ["", "PHYS 411", "HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D / PHYS 411", ""],
+      ["ENS 205", "HUM 201", "ENS 205", "", "PRAYER"],
+      ["ENS 205", "HUM 201", "", "", "PRAYER"],
+      ["", "HUM 207", "", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "ENS 205 R"],
+      ["MAT 204", "HUM 207", "MAT 204", "HUM 201-D D / HUM 202-D D / HUM 207-D D", "ENS 205 R"],
+      ["MAT 204", "", "CHEM 212", "CHEM 212 L", "MAT 204 R"],
+      ["CHEM 212", "", "CHEM 212", "CHEM 212 L", "MAT 204 R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mat|3": {
+    "note": "MAT 312 (4 h lab on Friday afternoon) on Mon/Wed; MAT 306 and MAT 314 (no recitations) on Tue/Thu. MAT 312 and MAT 314 are only in SU's Fall timetable, so their hours are Fall's. 2 cores: MAT 206, MAT 309 (Mon/Wed) or MAT 402, MAT 408, MAT 416 (Tue/Thu). PROJ 201 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["MAT 312", "MAT 306", "MAT 312", "MAT 306", "MAT 309 R"],
+      ["MAT 312", "MAT 306", "", "MAT 402", "MAT 206 R"],
+      ["", "MAT 402", "", "MAT 402", "MAT 206 R"],
+      ["MAT 206", "MAT 314", "MAT 206", "MAT 314", "PRAYER"],
+      ["MAT 206", "MAT 314", "", "MAT 408", "PRAYER"],
+      ["", "MAT 408", "", "MAT 408", "MAT 312 L"],
+      ["MAT 309", "MAT 416", "MAT 309", "MAT 416", "MAT 312 L"],
+      ["MAT 309", "MAT 416", "", "", "MAT 312 L"],
+      ["", "", "", "", "MAT 312 L"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mat|4": {
+    "note": "MATH 212 A (block 1) or B (block 3); section C meets PHYS 113. PHYS 113 at the shared time. NS 218 (only in SU's Spring timetable, so Spring hours) on Tue/Thu. 3 cores: MAT 307 (Mon/Wed) or MAT 305, MAT 401 (same times as Year 2), PHYS 411 (Tue/Thu).",
+    "grid": [
+      ["", "", "", "", ""],
+      ["MATH 212-A", "MAT 305", "MATH 212-A", "MAT 305", ""],
+      ["MATH 212-A", "MAT 305", "MATH 212-A", "PHYS 411", "MAT 307 R"],
+      ["", "PHYS 411", "", "PHYS 411", "MAT 307 R"],
+      ["MAT 307", "NS 218", "MAT 307", "NS 218", "PRAYER"],
+      ["MAT 307", "NS 218", "PHYS 113", "", "PRAYER"],
+      ["PHYS 113", "", "PHYS 113", "", "PHYS 113 L"],
+      ["MATH 212-B", "", "MATH 212-B", "", "PHYS 113 L"],
+      ["MATH 212-B", "", "MATH 212-B", "MAT 401", ""],
+      ["", "MAT 401", "", "MAT 401", "MATH 212 R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mat|5": {
+    "note": "SPS 303 keeps this year's SU times and discussion groups. 5 cores from 7: MAT 308, MAT 309 (Mon/Wed) and MAT 406, MAT 402, MAT 408, MAT 416, MAT 424 (Tue/Thu), at the same times as Year 2. MAT 206 is not an option here: its recitation meets SPS 303.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["", "MAT 406", "", "MAT 406", "MAT 309 R"],
+      ["", "MAT 406", "MAT 308", "MAT 402", "SPS 303-A / SPS 303-B"],
+      ["MAT 308", "MAT 402", "MAT 308", "MAT 402", "SPS 303-A / SPS 303-B"],
+      ["", "", "", "", "PRAYER"],
+      ["", "", "", "MAT 408", "PRAYER"],
+      ["", "MAT 408", "", "MAT 408", "SPS 303-1 D"],
+      ["MAT 309", "MAT 416", "MAT 309", "MAT 416", "SPS 303-2 D"],
+      ["MAT 309", "MAT 416", "", "MAT 424", "SPS 303-3 D"],
+      ["", "MAT 424", "", "MAT 424", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mat|6": {
+    "note": "ENS 491 has no fixed lecture time; its recitation on Friday (same as IE). Area and free electives are other departments' courses: placeholders show where they should go.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "", "AREA A", "", "ENS 491 R"],
+      ["AREA A", "", "AREA B", "", "ENS 491 R"],
+      ["AREA B", "", "AREA B", "", ""],
+      ["AREA C", "", "AREA C", "", "PRAYER"],
+      ["AREA C", "", "FREE A", "", "PRAYER"],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE B", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mat|7": {
+    "note": "ENS 492 has no fixed time. 3 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "", "", "PRAYER"],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
   "me|0": {
     "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
     "grid": [
