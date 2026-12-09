@@ -1026,5 +1026,517 @@ window.BLOCK_PLANS = {
       ["", "", "", "", ""],
       ["", "", "", "", ""]
     ]
+  },
+  "mgmt|0": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 191", "SPS 101", "", "", ""],
+      ["HIST 191", "SPS 101", "", "NS 101 R", "MATH 101 R"],
+      ["", "MATH 101", "", "NS 101 R", "MATH 101 R"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mgmt|1": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 192", "SPS 102", "", "AL 102", ""],
+      ["HIST 192", "SPS 102", "", "NS 102 R", "MATH 102 R"],
+      ["", "MATH 102", "", "NS 102 R", "MATH 102 R"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mgmt|2": {
+    "note": "MGMT 201 on Mon/Wed; ECON 202 A/B/C at ECON's times; ECON 204 keeps SU's 3 Fall sections (ECON 204-C shares block 1b with ECON 202-C, so they don't go together). Recitations and groups fill Friday. University courses: HUM 201, 202, 207 at this year's SU times. PROJ 201 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["MGMT 201", "", "MGMT 201", "", "MGMT 201 R"],
+      ["MGMT 201", "", "ECON 202-C / ECON 204-C / HUM 202", "HUM 201-A D / HUM 202-A D / HUM 207-A D", "ECON 204-A R"],
+      ["ECON 202-C / ECON 204-C", "", "ECON 202-C / ECON 204-C / HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", "ECON 202-A R"],
+      ["ECON 202-B", "HUM 201", "ECON 202-B", "", "PRAYER"],
+      ["ECON 202-B", "HUM 201", "ECON 204-A", "", "PRAYER"],
+      ["ECON 204-A", "HUM 207", "ECON 204-A", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "ECON 204-B R"],
+      ["ECON 204-B", "HUM 207", "ECON 204-B", "HUM 201-D D / HUM 202-D D / HUM 207-D D", "ECON 202-B R"],
+      ["ECON 204-B", "", "ECON 202-A", "", "ECON 204-C R"],
+      ["ECON 202-A", "", "ECON 202-A", "", "ECON 202-C R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mgmt|3": {
+    "note": "MGMT 203 keeps SU's 2 sections on Mon/Wed (recitation groups on Friday); ENG 300 keeps its 3 sections on Tue/Thu. SPS 303 keeps this year's SU times. 3 cores: ACC 301, ORG 302 (PSY's time), FIN 401 (Mon/Wed) or MGMT 401, MGMT 403, MKTG 402 (Tue/Thu).",
+    "grid": [
+      ["", "", "", "", ""],
+      ["MGMT 203-A", "ENG 300-A", "MGMT 203-A", "ENG 300-A", "MGMT 203-A R"],
+      ["MGMT 203-A", "ENG 300-A", "ACC 301", "MGMT 401", "SPS 303-A / SPS 303-B"],
+      ["ACC 301", "MGMT 401", "ACC 301", "MGMT 401", "SPS 303-A / SPS 303-B"],
+      ["MGMT 203-B", "ENG 300-B", "MGMT 203-B", "ENG 300-B", "PRAYER"],
+      ["MGMT 203-B", "ENG 300-B", "", "MGMT 403", "PRAYER"],
+      ["", "MGMT 403", "", "MGMT 403", "SPS 303-1 D"],
+      ["ORG 302", "ENG 300-C", "ORG 302", "ENG 300-C", "SPS 303-2 D"],
+      ["ORG 302", "ENG 300-C", "FIN 401", "MKTG 402", "SPS 303-3 D"],
+      ["FIN 401", "MKTG 402", "FIN 401", "MKTG 402", "MGMT 203-B R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mgmt|4": {
+    "note": "3 cores: FIN 301, OPIM 301, OPIM 302 (Mon/Wed, recitations Friday) or MGMT 403, ORG 302 (PSY's time), MGMT 402, MKTG 402 (Tue/Thu). 2 area electives (placeholders).",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FIN 301", "MGMT 403", "FIN 301", "MGMT 403", "FIN 301 R"],
+      ["FIN 301", "MGMT 403", "OPIM 301", "ORG 302", "OPIM 301 R"],
+      ["OPIM 301", "ORG 302", "OPIM 301", "ORG 302", "OPIM 302 R"],
+      ["OPIM 302", "MGMT 402", "OPIM 302", "MGMT 402", "PRAYER"],
+      ["OPIM 302", "MGMT 402", "AREA A", "", "PRAYER"],
+      ["AREA A", "", "AREA A", "", ""],
+      ["AREA B", "MKTG 402", "AREA B", "MKTG 402", ""],
+      ["AREA B", "MKTG 402", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mgmt|5": {
+    "note": "5 area electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "", "AREA A", "", ""],
+      ["AREA A", "", "AREA B", "", ""],
+      ["AREA B", "", "AREA B", "", ""],
+      ["AREA C", "", "AREA C", "", "PRAYER"],
+      ["AREA C", "", "AREA D", "", "PRAYER"],
+      ["AREA D", "", "AREA D", "", ""],
+      ["AREA E", "", "AREA E", "", ""],
+      ["AREA E", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mgmt|6": {
+    "note": "1 area and 4 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "", "AREA A", "", ""],
+      ["AREA A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE B", "", "FREE B", "", "PRAYER"],
+      ["FREE B", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "FREE C", "", ""],
+      ["FREE D", "", "FREE D", "", ""],
+      ["FREE D", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "mgmt|7": {
+    "note": "5 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "FREE D", "", "PRAYER"],
+      ["FREE D", "", "FREE D", "", ""],
+      ["FREE E", "", "FREE E", "", ""],
+      ["FREE E", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psir|0": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 191", "SPS 101", "", "", ""],
+      ["HIST 191", "SPS 101", "", "NS 101 R", "MATH 101 R"],
+      ["", "MATH 101", "", "NS 101 R", "MATH 101 R"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psir|1": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 192", "SPS 102", "", "AL 102", ""],
+      ["HIST 192", "SPS 102", "", "NS 102 R", "MATH 102 R"],
+      ["", "MATH 102", "", "NS 102 R", "MATH 102 R"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psir|2": {
+    "note": "ECON 202 A/B/C at ECON's times; IR 201 (discussion) on Mon/Wed; POLS 250 (no discussion) on Tue/Thu. POLS 250 is only in SU's Spring timetable, so its hours are Spring's. University courses: HUM 201, 202, 207 at this year's SU times. PROJ 201 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["IR 201", "POLS 250", "IR 201", "POLS 250", ""],
+      ["IR 201", "POLS 250", "ECON 202-C / HUM 202", "HUM 201-A D / HUM 202-A D / HUM 207-A D", ""],
+      ["ECON 202-C", "", "ECON 202-C / HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", "ECON 202-A R"],
+      ["ECON 202-B", "HUM 201", "ECON 202-B", "", "PRAYER"],
+      ["ECON 202-B", "HUM 201", "", "", "PRAYER"],
+      ["", "HUM 207", "", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "IR 201 D"],
+      ["", "HUM 207", "", "HUM 201-D D / HUM 202-D D / HUM 207-D D", "ECON 202-B R"],
+      ["", "", "ECON 202-A", "", ""],
+      ["ECON 202-A", "", "ECON 202-A", "", "ECON 202-C R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psir|3": {
+    "note": "PSIR 311 (discussion) on Mon/Wed; POLS 352 and POLS 301 (no discussion) on Tue/Thu. PSIR 311 and POLS 352 are only in SU's Fall timetable, so their hours are Fall's; POLS 301 has no time in SU's data, so it gets a 3 h half-block. SPS 303 keeps this year's SU times. 1 core on Tue/Thu: LAW 312, POLS 483, POLS 493. PSIR 300 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["PSIR 311", "POLS 352", "PSIR 311", "POLS 352", "PSIR 311 D"],
+      ["PSIR 311", "POLS 352", "", "LAW 312", "SPS 303-A / SPS 303-B"],
+      ["", "LAW 312", "", "LAW 312", "SPS 303-A / SPS 303-B"],
+      ["", "POLS 301", "", "POLS 301", "PRAYER"],
+      ["", "POLS 301", "", "POLS 483", "PRAYER"],
+      ["", "POLS 483", "", "POLS 483", "SPS 303-1 D"],
+      ["", "POLS 493", "", "POLS 493", "SPS 303-2 D"],
+      ["", "POLS 493", "", "", "SPS 303-3 D"],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psir|4": {
+    "note": "3 cores from list 1 and 2 from list 2, but SU offers only 2 of each in Fall: SOC 201 (Mon/Wed, discussion Friday), POLS 455 (list 1) and IR 405, IR 489 (list 2) on Tue/Thu. IR 405 is a 3 h Friday afternoon class at SU; here it moves to Tue/Thu.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["SOC 201", "POLS 455", "SOC 201", "POLS 455", ""],
+      ["SOC 201", "POLS 455", "", "IR 405", "SOC 201 D"],
+      ["", "IR 405", "", "IR 405", ""],
+      ["", "IR 489", "", "IR 489", "PRAYER"],
+      ["", "IR 489", "", "", "PRAYER"],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psir|5": {
+    "note": "POLS 473 (a 3 h Friday afternoon class at SU) and PSIR 401 (no time in SU's data) on Tue/Thu. 2 cores from list 2: IR 342, IR 391 (Tue/Thu). 1 area elective (placeholder).",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "POLS 473", "AREA A", "POLS 473", ""],
+      ["AREA A", "POLS 473", "", "IR 342", ""],
+      ["", "IR 342", "", "IR 342", ""],
+      ["", "PSIR 401", "", "PSIR 401", "PRAYER"],
+      ["", "PSIR 401", "", "IR 391", "PRAYER"],
+      ["", "IR 391", "", "IR 391", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psir|6": {
+    "note": "4 area and 1 free elective (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "", "AREA A", "", ""],
+      ["AREA A", "", "AREA B", "", ""],
+      ["AREA B", "", "AREA B", "", ""],
+      ["AREA C", "", "AREA C", "", "PRAYER"],
+      ["AREA C", "", "AREA D", "", "PRAYER"],
+      ["AREA D", "", "AREA D", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psir|7": {
+    "note": "5 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "FREE D", "", "PRAYER"],
+      ["FREE D", "", "FREE D", "", ""],
+      ["FREE E", "", "FREE E", "", ""],
+      ["FREE E", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psy|0": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 191", "SPS 101", "", "", ""],
+      ["HIST 191", "SPS 101", "", "NS 101 R", "MATH 101 R"],
+      ["", "MATH 101", "", "NS 101 R", "MATH 101 R"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psy|1": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 192", "SPS 102", "", "AL 102", ""],
+      ["HIST 192", "SPS 102", "", "NS 102 R", "MATH 102 R"],
+      ["", "MATH 102", "", "NS 102 R", "MATH 102 R"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psy|2": {
+    "note": "PSY 202 on Mon/Wed with its 3 lab groups on Friday morning (SU's times); PSY 201 (no lab; a 3 h Friday class at SU) on Tue/Thu. 1 core on Tue/Thu: ORG 302, PSY 311, PSY 360, PSY 315, PSY 314. University courses: HUM 201, 202, 207 at this year's SU times. PROJ 201 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["PSY 202", "PSY 201", "PSY 202", "PSY 201", "PSY 202-A L"],
+      ["PSY 202", "PSY 201", "HUM 202", "ORG 302 / HUM 201-A D / HUM 202-A D / HUM 207-A D", "PSY 202-B L"],
+      ["", "ORG 302", "HUM 202", "ORG 302 / HUM 201-B D / HUM 202-B D / HUM 207-B D", "PSY 202-C L"],
+      ["", "PSY 311 / HUM 201", "", "PSY 311", "PRAYER"],
+      ["", "PSY 311 / HUM 201", "", "PSY 360", "PRAYER"],
+      ["", "PSY 360 / HUM 207", "", "PSY 360 / HUM 201-C D / HUM 202-C D / HUM 207-C D", ""],
+      ["", "PSY 315 / HUM 207", "", "PSY 315 / HUM 201-D D / HUM 202-D D / HUM 207-D D", ""],
+      ["", "PSY 315", "", "PSY 314", ""],
+      ["", "PSY 314", "", "PSY 314", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psy|3": {
+    "note": "PHIL 300, PSY 310, PSY 320, PSY 340 (no labs) on Tue/Thu. PHIL 300 is only in SU's Fall timetable, so its hours are Fall's. 1 core: PSY 304 (labs on Friday), PSY 305, PSY 312, ORG 302, PSY 452 (Mon/Wed) or PSY 303, PSY 366 (Tue/Thu). PSY 300 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["PSY 304", "PHIL 300", "PSY 304", "PHIL 300", ""],
+      ["PSY 304", "PHIL 300", "", "PSY 310", ""],
+      ["", "PSY 310", "", "PSY 310", ""],
+      ["PSY 305", "PSY 320", "PSY 305", "PSY 320", "PRAYER"],
+      ["PSY 305", "PSY 320", "PSY 312", "PSY 340", "PRAYER"],
+      ["PSY 312", "PSY 340", "PSY 312", "PSY 340", "PSY 304-A L"],
+      ["ORG 302", "PSY 303", "ORG 302", "PSY 303", "PSY 304-B L"],
+      ["ORG 302", "PSY 303", "PSY 452", "PSY 366", "PSY 304-C L"],
+      ["PSY 452", "PSY 366", "PSY 452", "PSY 366", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psy|4": {
+    "note": "PSY 350 on Mon/Wed. SPS 303 keeps this year's SU times and discussion groups. 3 cores from 5 on Tue/Thu, at the same times as Year 2: ORG 302, PSY 311, PSY 360, PSY 315, PSY 314.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "ORG 302", "SPS 303-A / SPS 303-B"],
+      ["", "ORG 302", "", "ORG 302", "SPS 303-A / SPS 303-B"],
+      ["PSY 350", "PSY 311", "PSY 350", "PSY 311", "PRAYER"],
+      ["PSY 350", "PSY 311", "", "PSY 360", "PRAYER"],
+      ["", "PSY 360", "", "PSY 360", "SPS 303-1 D"],
+      ["", "PSY 315", "", "PSY 315", "SPS 303-2 D"],
+      ["", "PSY 315", "", "PSY 314", "SPS 303-3 D"],
+      ["", "PSY 314", "", "PSY 314", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psy|5": {
+    "note": "2 cores at the same times as Year 2: PSY 304 (labs on Friday), PSY 305, PSY 312, ORG 302, PSY 452 (Mon/Wed) or PSY 303, PSY 366 (Tue/Thu). 3 area electives (placeholders) on Tue/Thu.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["PSY 304", "AREA A", "PSY 304", "AREA A", ""],
+      ["PSY 304", "AREA A", "", "AREA B", ""],
+      ["", "AREA B", "", "AREA B", ""],
+      ["PSY 305", "AREA C", "PSY 305", "AREA C", "PRAYER"],
+      ["PSY 305", "AREA C", "PSY 312", "", "PRAYER"],
+      ["PSY 312", "", "PSY 312", "", "PSY 304-A L"],
+      ["ORG 302", "PSY 303", "ORG 302", "PSY 303", "PSY 304-B L"],
+      ["ORG 302", "PSY 303", "PSY 452", "PSY 366", "PSY 304-C L"],
+      ["PSY 452", "PSY 366", "PSY 452", "PSY 366", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psy|6": {
+    "note": "3 area and 2 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "", "AREA A", "", ""],
+      ["AREA A", "", "AREA B", "", ""],
+      ["AREA B", "", "AREA B", "", ""],
+      ["AREA C", "", "AREA C", "", "PRAYER"],
+      ["AREA C", "", "FREE A", "", "PRAYER"],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE B", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "psy|7": {
+    "note": "5 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "FREE D", "", "PRAYER"],
+      ["FREE D", "", "FREE D", "", ""],
+      ["FREE E", "", "FREE E", "", ""],
+      ["FREE E", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "vacd|0": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 191", "SPS 101", "", "", ""],
+      ["HIST 191", "SPS 101", "", "NS 101 R", "MATH 101 R"],
+      ["", "MATH 101", "", "NS 101 R", "MATH 101 R"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "vacd|1": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 192", "SPS 102", "", "AL 102", ""],
+      ["HIST 192", "SPS 102", "", "NS 102 R", "MATH 102 R"],
+      ["", "MATH 102", "", "NS 102 R", "MATH 102 R"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "vacd|2": {
+    "note": "VA 201 and VA 203 are 4 h studios: each takes a whole Mon/Wed block (2 h + 2 h). 1 core from list 1 on Tue/Thu: HART 292, VA 430. University courses: HUM 201, 202, 207 at this year's SU times. PROJ 201 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["", "HART 292", "", "HART 292", ""],
+      ["", "HART 292", "HUM 202", "HUM 201-A D / HUM 202-A D / HUM 207-A D", ""],
+      ["", "", "HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", ""],
+      ["VA 201", "HUM 201", "VA 201", "", "PRAYER"],
+      ["VA 201", "HUM 201", "VA 201", "", "PRAYER"],
+      ["", "HUM 207", "", "HUM 201-C D / HUM 202-C D / HUM 207-C D", ""],
+      ["VA 203", "HUM 207", "VA 203", "HUM 201-D D / HUM 202-D D / HUM 207-D D", ""],
+      ["VA 203", "", "VA 203", "VA 430", ""],
+      ["", "VA 430", "", "VA 430", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "vacd|3": {
+    "note": "VA 301 (4 h studio, whole Mon/Wed block) and VA 303 (Tue/Thu). Both are only in SU's Fall timetable, so their hours are Fall's. 2 cores from list 1: HART 293, VA 315 (SU offers only these two in Spring). 1 core from list 2: VA 202, VA 302 (whole Mon/Wed blocks), VA 204 (whole Tue/Thu block), VA 234. SPS 303 keeps this year's SU times. VA 300 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["VA 301", "VA 303", "VA 301", "VA 303", ""],
+      ["VA 301", "VA 303", "VA 301", "HART 293", "SPS 303-A / SPS 303-B"],
+      ["", "HART 293", "", "HART 293", "SPS 303-A / SPS 303-B"],
+      ["VA 202", "VA 315", "VA 202", "VA 315", "PRAYER"],
+      ["VA 202", "VA 315", "VA 202", "VA 234", "PRAYER"],
+      ["", "VA 234", "", "VA 234", "SPS 303-1 D"],
+      ["VA 302", "VA 204", "VA 302", "VA 204", "SPS 303-2 D"],
+      ["VA 302", "VA 204", "VA 302", "VA 204", "SPS 303-3 D"],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "vacd|4": {
+    "note": "3 cores from list 2, but SU offers list 2 only in Spring: VA 402, VA 404 and VA 234 are placed here with their Spring hours (VA 234 also in Year 2 Spring, a different term). 3 area electives (placeholders) on Tue/Thu.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["VA 402", "AREA A", "VA 402", "AREA A", ""],
+      ["VA 402", "AREA A", "VA 402", "", ""],
+      ["", "", "", "", ""],
+      ["", "AREA B", "", "AREA B", "PRAYER"],
+      ["", "AREA B", "", "", "PRAYER"],
+      ["", "", "", "", ""],
+      ["VA 404", "AREA C", "VA 404", "AREA C", ""],
+      ["VA 404", "AREA C", "VA 234", "", ""],
+      ["VA 234", "", "VA 234", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "vacd|5": {
+    "note": "VA 401 (4 h studio, whole Mon/Wed block) and VA 403. Both are only in SU's Fall timetable, so their hours are Fall's. 3 area electives (placeholders) on Tue/Thu.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["VA 401", "AREA A", "VA 401", "AREA A", ""],
+      ["VA 401", "AREA A", "VA 401", "", ""],
+      ["", "", "", "", ""],
+      ["VA 403", "AREA B", "VA 403", "AREA B", "PRAYER"],
+      ["VA 403", "AREA B", "", "", "PRAYER"],
+      ["", "", "", "", ""],
+      ["", "AREA C", "", "AREA C", ""],
+      ["", "AREA C", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "vacd|6": {
+    "note": "2 area and 3 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "", "AREA A", "", ""],
+      ["AREA A", "", "AREA B", "", ""],
+      ["AREA B", "", "AREA B", "", ""],
+      ["FREE A", "", "FREE A", "", "PRAYER"],
+      ["FREE A", "", "FREE B", "", "PRAYER"],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", ""],
+      ["FREE C", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "vacd|7": {
+    "note": "4 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "FREE D", "", "PRAYER"],
+      ["FREE D", "", "FREE D", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
   }
 };
