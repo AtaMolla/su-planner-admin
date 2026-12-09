@@ -82,10 +82,21 @@
         return { code, sec: m[2] || '', type: m[3] || '', raw: t };
       });
   }
-  // SU's lecture sections with a fixed time (0 when none or all TBA)
+  // SU's lecture sections with a fixed time (0 when none or all TBA). Groups such as A1/A2 are one
+  // lecture split for labs or rooms, so they count once.
   function suSections(code) {
     const lec = course(code)?.classes.find((k) => !k.type);
-    return lec ? lec.sections.filter((s) => s.schedule.some((m) => m.start >= 0)).length : 0;
+    if (!lec) return 0;
+    return new Set(lec.sections.filter((s) => s.schedule.some((m) => m.start >= 0)).map((s) => String(s.group).replace(/\d+$/, '') || s.group)).size;
+  }
+  // Sections of a course written in any plan of this term (Fall or Spring)
+  function sectionsAnywhere(code) {
+    const out = new Set();
+    for (const [k, p] of Object.entries({ ...FILE, ...local })) {
+      if (Number(k.split('|')[1]) % 2 !== state.sem % 2) continue;
+      for (const row of p.grid || []) for (const cell of row) for (const e of entries(cell)) if (e.code === code && e.sec) out.add(e.sec);
+    }
+    return out;
   }
 
   // ---------- colours: one per course, in order of first use ----------
@@ -158,7 +169,8 @@
       const base = bySec.get('') || {};
       const types = [...new Set([...Object.keys(need), ...[...bySec.values()].flatMap((t) => Object.keys(t))])].filter((t) => typeShort[t] !== undefined);
       const su = suSections(code);
-      const suNote = su > 1 ? ` <span class="small ${named.length === su ? 'muted' : 'bp-warn'}">SU has ${su} lecture sections</span>` : '';
+      const anywhere = sectionsAnywhere(code);
+      const suNote = su > 1 ? ` <span class="small ${anywhere.size >= su ? 'muted' : 'bp-warn'}">SU has ${su} lecture sections${anywhere.size ? `; placed in all plans: ${[...anywhere].sort().join(', ')}` : ''}</span>` : '';
       if (!named.length) return types.map((t) => badge(t, base[t] || 0, need[t] || 0)).join(' ') + suNote;
       // one line per section (its lecture, plus anything written for that section), then the shared recitations/labs
       let out = named.map((sec) => {
@@ -198,15 +210,66 @@
 
     // checks
     const msgs = [];
+    // Required courses: can a student pick one lecture section of each so nothing overlaps?
+    // Recitations/labs written without a section belong to every section of the course.
+    const opts = new Map();                                  // code -> Map sec -> Set(hour)
+    const shared = new Map();                                // code -> Set(hour) of course-level R/L/D
+    grid.forEach((row, r) => row.forEach((cell, d) => {
+      for (const e of entries(cell)) {
+        if (e.other || !fixed.includes(e.code)) continue;
+        const h = d * ROWS + r;
+        if (!e.type || e.sec) {
+          if (!opts.has(e.code)) opts.set(e.code, new Map());
+          const m = opts.get(e.code);
+          if (!m.has(e.sec)) m.set(e.sec, new Set());
+          m.get(e.sec).add(h);
+        } else {
+          if (!shared.has(e.code)) shared.set(e.code, new Set());
+          shared.get(e.code).add(h);
+        }
+      }
+    }));
+    for (const code of shared.keys()) if (!opts.has(code)) opts.set(code, new Map([['', new Set()]]));
+    const codes = [...opts.keys()];
+    const choices = codes.map((code) => [...opts.get(code)].map(([sec, hrs]) => ({ code, sec, hrs: new Set([...hrs, ...(shared.get(code) || [])]) })));
+    const usable = new Set();
+    let combos = 0;
+    (function pick(i, used, chosen) {
+      if (combos >= 5000) return;
+      if (i === choices.length) { combos++; chosen.forEach((c) => usable.add(`${c.code}|${c.sec}`)); return; }
+      for (const c of choices[i]) {
+        if ([...c.hrs].some((h) => used.has(h))) continue;
+        c.hrs.forEach((h) => used.add(h));
+        chosen.push(c);
+        pick(i + 1, used, chosen);
+        chosen.pop();
+        c.hrs.forEach((h) => used.delete(h));
+      }
+    })(0, new Set(), []);
+    const overlap = (a, b) => [...a.hrs].some((h) => b.hrs.has(h));
+    if (codes.length && !combos) {
+      const pairs = [];
+      for (let i = 0; i < choices.length; i++) for (let j = i + 1; j < choices.length; j++) {
+        if (choices[i].every((a) => choices[j].every((b) => overlap(a, b)))) pairs.push(`${codes[i]} and ${codes[j]}`);
+      }
+      msgs.push(['bad', `No clash-free choice of sections for the required courses${pairs.length ? `: ${pairs.join(', ')} always share an hour` : ''}`]);
+    } else {
+      for (const ch of choices) if (ch.length > 1) for (const c of ch) {
+        if (!usable.has(`${c.code}|${c.sec}`)) msgs.push(['plain', `${c.code}-${c.sec} can't be used by this semester: it clashes with the other required courses`]);
+      }
+    }
+    // Cells: an elective that meets with a required course that has no other section; sections of one course together
+    const single = (code) => fixed.includes(code) && (opts.get(code)?.size || 1) === 1;
     grid.forEach((row, r) => row.forEach((cell, d) => {
       const es = entries(cell).filter((e) => !e.other);
       if (es.length < 2) return;
-      const req = es.filter((e) => fixed.includes(e.code));
       const where = `${DAYS[d].slice(0, 3)} ${A.rowStart(r)}`;
-      if (new Set(es.map((e) => e.code)).size === 1) msgs.push(['warn', `${where}: sections ${es.map((e) => e.raw).join(' + ')} share an hour`]);
-      else if (req.length) msgs.push(['bad', `${where}: ${es.map((e) => e.raw).join(' + ')} share an hour, and ${req.map((e) => e.code).join(', ')} is required`]);
-      else msgs.push(['warn', `${where}: ${es.map((e) => e.raw).join(' + ')} share an hour (a student can't take both)`]);
+      if (new Set(es.map((e) => e.code)).size === 1) { msgs.push(['warn', `${where}: sections ${es.map((e) => e.raw).join(' + ')} share an hour`]); return; }
+      const req = es.filter((e) => single(e.code));
+      const elec = es.filter((e) => !fixed.includes(e.code));
+      if (req.length && elec.length) msgs.push(['warn', `${where}: ${es.map((e) => e.raw).join(' + ')} share an hour (a student can't take both)`]);
     }));
+    if (codes.length && combos) msgs.unshift(['ok', `${combos >= 5000 ? '5000+' : combos} clash-free choice${combos === 1 ? '' : 's'} of sections for the required courses`]);
     for (const [key, { code, days: ds }] of days) {
       const list = [...ds].sort();
       for (let i = 1; i < list.length; i++) if (list[i] - list[i - 1] < 2) msgs.push(['warn', `${key} meets on ${DAYS[list[i - 1]]} and ${DAYS[list[i]]}: no day between`]);
@@ -220,9 +283,10 @@
       const off = grid.some((row) => row.slice(0, 4).some((c) => entries(c).some((e) => e.code === code && e.type === ty)));
       if (off || !fri) msgs.push(['warn', `${code} ${ty}: recitations and labs go on Friday`]);
     }
-    $('clashes').innerHTML = msgs.length
-      ? `<ul class="bp-checks">${msgs.map(([c, m]) => `<li><span class="badge ${c}">${c === 'bad' ? 'Clash' : 'Check'}</span> ${esc(m)}</li>`).join('')}</ul>`
-      : '<p><span class="badge ok">No clashes</span></p>';
+    const LABEL = { bad: 'Clash', warn: 'Check', plain: 'Note', ok: 'OK' };
+    $('clashes').innerHTML = msgs.some(([c]) => c !== 'ok')
+      ? `<ul class="bp-checks">${msgs.map(([c, m]) => `<li><span class="badge ${c}">${LABEL[c]}</span> ${esc(m)}</li>`).join('')}</ul>`
+      : `<p><span class="badge ok">No clashes</span>${msgs.length ? ` <span class="small muted">${esc(msgs[0][1])}</span>` : ''}</p>`;
   }
 
   function render() { renderGrid(); renderSide(); }
