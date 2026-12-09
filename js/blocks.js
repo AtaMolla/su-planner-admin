@@ -49,7 +49,7 @@
     const out = {};
     for (const k of c.classes) {
       const s = k.sections[0];
-      if (s) out[k.type] = s.schedule.reduce((t, m) => t + (m.duration || 0), 0);
+      if (s) out[k.type] = s.schedule.reduce((t, m) => t + Math.max(0, m.duration || 0), 0);
     }
     return out;
   }
@@ -135,6 +135,7 @@
       const need = hoursOf(code);
       const have = placed.get(code) || {};
       if (!need) return '<span class="muted">not in the Fall timetable</span>';
+      if (!Object.values(need).some((n) => n > 0)) return '<span class="badge plain">no fixed time</span>';
       const types = [...new Set([...Object.keys(need), ...Object.keys(have)])].filter((t) => typeShort[t] !== undefined);
       return types.map((t) => {
         const n = need[t] || 0, g = have[t] || 0;

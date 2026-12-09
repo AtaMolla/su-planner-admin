@@ -3,6 +3,22 @@
    grid = 11 rows (08:40 … 18:40) × 5 days (Mon … Fri); a cell holds course codes, several split by " / ".
    Edits on the page are kept in the browser; "Download data file" writes this file again. */
 window.BLOCK_PLANS = {
+  "ie|2": {
+    "note": "MATH 212 (4 h) takes a whole Mon/Wed block; 11:40 left free for lunch. Core options CS 201, DSA 210, MATH 204 never clash with required courses. PROJ 201 has no fixed time. Recitations, labs and HUM discussion on Friday.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["MATH 212", "ENS 208", "MATH 212", "ENS 208", "MATH 203 R"],
+      ["MATH 212", "ENS 208", "MATH 212", "HUM 201", "MATH 212 R"],
+      ["", "", "", "HUM 201", "DSA 210 R"],
+      ["MATH 203", "", "MATH 203", "", "PRAYER"],
+      ["MATH 203", "", "CS 201", "", "PRAYER"],
+      ["CS 201", "", "CS 201", "", "CS 201 R"],
+      ["DSA 210", "", "DSA 210", "", "CS 201 R"],
+      ["DSA 210", "", "MATH 204", "", "MATH 204 R"],
+      ["MATH 204", "", "MATH 204", "", "HUM 201 D"],
+      ["", "", "", "", ""]
+    ]
+  },
   "ie|4": {
     "note": "Required with recitation/lab on Mon/Wed, cores on Tue/Thu, recitations and labs on Friday.",
     "grid": [
