@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SU Planner Admin – Overall schedule</title>
+  <meta name="description" content="Every block plan put together: all classes and their times in one Fall and one Spring week.">
+  <link rel="stylesheet" href="css/admin.css?v=202612091932">
+  <link rel="stylesheet" href="css/overall.css?v=202612091932">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand"><a href="bigrooms.html">SU<span class="bp"> Planner</span> <small>Admin</small></a></h1>
+    <nav class="page-tabs" aria-label="Pages">
+      <a href="bigrooms.html"><span class="long">Big rooms</span><span class="short">Big rooms</span></a>
+      <a href="currentschedule.html"><span class="long">Current schedule</span><span class="short">Current</span></a>
+      <a href="newschedule.html"><span class="long">New schedule</span><span class="short">New</span></a>
+      <a href="blocks.html"><span class="long">Block plans</span><span class="short">Blocks</span></a>
+      <a href="overall.html" aria-current="page"><span class="long">Overall schedule</span><span class="short">Overall</span></a>
+      <a href="others.html"><span class="long">Others</span><span class="short">Others</span></a>
+    </nav>
+    <a class="student-link" href="https://atamolla.github.io/su-planner/">Student site ↗</a>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h2>Overall schedule</h2>
+      <p>All block plans put together: every class and its times in one week, for Fall or Spring. Each class shows the program semesters that use it.
+        A class placed at different times in two block plans is marked, because one class can only have one time.</p>
+    </section>
+
+    <div id="tiles" class="tiles"></div>
+
+    <div class="controls">
+      <div id="term" class="seg" role="group" aria-label="Term"></div>
+      <div id="view" class="seg" role="group" aria-label="View"></div>
+      <select id="prog" aria-label="Program"></select>
+      <label class="check"><input type="checkbox" id="slots"> Show elective placeholders</label>
+      <input id="q" type="search" placeholder="Find a course, e.g. IE 305" aria-label="Find a course">
+    </div>
+    <div class="legend-row" id="legend"></div>
+
+    <div id="out"></div>
+
+    <p class="note">Built from the Block plans tab: the saved file plus this browser's edits there.</p>
+  </main>
+
+  <script src="data/courses.js?v=202612091932"></script>
+  <script src="data/schedule-202602.js?v=202612091932"></script>
+  <script src="data/requirements.js?v=202612091932"></script>
+  <script src="data/block-plans.js?v=202612091932"></script>
+  <script src="js/programs.js?v=202612091932"></script>
+  <script src="js/shared.js?v=202612091932"></script>
+  <script src="js/common.js?v=202612091932"></script>
+  <script src="js/overall.js?v=202612091932"></script>
+</body>
+</html>
