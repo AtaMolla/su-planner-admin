@@ -72,15 +72,20 @@
     return cat ? { name: cat.name, kind: S.categoryKind(cat), courses: cat.courses } : { name: id, kind: '', courses: [] };
   }
 
-  // Cell text -> entries [{code, type}] ("IE 305 R" -> IE 305, R)
+  // Cell text -> entries [{code, sec, type}]: "IE 305 R" -> IE 305, R; "IE 305-B" -> IE 305 section B
   function entries(text) {
     return String(text || '').split(/\s*[\/,;]\s*/).map((t) => t.trim().toUpperCase().replace(/\s+/g, ' ')).filter(Boolean)
       .map((t) => {
-        const m = t.match(/^([A-Z]+ ?\d+[A-Z]?)(?: (R|L|D|S))?$/);
-        if (!m) return { code: t, type: '', raw: t, other: true };
+        const m = t.match(/^([A-Z]+ ?\d+[A-Z]?)(?: ?-([A-Z0-9]+))?(?: (R|L|D|S))?$/);
+        if (!m) return { code: t, sec: '', type: '', raw: t, other: true };
         const code = m[1].replace(/^([A-Z]+)(\d)/, '$1 $2');
-        return { code, type: m[2] || '', raw: t };
+        return { code, sec: m[2] || '', type: m[3] || '', raw: t };
       });
+  }
+  // SU's lecture sections with a fixed time (0 when none or all TBA)
+  function suSections(code) {
+    const lec = course(code)?.classes.find((k) => !k.type);
+    return lec ? lec.sections.filter((s) => s.schedule.some((m) => m.start >= 0)).length : 0;
   }
 
   // ---------- colours: one per course, in order of first use ----------
@@ -123,30 +128,46 @@
   function renderSide() {
     const { grid } = plan();
     const sem = SUPlan.suggest(state.prog, state.entry)[state.sem] || [];
-    // placed hours: code -> type -> count; and days per code (lectures)
+    // placed hours: code -> section ('' = whole course) -> type -> count; lecture days per code+section
     const placed = new Map();
     const days = new Map();
     grid.forEach((row, r) => row.forEach((cell, d) => {
       for (const e of entries(cell)) {
         if (e.other) continue;
-        const t = placed.get(e.code) || {};
+        if (!placed.has(e.code)) placed.set(e.code, new Map());
+        const bySec = placed.get(e.code);
+        const t = bySec.get(e.sec) || {};
         t[e.type] = (t[e.type] || 0) + 1;
-        placed.set(e.code, t);
-        if (!e.type) { const s = days.get(e.code) || new Set(); s.add(d); days.set(e.code, s); }
+        bySec.set(e.sec, t);
+        if (!e.type) {
+          const key = e.sec ? `${e.code}-${e.sec}` : e.code;
+          const x = days.get(key) || { code: e.code, days: new Set() };
+          x.days.add(d);
+          days.set(key, x);
+        }
       }
     }));
     const typeShort = { '': 'Lecture', R: 'Recitation', L: 'Lab', D: 'Discussion', S: 'Studio' };
+    const badge = (t, g, n) => `<span class="badge ${g === n ? 'ok' : g ? 'warn' : 'bad'}">${typeShort[t]} ${g}/${n} h</span>`;
     function hoursLine(code) {
       const need = hoursOf(code);
-      const have = placed.get(code) || {};
+      const bySec = placed.get(code) || new Map();
       if (!need) return `<span class="muted">not in the ${seasonName()} timetable</span>`;
       if (!Object.values(need).some((n) => n > 0)) return '<span class="badge plain">no fixed time</span>';
-      const types = [...new Set([...Object.keys(need), ...Object.keys(have)])].filter((t) => typeShort[t] !== undefined);
-      return types.map((t) => {
-        const n = need[t] || 0, g = have[t] || 0;
-        const cls = g === n ? 'ok' : g ? 'warn' : 'bad';
-        return `<span class="badge ${cls}">${typeShort[t]} ${g}/${n} h</span>`;
-      }).join(' ');
+      const named = [...bySec.keys()].filter(Boolean).sort();
+      const base = bySec.get('') || {};
+      const types = [...new Set([...Object.keys(need), ...[...bySec.values()].flatMap((t) => Object.keys(t))])].filter((t) => typeShort[t] !== undefined);
+      const su = suSections(code);
+      const suNote = su > 1 ? ` <span class="small ${named.length === su ? 'muted' : 'bp-warn'}">SU has ${su} lecture sections</span>` : '';
+      if (!named.length) return types.map((t) => badge(t, base[t] || 0, need[t] || 0)).join(' ') + suNote;
+      // one line per section (its lecture, plus anything written for that section), then the shared recitations/labs
+      let out = named.map((sec) => {
+        const mine = bySec.get(sec);
+        return `<div class="bp-sec"><b>${esc(sec)}</b> ${types.filter((t) => t === '' || mine[t] !== undefined).map((t) => badge(t, mine[t] || 0, need[t] || 0)).join(' ')}</div>`;
+      }).join('');
+      const shared = types.filter((t) => t !== '' && !named.some((sec) => bySec.get(sec)[t] !== undefined));
+      if (shared.length) out += `<div class="bp-sec"><b>All</b> ${shared.map((t) => badge(t, base[t] || 0, need[t] || 0)).join(' ')}</div>`;
+      return out + suNote;
     }
 
     const fixed = sem.filter((c) => !SUPlan.isSlot(c));
@@ -182,17 +203,18 @@
       if (es.length < 2) return;
       const req = es.filter((e) => fixed.includes(e.code));
       const where = `${DAYS[d].slice(0, 3)} ${A.rowStart(r)}`;
-      if (req.length) msgs.push(['bad', `${where}: ${es.map((e) => e.raw).join(' + ')} share an hour, and ${req.map((e) => e.code).join(', ')} is required`]);
+      if (new Set(es.map((e) => e.code)).size === 1) msgs.push(['warn', `${where}: sections ${es.map((e) => e.raw).join(' + ')} share an hour`]);
+      else if (req.length) msgs.push(['bad', `${where}: ${es.map((e) => e.raw).join(' + ')} share an hour, and ${req.map((e) => e.code).join(', ')} is required`]);
       else msgs.push(['warn', `${where}: ${es.map((e) => e.raw).join(' + ')} share an hour (a student can't take both)`]);
     }));
-    for (const [code, ds] of days) {
+    for (const [key, { code, days: ds }] of days) {
       const list = [...ds].sort();
-      for (let i = 1; i < list.length; i++) if (list[i] - list[i - 1] < 2) msgs.push(['warn', `${code} meets on ${DAYS[list[i - 1]]} and ${DAYS[list[i]]}: no day between`]);
+      for (let i = 1; i < list.length; i++) if (list[i] - list[i - 1] < 2) msgs.push(['warn', `${key} meets on ${DAYS[list[i - 1]]} and ${DAYS[list[i]]}: no day between`]);
       const need = hoursOf(code) || {};
       const hasRec = Object.keys(need).some((t) => t === 'R' || t === 'L');
-      if (hasRec && list.some((d) => d !== 0 && d !== 2)) msgs.push(['warn', `${code} has a recitation or lab, so its lectures should be on Mon/Wed`]);
+      if (hasRec && list.some((d) => d !== 0 && d !== 2)) msgs.push(['warn', `${key} has a recitation or lab, so its lectures should be on Mon/Wed`]);
     }
-    for (const [code, t] of placed) for (const ty of Object.keys(t)) {
+    for (const [code, bySec] of placed) for (const ty of new Set([...bySec.values()].flatMap((t) => Object.keys(t)))) {
       if (!ty) continue;
       const fri = grid.some((row) => entries(row[4]).some((e) => e.code === code && e.type === ty));
       const off = grid.some((row) => row.slice(0, 4).some((c) => entries(c).some((e) => e.code === code && e.type === ty)));

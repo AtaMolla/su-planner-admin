@@ -164,14 +164,14 @@ window.BLOCK_PLANS = {
     ]
   },
   "dsa|2": {
-    "note": "MATH 212 and MATH 203 at the same times as IE; DSA 201 on Mon/Wed block 2 (2nd half). 11:40 free for lunch. 1 core: MATH 204 or ENS 208. PROJ 201 has no fixed time.",
+    "note": "MATH 212 and MATH 203 at the same times as IE; DSA 201 on Mon/Wed block 2 (2nd half). 11:40 free for lunch. 1 core: MATH 204 or ENS 208 (section A or B). PROJ 201 has no fixed time.",
     "grid": [
       ["", "", "", "", ""],
-      ["MATH 212", "ENS 208", "MATH 212", "ENS 208", "MATH 203 R"],
-      ["MATH 212", "ENS 208", "MATH 212", "HUM 201", "DSA 201 R"],
+      ["MATH 212", "ENS 208-A", "MATH 212", "ENS 208-A", "MATH 203 R"],
+      ["MATH 212", "ENS 208-A", "MATH 212", "HUM 201", "DSA 201 R"],
       ["", "", "", "HUM 201", "DSA 201 R"],
-      ["MATH 203", "", "MATH 203", "", "PRAYER"],
-      ["MATH 203", "", "DSA 201", "", "PRAYER"],
+      ["MATH 203", "ENS 208-B", "MATH 203", "ENS 208-B", "PRAYER"],
+      ["MATH 203", "ENS 208-B", "DSA 201", "", "PRAYER"],
       ["DSA 201", "", "DSA 201", "", "MATH 212 R"],
       ["", "", "", "", ""],
       ["", "", "MATH 204", "", "MATH 204 R"],
@@ -196,14 +196,14 @@ window.BLOCK_PLANS = {
     ]
   },
   "dsa|4": {
-    "note": "DSA 301, ECON 301, OPIM 390 on Mon/Wed. DSA 301 is only in SU's Spring timetable, so its hours are Spring's. 2 cores: CS 306 and MATH 204 (same times as CS/IE), ENS 208, DSA 440, OPIM 410.",
+    "note": "DSA 301, ECON 301, OPIM 390 on Mon/Wed. DSA 301 is only in SU's Spring timetable, so its hours are Spring's. 2 cores: CS 306 and MATH 204 (same times as CS/IE), ENS 208 (A or B), DSA 440, OPIM 410.",
     "grid": [
       ["", "", "", "", ""],
-      ["", "ENS 208", "", "ENS 208", "CS 306 R"],
-      ["", "ENS 208", "CS 306", "", "DSA 301 R"],
+      ["", "ENS 208-A", "", "ENS 208-A", "CS 306 R"],
+      ["", "ENS 208-A", "CS 306", "", "DSA 301 R"],
       ["CS 306", "", "CS 306", "", "DSA 301 R"],
-      ["DSA 301", "", "DSA 301", "", "PRAYER"],
-      ["DSA 301", "", "ECON 301", "", "PRAYER"],
+      ["DSA 301", "ENS 208-B", "DSA 301", "ENS 208-B", "PRAYER"],
+      ["DSA 301", "ENS 208-B", "ECON 301", "", "PRAYER"],
       ["ECON 301", "", "ECON 301", "", "ECON 301 R"],
       ["OPIM 390", "DSA 440", "OPIM 390", "DSA 440", "OPIM 390 R"],
       ["OPIM 390", "DSA 440", "MATH 204", "OPIM 410", "MATH 204 R"],
@@ -212,11 +212,11 @@ window.BLOCK_PLANS = {
     ]
   },
   "dsa|5": {
-    "note": "CS 412 on Mon/Wed block 3 (1st half). Needs 4 cores: IE 311 (same time as IE Year 2) and 5 on Tue/Thu (OPIM 402, OPIM 408, ENS 311 as in Year 2; MKTG 401, VA 345).",
+    "note": "CS 412 on Mon/Wed block 3 (1st half). Needs 4 cores: IE 311-A (section B meets with CS 412) and 5 on Tue/Thu (OPIM 402, OPIM 408, ENS 311 as in Year 2; MKTG 401, VA 345).",
     "grid": [
       ["", "", "", "", ""],
-      ["IE 311", "MKTG 401", "IE 311", "MKTG 401", ""],
-      ["IE 311", "MKTG 401", "", "VA 345", "IE 311 R"],
+      ["IE 311-A", "MKTG 401", "IE 311-A", "MKTG 401", ""],
+      ["IE 311-A", "MKTG 401", "", "VA 345", "IE 311 R"],
       ["", "VA 345", "", "VA 345", "IE 311 R"],
       ["", "OPIM 402", "", "OPIM 402", "PRAYER"],
       ["", "OPIM 402", "", "OPIM 408", "PRAYER"],
@@ -292,14 +292,14 @@ window.BLOCK_PLANS = {
     ]
   },
   "ie|2": {
-    "note": "MATH 212 (4 h) takes a whole Mon/Wed block; 11:40 left free for lunch. Core options CS 201 and MATH 204 (block 3) never clash with required courses. CS 201 sits in block 3 so it does not meet with PHYS 113 (CS Year 2 Fall needs both); DSA 210 is left out of Fall for that reason. PROJ 201 has no fixed time. Recitations, labs and HUM discussion on Friday.",
+    "note": "MATH 212 (4 h) takes a whole Mon/Wed block; 11:40 left free for lunch. Core options CS 201 and MATH 204 (block 3) never clash with required courses. CS 201 sits in block 3 so it does not meet with PHYS 113 (CS Year 2 Fall needs both); DSA 210 is left out of Fall for that reason. ENS 208 sections A and B on Tue/Thu blocks 1 and 2. PROJ 201 has no fixed time. Recitations, labs and HUM discussion on Friday.",
     "grid": [
       ["", "", "", "", ""],
-      ["MATH 212", "ENS 208", "MATH 212", "ENS 208", "MATH 203 R"],
-      ["MATH 212", "ENS 208", "MATH 212", "HUM 201", "CS 201 R"],
+      ["MATH 212", "ENS 208-A", "MATH 212", "ENS 208-A", "MATH 203 R"],
+      ["MATH 212", "ENS 208-A", "MATH 212", "HUM 201", "CS 201 R"],
       ["", "", "", "HUM 201", "CS 201 R"],
-      ["MATH 203", "", "MATH 203", "", "PRAYER"],
-      ["MATH 203", "", "", "", "PRAYER"],
+      ["MATH 203", "ENS 208-B", "MATH 203", "ENS 208-B", "PRAYER"],
+      ["MATH 203", "ENS 208-B", "", "", "PRAYER"],
       ["", "", "", "", "MATH 212 R"],
       ["CS 201", "", "CS 201", "", ""],
       ["CS 201", "", "MATH 204", "", "MATH 204 R"],
@@ -308,34 +308,34 @@ window.BLOCK_PLANS = {
     ]
   },
   "ie|3": {
-    "note": "4 required courses with recitations/labs on Mon/Wed blocks 1-2; their recitations fill Friday (7 h). Cores without recitation on Tue/Thu, at the same hours as in Fall where the course runs both terms (IE 304, IE 401, IE 404, IE 405). Pick any 2.",
+    "note": "IE 311 sections A (block 1) and B (block 3). 4 required courses with recitations/labs on Mon/Wed blocks 1-2; their recitations fill Friday (7 h). Cores without recitation on Tue/Thu, at the same hours as in Fall where the course runs both terms (IE 304, IE 401, IE 404, IE 405). Pick any 2.",
     "grid": [
       ["", "", "", "", ""],
-      ["IE 311", "IE 304", "IE 311", "IE 304", "MATH 306 R"],
-      ["IE 311", "IE 304", "DSA 201", "IE 401", "IE 311 R"],
+      ["IE 311-A", "IE 304", "IE 311-A", "IE 304", "MATH 306 R"],
+      ["IE 311-A", "IE 304", "DSA 201", "IE 401", "IE 311 R"],
       ["DSA 201", "IE 401", "DSA 201", "IE 401", "IE 311 R"],
       ["MATH 306", "IE 404", "MATH 306", "IE 404", "PRAYER"],
       ["MATH 306", "IE 404", "ENS 209", "IE 405", "PRAYER"],
       ["ENS 209", "IE 405", "ENS 209", "IE 405", "DSA 201 R"],
-      ["", "ENS 311", "", "ENS 311", "DSA 201 R"],
-      ["", "ENS 311", "", "IE 454", "ENS 209 L"],
+      ["IE 311-B", "ENS 311", "IE 311-B", "ENS 311", "DSA 201 R"],
+      ["IE 311-B", "ENS 311", "", "IE 454", "ENS 209 L"],
       ["", "IE 454", "", "IE 454", "ENS 209 L"],
       ["", "", "", "", ""]
     ]
   },
   "ie|4": {
-    "note": "Required with recitation/lab on Mon/Wed, cores on Tue/Thu, recitations and labs on Friday. IE 303 (no recitation) takes the Mon/Wed spot ENS 209 had: the curriculum puts ENS 209 in Year 2 Spring.",
+    "note": "SU's lecture sections each get their own half-block: IE 312-A and IE 305-A (Mon/Wed block 1), IE 305-B (block 2), IE 312-B and IE 305-C (block 3), so any IE 312 section fits any IE 305 section. PHYS 113 keeps its shared spot. IE 303 (no recitation) on Tue/Thu block 3. Recitations: all groups of a course at one Friday hour, any lecture section.",
     "grid": [
       ["", "", "", "", ""],
-      ["IE 312", "IE 304", "IE 312", "IE 304", "IE 312 R"],
-      ["IE 312", "IE 304", "IE 305", "IE 401", "IE 305 R"],
-      ["IE 305", "IE 401", "IE 305", "IE 401", "IE 305 R"],
-      ["IE 303", "IE 404", "IE 303", "IE 404", "PRAYER"],
-      ["IE 303", "IE 404", "PHYS 113", "IE 405", "PRAYER"],
+      ["IE 312-A", "IE 304", "IE 312-A", "IE 304", "IE 312 R"],
+      ["IE 312-A", "IE 304", "IE 305-A", "IE 401", "IE 305 R"],
+      ["IE 305-A", "IE 401", "IE 305-A", "IE 401", "IE 305 R"],
+      ["IE 305-B", "IE 404", "IE 305-B", "IE 404", "PRAYER"],
+      ["IE 305-B", "IE 404", "PHYS 113", "IE 405", "PRAYER"],
       ["PHYS 113", "IE 405", "PHYS 113", "IE 405", "PHYS 113 L"],
-      ["", "", "", "", "PHYS 113 L"],
-      ["", "", "", "", ""],
-      ["", "", "", "", ""],
+      ["IE 312-B", "IE 303", "IE 312-B", "IE 303", "PHYS 113 L"],
+      ["IE 312-B", "IE 303", "IE 305-C", "", ""],
+      ["IE 305-C", "", "IE 305-C", "", ""],
       ["", "", "", "", ""]
     ]
   },

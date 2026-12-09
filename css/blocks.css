@@ -34,3 +34,6 @@ table.bp-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .bp-note textarea, #paste-text { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; font: inherit; resize: vertical; }
 #paste-dlg { width: min(640px, 92vw); border: 1px solid var(--line); border-radius: 10px; }
 #paste-dlg menu { display: flex; justify-content: flex-end; gap: 6px; padding: 0; margin: 10px 0 0; }
+.bp-sec { margin-top: 2px; }
+.bp-sec b { display: inline-block; min-width: 26px; font-size: 12px; }
+.bp-warn { color: var(--warn); font-weight: 650; }

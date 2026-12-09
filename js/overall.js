@@ -18,9 +18,9 @@
   function entries(text) {
     return String(text || '').split(/\s*[\/,;]\s*/).map((t) => t.trim().toUpperCase().replace(/\s+/g, ' ')).filter(Boolean)
       .map((t) => {
-        const m = t.match(/^([A-Z]+ ?\d+[A-Z]?)(?: (R|L|D|S))?$/);
-        if (!m) return { code: t, type: '', other: true };
-        return { code: m[1].replace(/^([A-Z]+)(\d)/, '$1 $2'), type: m[2] || '' };
+        const m = t.match(/^([A-Z]+ ?\d+[A-Z]?)(?: ?-([A-Z0-9]+))?(?: (R|L|D|S))?$/);
+        if (!m) return { code: t, sec: '', type: '', other: true };
+        return { code: m[1].replace(/^([A-Z]+)(\d)/, '$1 $2'), sec: m[2] || '', type: m[3] || '' };
       });
   }
   const cohortLabel = (prog, sem) => `${prog.toUpperCase()} Y${Math.floor(sem / 2) + 1}${sem % 2 ? 'S' : 'F'}`;
@@ -37,9 +37,9 @@
       (plan.grid || []).forEach((row, r) => row.forEach((cell, d) => {
         for (const e of entries(cell)) {
           if (e.code === 'PRAYER') continue;
-          const k = e.other ? `${e.code}|${cohort}` : `${e.code}|${e.type}`;   // placeholders belong to their cohort
+          const k = e.other ? `${e.code}|${cohort}` : `${e.code}|${e.sec}|${e.type}`;   // placeholders belong to their cohort
           let c = out[term].get(k);
-          if (!c) out[term].set(k, (c = { code: e.code, type: e.type, other: !!e.other, uses: new Map() }));
+          if (!c) out[term].set(k, (c = { code: e.code, sec: e.sec, type: e.type, other: !!e.other, uses: new Map() }));
           let u = c.uses.get(cohort);
           if (!u) c.uses.set(cohort, (u = { prog, sem, slots: new Set() }));
           u.slots.add(d * ROWS + r);
@@ -90,7 +90,7 @@
       return true;
     });
   }
-  const label = (c) => (c.type ? `${c.code} ${c.type}` : c.code);
+  const label = (c) => `${c.code}${c.sec ? `-${c.sec}` : ''}${c.type ? ` ${c.type}` : ''}`;
   const cohortsOf = (c) => [...c.uses.keys()].filter((k) => state.prog === 'all' || k.startsWith(state.prog.toUpperCase() + ' '));
   const minYear = (c) => Math.min(...[...c.uses.values()].map((u) => yearOf(u.sem)));
 
@@ -132,13 +132,13 @@
   }
 
   function renderList(list) {
-    const rows = list.filter((c) => !c.other).sort((a, b) => A.byCode(a.code, b.code) || a.type.localeCompare(b.type));
-    let h = '<div class="table-wrap"><table class="data"><thead><tr><th>Course</th><th>Name</th><th>Type</th><th>Times</th><th>Used by</th><th></th></tr></thead><tbody>';
+    const rows = list.filter((c) => !c.other).sort((a, b) => A.byCode(a.code, b.code) || a.sec.localeCompare(b.sec) || a.type.localeCompare(b.type));
+    let h = '<div class="table-wrap"><table class="data"><thead><tr><th>Course</th><th>Section</th><th>Name</th><th>Type</th><th>Times</th><th>Used by</th><th></th></tr></thead><tbody>';
     for (const c of rows) {
       const times = c.split
         ? [...c.uses.entries()].map(([k, u]) => `${esc(k)}: ${esc(A.slotsLabel([...u.slots].map((s) => Math.floor(s / ROWS) * A.ROWS + (s % ROWS))))}`).join('<br>')
         : esc(A.slotsLabel([...c.slots].map((s) => Math.floor(s / ROWS) * A.ROWS + (s % ROWS))));
-      h += `<tr><td class="nowrap"><b>${esc(c.code)}</b></td><td>${esc(nameOf(c.code))}</td><td>${esc(TYPE[c.type] || c.type)}</td>`
+      h += `<tr><td class="nowrap"><b>${esc(c.code)}</b></td><td>${esc(c.sec || '–')}</td><td>${esc(nameOf(c.code))}</td><td>${esc(TYPE[c.type] || c.type)}</td>`
         + `<td>${times}</td><td>${cohortsOf(c).map((k) => `<span class="badge plain">${esc(k)}</span>`).join(' ')}</td>`
         + `<td>${c.split ? '<span class="badge bad">Different times</span>' : ''}</td></tr>`;
     }
