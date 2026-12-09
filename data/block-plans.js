@@ -84,7 +84,7 @@ window.BLOCK_PLANS = {
     ]
   },
   "cs|5": {
-    "note": "MATH 212 (4 h) takes Mon/Wed block 1 as in Fall; CS 301 on Mon/Wed block 2. SPS 303 is a university course: kept at SU's time. Needs 2 cores: MATH 306 (same time as Year 2) and 5 on Tue/Thu.",
+    "note": "MATH 212 (4 h) takes Mon/Wed block 1 as in Fall; CS 301 on Mon/Wed block 2. SPS 303 is a university course: kept at SU's time. Needs 2 cores: MATH 306 (same time as Year 2), 5 on Tue/Thu, and DSA 210 (Mon/Wed block 3, same time as DSA Year 2).",
     "grid": [
       ["", "", "", "", ""],
       ["MATH 212", "CS 305", "MATH 212", "CS 305", "MATH 306 R"],
@@ -94,8 +94,8 @@ window.BLOCK_PLANS = {
       ["MATH 306", "CS 404", "CS 301", "CS 460", "PRAYER"],
       ["CS 301", "CS 460", "CS 301", "CS 460", "SPS 303 D"],
       ["", "CS 436", "", "CS 436", "CS 301 R"],
-      ["", "CS 436", "", "", "MATH 212 R"],
-      ["", "", "", "", ""],
+      ["", "CS 436", "DSA 210", "", "MATH 212 R"],
+      ["DSA 210", "", "DSA 210", "", "DSA 210 R"],
       ["", "", "", "", ""]
     ]
   },
@@ -127,6 +127,134 @@ window.BLOCK_PLANS = {
       ["FREE D", "", "FREE D", "", ""],
       ["", "", "", "", ""],
       ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "dsa|0": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 191", "SPS 101", "", "", ""],
+      ["HIST 191", "SPS 101", "", "NS 101 R", "MATH 101 R"],
+      ["", "MATH 101", "", "NS 101 R", "MATH 101 R"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["MATH 101", "IF 100", "TLL 101", "IF 100 R", "PRAYER"],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["NS 101", "SPS 101 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "dsa|1": {
+    "note": "Same as IE Year 1: first-year courses keep SU's times (locked), one clash-free set of SU sections.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["HIST 192", "SPS 102", "", "AL 102", ""],
+      ["HIST 192", "SPS 102", "", "NS 102 R", "MATH 102 R"],
+      ["", "MATH 102", "", "NS 102 R", "MATH 102 R"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["MATH 102", "AL 102", "TLL 102", "", "PRAYER"],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["NS 102", "SPS 102 D", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "dsa|2": {
+    "note": "MATH 212 and MATH 203 at the same times as IE; DSA 201 on Mon/Wed block 2 (2nd half). 11:40 free for lunch. 1 core: MATH 204 or ENS 208. PROJ 201 has no fixed time.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["MATH 212", "ENS 208", "MATH 212", "ENS 208", "MATH 203 R"],
+      ["MATH 212", "ENS 208", "MATH 212", "HUM 201", "DSA 201 R"],
+      ["", "", "", "HUM 201", "DSA 201 R"],
+      ["MATH 203", "", "MATH 203", "", "PRAYER"],
+      ["MATH 203", "", "DSA 201", "", "PRAYER"],
+      ["DSA 201", "", "DSA 201", "", "MATH 212 R"],
+      ["", "", "", "", ""],
+      ["", "", "MATH 204", "", "MATH 204 R"],
+      ["MATH 204", "", "MATH 204", "", "HUM 201 D"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "dsa|3": {
+    "note": "DSA 210 on Mon/Wed block 3 (2nd half), recitation Fri 17:40, so CS Year 3 can take it too. MATH 306 and SPS 303 at the same times as IE/CS. 2 cores: OPIM 402, OPIM 408, ENS 311 on Tue/Thu.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["", "", "", "", "MATH 306 R"],
+      ["", "", "", "", "SPS 303"],
+      ["", "", "", "", "SPS 303"],
+      ["MATH 306", "OPIM 402", "MATH 306", "OPIM 402", "PRAYER"],
+      ["MATH 306", "OPIM 402", "", "OPIM 408", "PRAYER"],
+      ["", "OPIM 408", "", "OPIM 408", "SPS 303 D"],
+      ["", "ENS 311", "", "ENS 311", ""],
+      ["", "ENS 311", "DSA 210", "", ""],
+      ["DSA 210", "", "DSA 210", "", "DSA 210 R"],
+      ["", "", "", "", ""]
+    ]
+  },
+  "dsa|4": {
+    "note": "DSA 301, ECON 301, OPIM 390 on Mon/Wed. DSA 301 is only in SU's Spring timetable, so its hours are Spring's. 2 cores: CS 306 and MATH 204 (same times as CS/IE), ENS 208, DSA 440, OPIM 410.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["", "ENS 208", "", "ENS 208", "CS 306 R"],
+      ["", "ENS 208", "CS 306", "", "DSA 301 R"],
+      ["CS 306", "", "CS 306", "", "DSA 301 R"],
+      ["DSA 301", "", "DSA 301", "", "PRAYER"],
+      ["DSA 301", "", "ECON 301", "", "PRAYER"],
+      ["ECON 301", "", "ECON 301", "", "ECON 301 R"],
+      ["OPIM 390", "DSA 440", "OPIM 390", "DSA 440", "OPIM 390 R"],
+      ["OPIM 390", "DSA 440", "MATH 204", "OPIM 410", "MATH 204 R"],
+      ["MATH 204", "OPIM 410", "MATH 204", "OPIM 410", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "dsa|5": {
+    "note": "CS 412 on Mon/Wed block 3 (1st half). Needs 4 cores: IE 311 (same time as IE Year 2) and 5 on Tue/Thu (OPIM 402, OPIM 408, ENS 311 as in Year 2; MKTG 401, VA 345).",
+    "grid": [
+      ["", "", "", "", ""],
+      ["IE 311", "MKTG 401", "IE 311", "MKTG 401", ""],
+      ["IE 311", "MKTG 401", "", "VA 345", "IE 311 R"],
+      ["", "VA 345", "", "VA 345", "IE 311 R"],
+      ["", "OPIM 402", "", "OPIM 402", "PRAYER"],
+      ["", "OPIM 402", "", "OPIM 408", "PRAYER"],
+      ["", "OPIM 408", "", "OPIM 408", "CS 412 R"],
+      ["CS 412", "ENS 311", "CS 412", "ENS 311", "CS 412 R"],
+      ["CS 412", "ENS 311", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "dsa|6": {
+    "note": "DSA 492 has no fixed time. 4 area electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["AREA A", "", "AREA A", "", ""],
+      ["AREA A", "", "AREA B", "", ""],
+      ["AREA B", "", "AREA B", "", ""],
+      ["AREA C", "", "AREA C", "", "PRAYER"],
+      ["AREA C", "", "AREA D", "", "PRAYER"],
+      ["AREA D", "", "AREA D", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""],
+      ["", "", "", "", ""]
+    ]
+  },
+  "dsa|7": {
+    "note": "5 free electives (placeholders) on Mon/Wed.",
+    "grid": [
+      ["", "", "", "", ""],
+      ["FREE A", "", "FREE A", "", ""],
+      ["FREE A", "", "FREE B", "", ""],
+      ["FREE B", "", "FREE B", "", ""],
+      ["FREE C", "", "FREE C", "", "PRAYER"],
+      ["FREE C", "", "FREE D", "", "PRAYER"],
+      ["FREE D", "", "FREE D", "", ""],
+      ["FREE E", "", "FREE E", "", ""],
+      ["FREE E", "", "", "", ""],
       ["", "", "", "", ""],
       ["", "", "", "", ""]
     ]
