@@ -36,18 +36,18 @@ window.BLOCK_PLANS = {
     ]
   },
   "cs|2": {
-    "note": "4 required courses with recitations/labs on Mon/Wed at the same times IE uses them (MATH 203, PHYS 113, CS 201, MATH 204). Their recitations and HUM 201's discussion fill Friday. Core options MATH 306 and CS 305 on Tue/Thu block 3. Sections: MATH 203-B and CS 201-B on Mon/Wed block 1; core MATH 306 has sections A/B/C on Tue/Thu blocks 3/2/1.",
+    "note": "4 required courses with recitations/labs on Mon/Wed at the same times IE uses them (MATH 203, PHYS 113, CS 201, MATH 204). Their recitations and discussions fill Friday. Core options MATH 306 and CS 305 on Tue/Thu block 3. Sections: MATH 203-B and CS 201-B on Mon/Wed block 1; core MATH 306 has sections A/B/C on Tue/Thu blocks 3/2/1. University course: HUM 201, 202 and 207 keep this year's SU times and discussion groups (Thu 10:40 A, 11:40 B, 14:40 C, 15:40 D).",
     "grid": [
       ["", "", "", "", ""],
       ["CS 201-B", "MATH 306-C", "CS 201-B", "MATH 306-C", "MATH 203 R"],
-      ["CS 201-B", "MATH 306-C", "MATH 203-B", "HUM 201", "CS 201 R"],
-      ["MATH 203-B", "", "MATH 203-B", "HUM 201", "CS 201 R"],
-      ["MATH 203-A", "MATH 306-B", "MATH 203-A", "MATH 306-B", "PRAYER"],
-      ["MATH 203-A", "MATH 306-B", "PHYS 113", "", "PRAYER"],
-      ["PHYS 113", "", "PHYS 113", "", "PHYS 113 L"],
-      ["CS 201-A", "MATH 306-A", "CS 201-A", "MATH 306-A", "PHYS 113 L"],
+      ["CS 201-B", "MATH 306-C", "MATH 203-B / HUM 202", "HUM 201-A D / HUM 202-A D / HUM 207-A D", "CS 201 R"],
+      ["MATH 203-B", "", "MATH 203-B / HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", "CS 201 R"],
+      ["MATH 203-A", "MATH 306-B / HUM 201", "MATH 203-A", "MATH 306-B", "PRAYER"],
+      ["MATH 203-A", "MATH 306-B / HUM 201", "PHYS 113", "", "PRAYER"],
+      ["PHYS 113", "HUM 207", "PHYS 113", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "PHYS 113 L"],
+      ["CS 201-A", "MATH 306-A / HUM 207", "CS 201-A", "MATH 306-A / HUM 201-D D / HUM 202-D D / HUM 207-D D", "PHYS 113 L"],
       ["CS 201-A", "MATH 306-A", "MATH 204", "CS 305", "MATH 204 R"],
-      ["MATH 204", "CS 305", "MATH 204", "CS 305", "HUM 201 D"],
+      ["MATH 204", "CS 305", "MATH 204", "CS 305", ""],
       ["", "", "", "", ""]
     ]
   },
@@ -84,17 +84,17 @@ window.BLOCK_PLANS = {
     ]
   },
   "cs|5": {
-    "note": "MATH 212 (4 h) takes Mon/Wed block 1 as in Fall; CS 301 on Mon/Wed block 2. SPS 303 is a university course: kept at SU's time. Needs 2 cores: MATH 306 (same time as Year 2), 5 on Tue/Thu, and DSA 210 (Mon/Wed block 3, same time as DSA Year 2). Sections: MATH 212 A/B/C on Mon/Wed blocks 1/3/2 (C meets with CS 301, so CS Year 3 uses A or B); MATH 306 A/B/C on blocks 2/3/1; DSA 210 A/B on blocks 3/1.",
+    "note": "MATH 212 (4 h) takes Mon/Wed block 1 as in Fall; CS 301 on Mon/Wed block 2. Needs 2 cores: MATH 306 (same time as Year 2), 5 on Tue/Thu, and DSA 210 (Mon/Wed block 3, same time as DSA Year 2). Sections: MATH 212 A/B/C on Mon/Wed blocks 1/3/2 (C meets with CS 301, so CS Year 3 uses A or B); MATH 306 A/B/C on blocks 2/3/1; DSA 210 A/B on blocks 3/1. SPS 303 keeps this year's SU times: sections A and B Fri 10:40–12:30, discussion groups 1 = A1–A4/B1–B3 (Fri 14:40), 2 = A5–A7/B4–B6 (15:40), 3 = A8–A10/B7–B8 (16:40).",
     "grid": [
       ["", "", "", "", ""],
       ["MATH 212-A / MATH 306-C", "CS 305", "MATH 212-A / MATH 306-C", "CS 305", "MATH 306 R"],
-      ["MATH 212-A / MATH 306-C", "CS 305", "MATH 212-A / DSA 210-B", "CS 310", "SPS 303"],
-      ["DSA 210-B", "CS 310", "DSA 210-B", "CS 310", "SPS 303"],
+      ["MATH 212-A / MATH 306-C", "CS 305", "MATH 212-A / DSA 210-B", "CS 310", "SPS 303-A / SPS 303-B"],
+      ["DSA 210-B", "CS 310", "DSA 210-B", "CS 310", "SPS 303-A / SPS 303-B"],
       ["MATH 306-A / MATH 212-C", "CS 404", "MATH 306-A / MATH 212-C", "CS 404", "PRAYER"],
       ["MATH 306-A / MATH 212-C", "CS 404", "CS 301 / MATH 212-C", "CS 460", "PRAYER"],
-      ["CS 301", "CS 460", "CS 301", "CS 460", "SPS 303 D"],
-      ["MATH 212-B", "CS 436", "MATH 212-B", "CS 436", "CS 301 R"],
-      ["MATH 212-B", "CS 436", "DSA 210-A / MATH 306-B / MATH 212-B", "", "MATH 212 R"],
+      ["CS 301", "CS 460", "CS 301", "CS 460", "SPS 303-1 D"],
+      ["MATH 212-B", "CS 436", "MATH 212-B", "CS 436", "CS 301 R / SPS 303-2 D"],
+      ["MATH 212-B", "CS 436", "DSA 210-A / MATH 306-B / MATH 212-B", "", "MATH 212 R / SPS 303-3 D"],
       ["DSA 210-A / MATH 306-B", "", "DSA 210-A / MATH 306-B", "", "DSA 210 R"],
       ["", "", "", "", ""]
     ]
@@ -164,33 +164,33 @@ window.BLOCK_PLANS = {
     ]
   },
   "dsa|2": {
-    "note": "MATH 212 and MATH 203 at the same times as IE; DSA 201 on Mon/Wed block 2 (2nd half). 11:40 free for lunch. 1 core: MATH 204 or ENS 208 (section A or B). PROJ 201 has no fixed time. Sections: MATH 212 A or B (blocks 1/3; C on block 2 meets with DSA 201), MATH 203-B is on block 1. Pick one section of each that fits.",
+    "note": "MATH 212 and MATH 203 at the same times as IE; DSA 201 on Mon/Wed block 2 (2nd half). 11:40 free for lunch. 1 core: MATH 204 or ENS 208 (section A or B). PROJ 201 has no fixed time. Sections: MATH 212 A or B (blocks 1/3; C on block 2 meets with DSA 201), MATH 203-B is on block 1. Pick one section of each that fits. University course: HUM 201, 202 and 207 keep this year's SU times and discussion groups (Thu 10:40 A, 11:40 B, 14:40 C, 15:40 D).",
     "grid": [
       ["", "", "", "", ""],
       ["MATH 212-A", "ENS 208-A", "MATH 212-A", "ENS 208-A", "MATH 203 R"],
-      ["MATH 212-A", "ENS 208-A", "MATH 212-A / MATH 203-B", "HUM 201", "DSA 201 R"],
-      ["MATH 203-B", "", "MATH 203-B", "HUM 201", "DSA 201 R"],
-      ["MATH 203-A", "ENS 208-B", "MATH 203-A", "ENS 208-B", "PRAYER"],
-      ["MATH 203-A", "ENS 208-B", "DSA 201", "", "PRAYER"],
-      ["DSA 201", "", "DSA 201", "", "MATH 212 R"],
-      ["MATH 212-B", "", "MATH 212-B", "", ""],
+      ["MATH 212-A", "ENS 208-A", "MATH 212-A / MATH 203-B / HUM 202", "HUM 201-A D / HUM 202-A D / HUM 207-A D", "DSA 201 R"],
+      ["MATH 203-B", "", "MATH 203-B / HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", "DSA 201 R"],
+      ["MATH 203-A", "ENS 208-B / HUM 201", "MATH 203-A", "ENS 208-B", "PRAYER"],
+      ["MATH 203-A", "ENS 208-B / HUM 201", "DSA 201", "", "PRAYER"],
+      ["DSA 201", "HUM 207", "DSA 201", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "MATH 212 R"],
+      ["MATH 212-B", "HUM 207", "MATH 212-B", "HUM 201-D D / HUM 202-D D / HUM 207-D D", ""],
       ["MATH 212-B", "", "MATH 204 / MATH 212-B", "", "MATH 204 R"],
-      ["MATH 204", "", "MATH 204", "", "HUM 201 D"],
+      ["MATH 204", "", "MATH 204", "", ""],
       ["", "", "", "", ""]
     ]
   },
   "dsa|3": {
-    "note": "DSA 210 on Mon/Wed block 3 (2nd half), recitation Fri 17:40, so CS Year 3 can take it too. MATH 306 and SPS 303 at the same times as IE/CS. 2 cores: OPIM 402, OPIM 408, ENS 311 on Tue/Thu. Sections: MATH 306 A/B/C on blocks 2/3/1, DSA 210 A/B on blocks 3/1.",
+    "note": "DSA 210 on Mon/Wed block 3 (2nd half), recitation Fri 17:40, so CS Year 3 can take it too. MATH 306 and SPS 303 at the same times as IE/CS. 2 cores: OPIM 402, OPIM 408, ENS 311 on Tue/Thu. Sections: MATH 306 A/B/C on blocks 2/3/1, DSA 210 A/B on blocks 3/1. SPS 303 keeps this year's SU times: sections A and B Fri 10:40–12:30, discussion groups 1 = A1–A4/B1–B3 (Fri 14:40), 2 = A5–A7/B4–B6 (15:40), 3 = A8–A10/B7–B8 (16:40).",
     "grid": [
       ["", "", "", "", ""],
       ["MATH 306-C", "", "MATH 306-C", "", "MATH 306 R"],
-      ["MATH 306-C", "", "DSA 210-B", "", "SPS 303"],
-      ["DSA 210-B", "", "DSA 210-B", "", "SPS 303"],
+      ["MATH 306-C", "", "DSA 210-B", "", "SPS 303-A / SPS 303-B"],
+      ["DSA 210-B", "", "DSA 210-B", "", "SPS 303-A / SPS 303-B"],
       ["MATH 306-A", "OPIM 402", "MATH 306-A", "OPIM 402", "PRAYER"],
       ["MATH 306-A", "OPIM 402", "", "OPIM 408", "PRAYER"],
-      ["", "OPIM 408", "", "OPIM 408", "SPS 303 D"],
-      ["", "ENS 311", "", "ENS 311", ""],
-      ["", "ENS 311", "DSA 210-A / MATH 306-B", "", ""],
+      ["", "OPIM 408", "", "OPIM 408", "SPS 303-1 D"],
+      ["", "ENS 311", "", "ENS 311", "SPS 303-2 D"],
+      ["", "ENS 311", "DSA 210-A / MATH 306-B", "", "SPS 303-3 D"],
       ["DSA 210-A / MATH 306-B", "", "DSA 210-A / MATH 306-B", "", "DSA 210 R"],
       ["", "", "", "", ""]
     ]
@@ -292,18 +292,18 @@ window.BLOCK_PLANS = {
     ]
   },
   "ie|2": {
-    "note": "MATH 212 (4 h) takes a whole Mon/Wed block; 11:40 left free for lunch. Core options CS 201 and MATH 204 (block 3) never clash with required courses. CS 201 sits in block 3 so it does not meet with PHYS 113 (CS Year 2 Fall needs both); DSA 210 is left out of Fall for that reason. ENS 208 sections A and B on Tue/Thu blocks 1 and 2. PROJ 201 has no fixed time. Recitations, labs and HUM discussion on Friday. Sections: MATH 212 A/B/C take Mon/Wed blocks 1/3/2 (SU's 4th section D has no Mon/Wed block left), MATH 203-B is on block 1. Pick one section of each that fits.",
+    "note": "MATH 212 (4 h) takes a whole Mon/Wed block; 11:40 left free for lunch. Core options CS 201 and MATH 204 (block 3) never clash with required courses. CS 201 sits in block 3 so it does not meet with PHYS 113 (CS Year 2 Fall needs both); DSA 210 is left out of Fall for that reason. ENS 208 sections A and B on Tue/Thu blocks 1 and 2. PROJ 201 has no fixed time. Sections: MATH 212 A/B/C take Mon/Wed blocks 1/3/2 (SU's 4th section D has no Mon/Wed block left), MATH 203-B is on block 1. Pick one section of each that fits. University course: HUM 201, 202 and 207 keep this year's SU times and discussion groups (Thu 10:40 A, 11:40 B, 14:40 C, 15:40 D).",
     "grid": [
       ["", "", "", "", ""],
       ["MATH 212-A / CS 201-B", "ENS 208-A", "MATH 212-A / CS 201-B", "ENS 208-A", "MATH 203 R"],
-      ["MATH 212-A / CS 201-B", "ENS 208-A", "MATH 212-A / MATH 203-B", "HUM 201", "CS 201 R"],
-      ["MATH 203-B", "", "MATH 203-B", "HUM 201", "CS 201 R"],
-      ["MATH 203-A / MATH 212-C", "ENS 208-B", "MATH 203-A / MATH 212-C", "ENS 208-B", "PRAYER"],
-      ["MATH 203-A / MATH 212-C", "ENS 208-B", "MATH 212-C", "", "PRAYER"],
-      ["", "", "", "", "MATH 212 R"],
-      ["CS 201-A / MATH 212-B", "", "CS 201-A / MATH 212-B", "", ""],
+      ["MATH 212-A / CS 201-B", "ENS 208-A", "MATH 212-A / MATH 203-B / HUM 202", "HUM 201-A D / HUM 202-A D / HUM 207-A D", "CS 201 R"],
+      ["MATH 203-B", "", "MATH 203-B / HUM 202", "HUM 201-B D / HUM 202-B D / HUM 207-B D", "CS 201 R"],
+      ["MATH 203-A / MATH 212-C", "ENS 208-B / HUM 201", "MATH 203-A / MATH 212-C", "ENS 208-B", "PRAYER"],
+      ["MATH 203-A / MATH 212-C", "ENS 208-B / HUM 201", "MATH 212-C", "", "PRAYER"],
+      ["", "HUM 207", "", "HUM 201-C D / HUM 202-C D / HUM 207-C D", "MATH 212 R"],
+      ["CS 201-A / MATH 212-B", "HUM 207", "CS 201-A / MATH 212-B", "HUM 201-D D / HUM 202-D D / HUM 207-D D", ""],
       ["CS 201-A / MATH 212-B", "", "MATH 204 / MATH 212-B", "", "MATH 204 R"],
-      ["MATH 204", "", "MATH 204", "", "HUM 201 D"],
+      ["MATH 204", "", "MATH 204", "", ""],
       ["", "", "", "", ""]
     ]
   },
@@ -340,17 +340,17 @@ window.BLOCK_PLANS = {
     ]
   },
   "ie|5": {
-    "note": "IE 313 and core IE 309 (both with recitation) on Mon/Wed block 3. Other cores on Tue/Thu, same hours as in Year 2 Spring. SPS 303 is a university course: kept at SU's time. Needs 4 cores: 7 options, none clash.",
+    "note": "IE 313 and core IE 309 (both with recitation) on Mon/Wed block 3. Other cores on Tue/Thu, same hours as in Year 2 Spring.  Needs 4 cores: 7 options, none clash. SPS 303 keeps this year's SU times: sections A and B Fri 10:40–12:30, discussion groups 1 = A1–A4/B1–B3 (Fri 14:40), 2 = A5–A7/B4–B6 (15:40), 3 = A8–A10/B7–B8 (16:40).",
     "grid": [
       ["", "", "", "", ""],
       ["", "IE 304", "", "IE 304", "IE 313 R"],
-      ["", "IE 304", "", "IE 401", "SPS 303"],
-      ["", "IE 401", "", "IE 401", "SPS 303"],
+      ["", "IE 304", "", "IE 401", "SPS 303-A / SPS 303-B"],
+      ["", "IE 401", "", "IE 401", "SPS 303-A / SPS 303-B"],
       ["", "IE 404", "", "IE 404", "PRAYER"],
       ["", "IE 404", "", "IE 405", "PRAYER"],
-      ["", "IE 405", "", "IE 405", "SPS 303 D"],
-      ["IE 313", "ENS 311", "IE 313", "ENS 311", "IE 309 R"],
-      ["IE 313", "ENS 311", "IE 309", "IE 454", "IE 309 R"],
+      ["", "IE 405", "", "IE 405", "SPS 303-1 D"],
+      ["IE 313", "ENS 311", "IE 313", "ENS 311", "IE 309 R / SPS 303-2 D"],
+      ["IE 313", "ENS 311", "IE 309", "IE 454", "IE 309 R / SPS 303-3 D"],
       ["IE 309", "IE 454", "IE 309", "IE 454", ""],
       ["", "", "", "", ""]
     ]
