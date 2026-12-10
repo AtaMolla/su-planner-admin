@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SU Planner Admin – Flowchart</title>
+  <meta name="description" content="A program's semesters as a waterfall: required courses, prerequisites and the electives a student can take each term.">
+  <link rel="stylesheet" href="css/admin.css?v=202612102024">
+  <link rel="stylesheet" href="css/flow.css?v=202612102024">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand"><a href="bigrooms.html">SU<span class="bp"> Planner</span> <small>Admin</small></a></h1>
+    <nav class="page-tabs" aria-label="Pages">
+      <a href="bigrooms.html"><span class="long">Big rooms</span><span class="short">Big rooms</span></a>
+      <a href="currentschedule.html"><span class="long">Current schedule</span><span class="short">Current</span></a>
+      <a href="newschedule.html"><span class="long">New schedule</span><span class="short">New</span></a>
+      <a href="blocks.html"><span class="long">Block plans</span><span class="short">Blocks</span></a>
+      <a href="overall.html"><span class="long">Overall schedule</span><span class="short">Overall</span></a>
+      <a href="simulation.html"><span class="long">Simulation</span><span class="short">Simulation</span></a>
+      <a href="flow.html" aria-current="page"><span class="long">Flowchart</span><span class="short">Flow</span></a>
+      <a href="others.html"><span class="long">Others</span><span class="short">Others</span></a>
+    </nav>
+    <a class="student-link" href="https://atamolla.github.io/su-planner/">Student site ↗</a>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h2>Flowchart</h2>
+      <p>A program's suggested plan as a waterfall, Year 1 Fall at the top. Dark boxes are the courses every student takes that
+        semester; arrows are prerequisites (click a course to light up its chain). Each elective box opens to the courses a student can
+        pick there: green ones run that term in the block plans, have their prerequisites done and fit around the required courses.</p>
+    </section>
+    <div class="controls">
+      <select id="prog" aria-label="Program"></select>
+      <button type="button" id="openall" class="fl-btn">Open or close all choices</button>
+    </div>
+    <div class="legend-row" id="legend"></div>
+    <div id="flow" class="fl"></div>
+    <p class="note">Built from the Block plans tab and the suggested plan for the newest curriculum. "Prerequisite done" counts only the
+      set courses of earlier semesters, so an elective that needs another elective shows as waiting.</p>
+  </main>
+
+  <script src="data/courses.js?v=202612102024"></script>
+  <script src="data/schedule-202602.js?v=202612102024"></script>
+  <script src="data/requirements.js?v=202612102024"></script>
+  <script src="data/block-plans.js?v=202612102024"></script>
+  <script src="js/programs.js?v=202612102024"></script>
+  <script src="js/shared.js?v=202612102024"></script>
+  <script src="js/common.js?v=202612102024"></script>
+  <script src="js/plan-core.js?v=202612102024"></script>
+  <script src="js/flow.js?v=202612102024"></script>
+</body>
+</html>

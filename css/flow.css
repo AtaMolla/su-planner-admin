@@ -1,0 +1,44 @@
+/* Flowchart tab: semesters as a waterfall */
+.fl-btn { padding: 6px 12px; border: 1px solid var(--brand); border-radius: 8px; background: var(--card); color: var(--brand); font: inherit; font-size: 13px; cursor: pointer; }
+.fl { position: relative; margin-top: 12px; }
+#arrows { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 1; }
+#arrows path { fill: none; stroke: #8fa3bd; stroke-width: 1.4; }
+#arrows marker path { fill: #8fa3bd; stroke: none; }
+#arrows path.on { stroke: var(--brand-hi); stroke-width: 2.4; }
+#arrows path.dim { opacity: .18; }
+
+/* each semester is one step, shifted right a little more than the one above */
+.fl-step { position: relative; margin: 0 0 26px calc(var(--i) * 14px); padding: 10px 12px 12px; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 10px; background: var(--card); }
+.fl-step:nth-of-type(even) { border-left-color: #5f8fd0; }
+.fl-head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; font-size: 13.5px; }
+.fl-row { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 2; }
+
+.fl-box { display: flex; flex-direction: column; gap: 2px; min-width: 120px; max-width: 190px; padding: 6px 9px; border-radius: 8px; font: inherit; font-size: 12px; text-align: left; line-height: 1.25; }
+.fl-box b { font-size: 13px; }
+.fl-box span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fl-box.req { background: var(--r-required); color: #fff; border: 1px solid var(--r-required); cursor: pointer; }
+.fl-box.req span { color: #d7e3f5; }
+.fl-box.req.notime { background: #5d6f88; border-color: #5d6f88; }
+.fl-box.req.focus { outline: 3px solid #f2b84b; outline-offset: 1px; }
+.fl-box.slot { background: var(--card); border: 1.5px dashed var(--r-free); color: var(--ink); cursor: pointer; }
+.fl-box.slot.core { border-color: var(--r-core); color: var(--r-core); }
+.fl-box.slot.area { border-color: var(--r-area); color: var(--r-area); }
+.fl-box.slot.university, .fl-box.slot.faculty { border-color: var(--r-university); color: var(--r-university); }
+.fl-box.slot span { color: var(--muted); white-space: normal; }
+.fl-box.slot.open { border-style: solid; background: #f6f8fb; }
+.fl-box.slot:focus-visible { outline: 2px solid var(--brand-hi); outline-offset: 1px; }
+
+.fl-opts { position: relative; z-index: 2; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #f8f9fb; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.fl-opts > .small { flex-basis: 100%; margin-bottom: 2px; }
+.fl-opt { display: inline-block; padding: 2px 7px; border-radius: 6px; border: 1px solid; font-size: 12px; font-weight: 600; }
+.fl-opt.ok { color: var(--ok); background: var(--ok-bg); border-color: #b9dcc3; }
+.fl-opt.clash { color: var(--bad); background: var(--bad-bg); border-color: #efc2c5; }
+.fl-opt.prereq { color: var(--faint); background: var(--s0); border-color: var(--line); }
+.fl-opt.su { color: var(--warn); background: var(--warn-bg); border-color: #ecd6a6; }
+.fl-key { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.fl-key.req { background: var(--r-required); color: #fff; }
+.fl-key.slot { border: 1.5px dashed var(--r-core); color: var(--r-core); }
+.legend-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bad-num { color: var(--bad); }
+
+@media (max-width: 700px) { .fl-step { margin-left: 0; } }
