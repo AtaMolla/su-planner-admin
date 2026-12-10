@@ -140,15 +140,15 @@
       text: `Red = 150+ students (SU's Fall seats) and in the plans of 3+ programs: ${ways.map(([c]) => c).join(', ') || 'none this term'}. `
         + (bad.length ? `Always meet, in every section choice: ${bad.join('; ')}.` : 'Every two of them have sections that don\'t meet.') });
     // 2. recitations and labs on Friday
-    const off = real.filter((c) => c.type && c.type !== 'S' && [...c.slots].some((s) => Math.floor(s / ROWS) !== 4));
+    const off = real.filter((c) => c.type === 'R' && [...c.slots].some((s) => Math.floor(s / ROWS) !== 4));
     const offBad = off.filter((c) => !keptAtSU(c));
-    out.push({ ok: !offBad.length, title: 'Recitations and labs only on Friday',
+    out.push({ ok: !offBad.length, title: 'Recitations only on Friday (labs may go on any day)',
       text: (offBad.length ? `Not on Friday: ${offBad.map((c) => `${label(c)} (${[...c.slots].filter((s) => Math.floor(s / ROWS) !== 4).map(slotName).join(', ')})`).join('; ')}.` : 'All on Friday.')
         + (off.length > offBad.length ? ` Kept at SU's own time (first-year, HUM 2xx, SPS 3xx): ${off.filter(keptAtSU).map(label).join(', ')}.` : '') });
     // 3. a course with a recitation or lab has its lectures on Mon/Wed
-    const withRec = new Set(real.filter((c) => c.type === 'R' || c.type === 'L').map((c) => c.code));
+    const withRec = new Set(real.filter((c) => c.type === 'R').map((c) => c.code));
     const notMW = real.filter((c) => !c.type && withRec.has(c.code) && !keptAtSU(c) && [...c.slots].some((s) => ![0, 2].includes(Math.floor(s / ROWS))));
-    out.push({ ok: !notMW.length, title: 'Courses with a recitation or lab meet on Mon/Wed',
+    out.push({ ok: !notMW.length, title: 'Courses with a recitation meet on Mon/Wed',
       text: notMW.length ? `Lectures on other days: ${notMW.map(label).join(', ')}.` : 'All on Mon/Wed.' });
     // 4. big rooms
     // classes kept at SU's time count with SU's own sections and hours

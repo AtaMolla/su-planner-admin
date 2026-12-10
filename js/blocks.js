@@ -299,14 +299,14 @@
       const list = [...ds].sort();
       for (let i = 1; i < list.length; i++) if (list[i] - list[i - 1] < 2) msgs.push(['warn', `${key} meets on ${DAYS[list[i - 1]]} and ${DAYS[list[i]]}: no day between`]);
       const need = hoursOf(code) || {};
-      const hasRec = Object.keys(need).some((t) => t === 'R' || t === 'L');
-      if (hasRec && list.some((d) => d !== 0 && d !== 2)) msgs.push(['warn', `${key} has a recitation or lab, so its lectures should be on Mon/Wed`]);
+      const hasRec = Object.keys(need).includes('R');
+      if (hasRec && list.some((d) => d !== 0 && d !== 2)) msgs.push(['warn', `${key} has a recitation, so its lectures should be on Mon/Wed`]);
     }
     for (const [code, bySec] of placed) for (const ty of new Set([...bySec.values()].flatMap((t) => Object.keys(t)))) {
-      if (!ty || SU_TIMES(code)) continue;
+      if (ty !== 'R' || SU_TIMES(code)) continue;     // labs may go on any day
       const fri = grid.some((row) => entries(row[4]).some((e) => e.code === code && e.type === ty));
       const off = grid.some((row) => row.slice(0, 4).some((c) => entries(c).some((e) => e.code === code && e.type === ty)));
-      if (off || !fri) msgs.push(['warn', `${code} ${ty}: recitations and labs go on Friday`]);
+      if (off || !fri) msgs.push(['warn', `${code} ${ty}: recitations go on Friday`]);
     }
     const LABEL = { bad: 'Clash', warn: 'Check', plain: 'Note', ok: 'OK' };
     $('clashes').innerHTML = msgs.some(([c]) => c !== 'ok')

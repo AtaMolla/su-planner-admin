@@ -964,7 +964,7 @@ window.BLOCK_PLANS = {
     ]
   },
   "me|4": {
-    "note": "ME 303, ME 305 and PHYS 113 (shared time) on Mon/Wed. Friday cannot hold everything: SPS 303 (SU's times) and PHYS 113's lab take it, so ME 305's lab and recitation are on Tuesday afternoon and ME 303's lab on Thursday afternoon (SU runs ME labs on Mon/Thu too). ME 305 is only in SU's Spring timetable, so its hours are Spring's. 2 cores on Tue/Thu: ME 405, ME 435, ME 408. More core electives placed here so every core course has a time and runs in both terms: ME 312, ME 409. ME 312, ME 409 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
+    "note": "ME 303, ME 305 and PHYS 113 (shared time) on Mon/Wed. Friday cannot hold everything: SPS 303 (SU's times) and PHYS 113's lab take it, so ME 305's lab is on Tuesday afternoon and ME 303's lab on Thursday afternoon (labs may go on any day; SU runs ME labs on Mon/Thu too). ME 305's recitation is on Friday 17:40–19:30, the only Friday time left. ME 305 is only in SU's Spring timetable, so its hours are Spring's. 2 cores on Tue/Thu: ME 405, ME 435, ME 408. More core electives placed here so every core course has a time and runs in both terms: ME 312, ME 409. ME 312, ME 409 have no time in SU's timetable this year, so 3 h of lecture is assumed.",
     "grid": [
       ["", "", "", "", ""],
       ["ME 303", "ME 405 / ME 312", "ME 303", "ME 405 / ME 312", ""],
@@ -974,9 +974,9 @@ window.BLOCK_PLANS = {
       ["", "ME 408", "PHYS 113", "", "PRAYER"],
       ["PHYS 113", "ME 305 L", "PHYS 113", "", "SPS 303-1 D / PHYS 113 L"],
       ["", "ME 305 L", "", "ME 303 L", "SPS 303-2 D / PHYS 113 L"],
-      ["", "ME 305 R", "", "ME 303 L", "SPS 303-3 D"],
-      ["", "ME 305 R", "", "", ""],
-      ["", "", "", "", ""]
+      ["", "", "", "ME 303 L", "SPS 303-3 D"],
+      ["", "", "", "", "ME 305 R"],
+      ["", "", "", "", "ME 305 R"]
     ]
   },
   "me|5": {
