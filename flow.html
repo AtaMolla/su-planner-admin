@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SU Planner Admin – Flowchart</title>
   <meta name="description" content="A program's semesters as a waterfall: required courses, prerequisites and the electives a student can take each term.">
-  <link rel="stylesheet" href="css/admin.css?v=202612102038">
-  <link rel="stylesheet" href="css/flow.css?v=202612102038">
+  <link rel="stylesheet" href="css/admin.css?v=202612102045">
+  <link rel="stylesheet" href="css/flow.css?v=202612102045">
 </head>
 <body>
   <header class="topbar">
@@ -27,28 +27,28 @@
   <main>
     <section class="page-head">
       <h2>Flowchart</h2>
-      <p>A program's suggested plan as a waterfall, Year 1 Fall at the top. Dark boxes are the courses every student takes that
-        semester; arrows are prerequisites (click a course to light up its chain). Each elective box opens to the courses a student can
-        pick there: green ones run that term in the block plans, have their prerequisites done and fit around the required courses.</p>
+      <p>What a student can take, from Year 2 to Year 4. Each course sits at the earliest term it can be taken: no prerequisites
+        means Year 2 Fall (like IE 303); a course that needs another sits at least one term below it. A course can always be taken
+        later too, so everything above a row is also open in that row. University courses are left out and counted as done in Year 1.</p>
     </section>
     <div class="controls">
       <select id="prog" aria-label="Program"></select>
-      <button type="button" id="openall" class="fl-btn">Open or close all choices</button>
+      <label class="check"><input type="checkbox" id="area"> Show area electives</label>
     </div>
     <div class="legend-row" id="legend"></div>
     <div id="flow" class="fl"></div>
-    <p class="note">Built from the Block plans tab and the suggested plan for the newest curriculum. "Prerequisite done" counts only the
-      set courses of earlier semesters, so an elective that needs another elective shows as waiting.</p>
+    <p class="note">Required = the program's required and faculty courses in its suggested plan. Courses placed in the block plans
+      run in both Fall and Spring; others follow SU's timetable ("Fall only" / "Spring only"). ENS 491/492 stay in Year 4.</p>
   </main>
 
-  <script src="data/courses.js?v=202612102038"></script>
-  <script src="data/schedule-202602.js?v=202612102038"></script>
-  <script src="data/requirements.js?v=202612102038"></script>
-  <script src="data/block-plans.js?v=202612102038"></script>
-  <script src="js/programs.js?v=202612102038"></script>
-  <script src="js/shared.js?v=202612102038"></script>
-  <script src="js/common.js?v=202612102038"></script>
-  <script src="js/plan-core.js?v=202612102038"></script>
-  <script src="js/flow.js?v=202612102038"></script>
+  <script src="data/courses.js?v=202612102045"></script>
+  <script src="data/schedule-202602.js?v=202612102045"></script>
+  <script src="data/requirements.js?v=202612102045"></script>
+  <script src="data/block-plans.js?v=202612102045"></script>
+  <script src="js/programs.js?v=202612102045"></script>
+  <script src="js/shared.js?v=202612102045"></script>
+  <script src="js/common.js?v=202612102045"></script>
+  <script src="js/plan-core.js?v=202612102045"></script>
+  <script src="js/flow.js?v=202612102045"></script>
 </body>
 </html>
