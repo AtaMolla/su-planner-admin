@@ -74,6 +74,120 @@
   const SU_TIMES = /^(HUM 2\d\d|SPS 3\d\d)/;
   const ALL = build();
 
+  // ---------- rule checks ----------
+  const QUOTA = window.SECTION_QUOTA?.quota || {};
+  const BIG = 81;                                    // a big room has 81+ seats; a split section holds 80
+  const BIG_ROOMS = (window.ROOM_DATA?.rooms || []).filter((r) => r[4] >= BIG && !(window.ROOM_DATA.removed || []).includes(`${r[0]} ${r[1]}`)).length;
+  const keptAtSU = (c) => SU_TIMES.test(c.code) || [...c.uses.values()].every((u) => u.sem < 2);
+  const suCourse = (code) => window.COURSE_DATA.courses.find((x) => x.code === code);
+  // Students of a class, one entry per room it needs: a lettered section is one SU section; an
+  // unlettered class holds every SU section of that type that the plans don't place on its own.
+  function pieces(c, m) {
+    const co = suCourse(c.code);
+    if (!co) return [];
+    const k = co.classes.find((x) => (x.type || '') === (c.type === 'S' ? '' : c.type));
+    if (!k) return [];
+    if (c.sec) { const sec = k.sections.find((x) => x.group === c.sec); return sec ? [QUOTA[sec.crn] || 0] : []; }
+    const own = new Set([...m.values()].filter((x) => x.code === c.code && x.type === c.type && x.sec).map((x) => x.sec));
+    const left = k.sections.filter((x) => !own.has(x.group));
+    // recitation/lab groups meeting at one plan cell share it: they are separate rooms of the group size
+    return left.map((x) => QUOTA[x.crn] || 0);
+  }
+  const studentsOf = (code) => { const co = suCourse(code); const k = co?.classes.find((x) => !x.type) || co?.classes[0]; return k ? k.sections.reduce((t, x) => t + (QUOTA[x.crn] || 0), 0) : 0; };
+  // Red courses: 150+ students and in the plans of 3+ programs, not first-year
+  const RED = (() => {
+    const progs = new Map();
+    for (const m of Object.values(ALL)) for (const c of m.values()) {
+      if (c.other || c.type || keptAtSU(c) && !SU_TIMES.test(c.code)) continue;
+      if (!progs.has(c.code)) progs.set(c.code, new Set());
+      c.uses.forEach((u) => progs.get(c.code).add(u.prog));
+    }
+    return [...progs].filter(([code, p]) => p.size >= 3 && studentsOf(code) >= 150).map(([code]) => code).sort(A.byCode);
+  })();
+  // ways to take a course this term: one lecture section and one group per grouped type
+  function waysOf(m, code) {
+    const cl = [...m.values()].filter((c) => c.code === code && !c.other);
+    if (!cl.length) return null;
+    const lec = cl.filter((c) => !c.type);
+    let ways = (lec.length ? lec : [{ sec: '', slots: new Set() }]).map((l) => ({ sec: l.sec, s: new Set(l.slots) }));
+    for (const t of new Set(cl.filter((c) => c.type).map((c) => c.type))) {
+      const g = cl.filter((c) => c.type === t);
+      const shared = g.filter((c) => !c.sec).flatMap((c) => [...c.slots]);
+      const grp = g.filter((c) => c.sec);
+      ways = ways.flatMap((w) => {
+        const base = new Set([...w.s, ...shared]);
+        if (!grp.length) return [{ ...w, s: base }];
+        const own = grp.filter((c) => lec.some((l) => l.sec === c.sec));
+        const pick = own.length ? own.filter((c) => c.sec === w.sec) : grp;
+        return (pick.length ? pick : grp).map((c) => ({ ...w, s: new Set([...base, ...c.slots]) }));
+      });
+    }
+    return ways;
+  }
+  const slotName = (s) => `${A.DAY_NAMES[Math.floor(s / ROWS)].slice(0, 3)} ${A.rowStart(s % ROWS)}`;
+  function ruleChecks(term) {
+    const m = ALL[term];
+    const real = [...m.values()].filter((c) => !c.other);
+    const out = [];
+    // 1. red courses
+    const ways = RED.map((code) => [code, waysOf(m, code)]).filter(([, w]) => w);
+    const bad = [];
+    for (let i = 0; i < ways.length; i++) for (let j = i + 1; j < ways.length; j++) {
+      const [a, wa] = ways[i], [b, wb] = ways[j];
+      if (!wa.some((x) => wb.some((y) => ![...x.s].some((h) => y.s.has(h))))) bad.push(`${a} and ${b}`);
+    }
+    out.push({ ok: !bad.length, title: 'Red courses do not meet each other',
+      text: `Red = 150+ students (SU's Fall seats) and in the plans of 3+ programs: ${ways.map(([c]) => c).join(', ') || 'none this term'}. `
+        + (bad.length ? `Always meet, in every section choice: ${bad.join('; ')}.` : 'Every two of them have sections that don\'t meet.') });
+    // 2. recitations and labs on Friday
+    const off = real.filter((c) => c.type && c.type !== 'S' && [...c.slots].some((s) => Math.floor(s / ROWS) !== 4));
+    const offBad = off.filter((c) => !keptAtSU(c));
+    out.push({ ok: !offBad.length, title: 'Recitations and labs only on Friday',
+      text: (offBad.length ? `Not on Friday: ${offBad.map((c) => `${label(c)} (${[...c.slots].filter((s) => Math.floor(s / ROWS) !== 4).map(slotName).join(', ')})`).join('; ')}.` : 'All on Friday.')
+        + (off.length > offBad.length ? ` Kept at SU's own time (first-year, HUM 2xx, SPS 3xx): ${off.filter(keptAtSU).map(label).join(', ')}.` : '') });
+    // 3. a course with a recitation or lab has its lectures on Mon/Wed
+    const withRec = new Set(real.filter((c) => c.type === 'R' || c.type === 'L').map((c) => c.code));
+    const notMW = real.filter((c) => !c.type && withRec.has(c.code) && !keptAtSU(c) && [...c.slots].some((s) => ![0, 2].includes(Math.floor(s / ROWS))));
+    out.push({ ok: !notMW.length, title: 'Courses with a recitation or lab meet on Mon/Wed',
+      text: notMW.length ? `Lectures on other days: ${notMW.map(label).join(', ')}.` : 'All on Mon/Wed.' });
+    // 4. big rooms
+    // classes kept at SU's time count with SU's own sections and hours
+    const tt = timetableFor(term);
+    const suBig = Array.from({ length: 5 * ROWS }, () => []);
+    for (const code of new Set(real.filter(keptAtSU).map((c) => c.code))) {
+      const co = tt?.courses.find((x) => x.code === code);
+      for (const k of co?.classes || []) for (const sec of k.sections) {
+        const fallCrn = suCourse(code)?.classes.find((x) => x.type === k.type)?.sections.find((x) => x.group === sec.group)?.crn;
+        const n = QUOTA[sec.crn] ?? QUOTA[fallCrn] ?? 0;      // Spring has no seats yet: same section in Fall
+        if (n < BIG) continue;
+        for (const mt of sec.schedule) for (let i = 0; i < mt.duration; i++) {
+          const r = mt.start + i;
+          if (mt.day < 5 && r >= 0 && r < ROWS) suBig[mt.day * ROWS + r].push({ c: { code, sec: sec.group, type: k.type || '' }, n, fixed: true });
+        }
+      }
+    }
+    const over = [];
+    let busiest = 0;
+    for (let s = 0; s < 5 * ROWS; s++) {
+      const big = [...suBig[s], ...real.filter((c) => c.slots.has(s) && !keptAtSU(c)).flatMap((c) => pieces(c, m).filter((n) => n >= BIG).map((n) => ({ c, n })))];
+      busiest = Math.max(busiest, big.length);
+      if (big.length > BIG_ROOMS) {
+        // classes the plans can move are split first, smallest first
+        const split = big.sort((a, b) => (a.fixed ? 1 : 0) - (b.fixed ? 1 : 0) || a.n - b.n).slice(0, big.length - BIG_ROOMS);
+        over.push(`${slotName(s)}: ${big.length} classes of ${BIG}+ students, so ${split.map(({ c, n }) => `${label(c)} (${n} students → ${Math.ceil(n / 80)} sections of ${Math.ceil(n / Math.ceil(n / 80))})`).join(', ')}`);
+      }
+    }
+    out.push({ ok: !over.length, split: over.length > 0, title: `Big rooms: when all ${BIG_ROOMS} rooms with ${BIG}+ seats are taken, sections split into 80-seat sections`,
+      text: (over.length ? `${over.join('; ')}.` : `At most ${busiest} classes of ${BIG}+ students meet at once, so no section has to be split into 80-seat sections.`)
+        + ' Students = SU\'s Fall seats per section; first-year, HUM 2xx and SPS 3xx count with SU\'s own sections and hours.' });
+    out.push({ ok: true, title: 'Courses taken together do not meet', text: 'Checked per plan on the Block plans tab: every program and semester has a clash-free choice of sections for its required courses.' });
+    return out;
+  }
+  function renderRules() {
+    const list = ruleChecks(state.term);
+    $('rules').innerHTML = `<h3 class="ov-rules-h">Rule checks · ${state.term === 'fall' ? 'Fall' : 'Spring'}</h3><ul class="ov-rules">${list.map((r) => `<li><span class="badge ${r.ok ? 'ok' : r.split ? 'warn' : 'bad'}">${r.ok ? 'OK' : r.split ? 'Split' : 'Fix'}</span> <b>${esc(r.title)}</b><div class="small">${esc(r.text)}</div></li>`).join('')}</ul>`;
+  }
+
   const state = {
     term: A.remember('ov-term', 'fall'),
     view: A.remember('ov-view', 'grid'),
@@ -177,6 +291,7 @@
       + ' <span class="ov-key split">Different times in two plans</span>';
     const list = visible();
     tiles(list);
+    renderRules();
     if (state.view === 'list') renderList(list); else renderGrid(list);
   }
 

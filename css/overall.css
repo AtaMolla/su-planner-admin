@@ -22,3 +22,9 @@ table.ov-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .ov-chip.split, .ov-key.split { outline: 2px solid var(--bad); outline-offset: -2px; }
 .ov-key.split { background: var(--bad-bg); border-color: var(--bad); }
 .bad-num { color: var(--bad); }
+
+/* rule checks */
+.ov-rules-h { margin: 16px 0 8px; font-size: 15px; }
+.ov-rules { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.ov-rules li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.ov-rules .small { margin-top: 3px; color: var(--muted); }
