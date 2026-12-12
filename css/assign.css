@@ -1,0 +1,10 @@
+/* Assignment tab */
+.as-h { margin: 22px 0 8px; font-size: 15px; }
+.as-pick { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0; }
+.as-grid { width: 100%; min-width: 640px; border-collapse: collapse; table-layout: fixed; }
+.as-grid th { padding: 6px 8px; background: #f8f9fb; color: var(--muted); font-size: 12.5px; border-bottom: 1px solid var(--line); }
+.as-grid th:first-child { width: 60px; text-align: right; font-variant-numeric: tabular-nums; }
+.as-grid td { height: 30px; padding: 3px; border: 1px solid var(--line-soft); vertical-align: top; }
+.as-chip { margin: 1px 0; padding: 2px 6px; border-radius: 5px; background: var(--r-required); color: #fff; font-size: 12px; font-weight: 600; }
+.as-chip.part { background: #e3ecf8; color: var(--brand); }
+.bad-num { color: var(--bad); }
