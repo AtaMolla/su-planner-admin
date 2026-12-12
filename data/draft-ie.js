@@ -1,4 +1,4 @@
-/* Draft course assignment for IE's required courses (the Assignment tab). Not used by the block plans.
+/* Draft course assignment for IE's required courses and core electives (the Assignment tab). Not used by the block plans.
    Times: day letter (M T W R F) + start hour, e.g. "M9" = Monday 09:40-10:30.
    lec: section -> hours; grp: recitation (R) or lab (L) choices, a student takes one of them. */
 window.DRAFT_ASSIGNMENT = {
@@ -16,5 +16,38 @@ window.DRAFT_ASSIGNMENT = {
     { code: 'IE 312', lec: { A: 'M9,M10,W9', B: 'M15,M16,W15' }, type: 'R', grp: ['F9', 'F14'] },
     { code: 'IE 313', lec: { '': 'M15,M16,W15' }, type: 'R', grp: ['F9'] },
     { code: 'ENS 491', lec: {}, type: 'R', grp: ['F9,F10', 'F10,F11'] },
+    // core electives: only courses no other program uses get a new lecture time
+    { code: 'CS 201', core: true, lec: { A: 'M15,M16,W15', B: 'M9,M10,W9' }, type: 'R', grp: ['F10,F11', 'F14,F15'] },
+    { code: 'ENRG 420', core: true, lec: { '': 'T11,R10,R11' } },
+    { code: 'ENS 204', core: true, lec: { '': 'M17,W16,W17' }, type: 'R', grp: ['F14,F15', 'F16,F17'] },
+    { code: 'ENS 205', core: true, lec: { '': 'M12,M13,W12' }, type: 'R', grp: ['F14,F15', 'F16,F17'] },
+    { code: 'IE 404', core: true, lec: { '': 'T11,R10,R11' } },
+    { code: 'IE 413', core: true, lec: { '': 'M17,W16,W17' } },
+    { code: 'MATH 204', core: true, lec: { A: 'M15,M16,W15', B: 'M11,W10,W11' }, type: 'R', grp: ['F16', 'F9'] },
+    { code: 'CS 204', core: true, lec: { '': 'M9,M10,W9' }, type: 'L', grp: ['F10,F11', 'R16,R17'] },
+    { code: 'CS 306', core: true, lec: { '': 'M11,W10,W11' }, type: 'R', grp: ['F9', 'F17'] },
+    { code: 'DSA 210', core: true, lec: { A: 'M17,W16,W17', B: 'M11,W10,W11' }, type: 'R', grp: ['F17', 'F14'] },
+    { code: 'DSA 301', core: true, lec: { '': 'M12,M13,W12' }, type: 'R', grp: ['F10,F11'] },
+    { code: 'ENS 206', core: true, lec: { '': 'M9,M10,W9' }, type: 'R', grp: ['F10,F11', 'F16,F17'] },
+    { code: 'ENS 311', core: true, lec: { '': 'T15,T16,R15' } },
+    { code: 'IE 309', core: true, lec: { '': 'M12,M13,W12' }, type: 'R', grp: ['F15,F16', 'F10,F11'] },
+    { code: 'IE 416', core: true, lec: { '': 'T17,R16,R17' }, type: 'L', grp: ['F16,F17'] },
+    { code: 'IE 432', core: true, lec: { '': 'T9,T10,R9' } },
+    { code: 'CS 300', core: true, lec: { '': 'M9,M10,W9' }, type: 'R', grp: ['F10,F11', 'F16,F17'] },
+    { code: 'DSA 473', core: true, lec: { '': 'T9,T10,R9' } },
+    { code: 'IE 304', core: true, lec: { '': 'T11,R10,R11' } },
+    { code: 'IE 401', core: true, lec: { '': 'T12,T13,R12' } },
+    { code: 'IE 402', core: true, lec: { '': 'T17,R16,R17' }, type: 'L', grp: ['F16,F17'] },
+    { code: 'IE 403', core: true, lec: { '': 'M11,W10,W11' } },
+    { code: 'IE 405', core: true, lec: { '': 'M11,W10,W11' } },
+    { code: 'IE 409', core: true, lec: { '': 'M17,W16,W17' } },
+    { code: 'IE 436', core: true, lec: { '': 'T14,R13,R14' } },
+    { code: 'IE 451', core: true, lec: { '': 'T14,R13,R14' } },
+    { code: 'CS 301', core: true, lec: { '': 'M14,W13,W14' }, type: 'R', grp: ['F15', 'F17'] },
+    { code: 'IE 411', core: true, lec: { '': 'T9,T10,R9' } },
+    { code: 'IE 414', core: true, lec: { '': 'T11,R10,R11' } },
+    { code: 'IE 430', core: true, lec: { '': 'T14,R13,R14' } },
+    { code: 'IE 435', core: true, lec: { '': 'T12,T13,R12' } },
+    { code: 'IE 454', core: true, lec: { '': 'T12,T13,R12' } },
   ],
 };

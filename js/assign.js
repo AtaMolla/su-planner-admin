@@ -1,4 +1,4 @@
-/* Assignment tab: a draft timetable for a program's required courses (data/draft-ie.js) next to the
+/* Assignment tab: a draft timetable for IE's required courses and core electives (data/draft-ie.js) next to the
    times in the block plans today. Two courses a student could take in the same term (neither is needed
    before the other, as on the Flowchart) must have sections that don't meet. Read only. */
 (() => {
@@ -12,6 +12,7 @@
   const $ = (id) => document.getElementById(id);
   const DRAFT = window.DRAFT_ASSIGNMENT.ie;
   const CODES = DRAFT.map((c) => c.code);
+  const CORE = new Set(DRAFT.filter((c) => c.core).map((c) => c.code));
 
   const slots = (text) => text.split(',').map((x) => DAY.indexOf(x[0]) * ROWS + Number(x.slice(1)) - 8);
   const sorted = (hrs) => [...hrs].sort((a, b) => a - b);
@@ -48,11 +49,27 @@
   const TABLES = { draft, now: fromPlans() };
 
   // ---------- which courses can be taken in the same term ----------
-  const before = new Map();                          // code -> everything needed before it
-  function needs(code, seen = new Set()) {
-    for (const p of SUPlan.prereqOf(code).flat()) if (!seen.has(p)) { seen.add(p); needs(p, seen); }
-    return seen;
+  // Courses that must be done before a course. Of an "A or B" prerequisite only what every option needs
+  // counts (CS 306 needs CS 204 or DSA 201, so a student with DSA 201 can take CS 204 and CS 306 together).
+  const before = new Map();
+  const onChart = (group) => { const here = group.filter((p) => CODES.includes(p)); return here.length ? here : group; };
+  function needs(code, path = []) {
+    const out = new Set();
+    if (path.includes(code)) return out;
+    for (const group of SUPlan.prereqOf(code)) {
+      const sets = onChart(group).map((p) => new Set([p, ...needs(p, [...path, code])]));
+      for (const c of sets[0]) if (sets.every((x) => x.has(c))) out.add(c);
+    }
+    return out;
   }
+  // First term a course can be taken, as on the Flowchart: 2 = Year 2 Fall ... 7 = Year 4 Spring
+  function firstTerm(code) {
+    if (!CODES.includes(code)) return 1;
+    if (code === 'ENS 491') return 6;
+    return Math.max(2, ...SUPlan.prereqOf(code).map((g) => Math.min(...onChart(g).map(firstTerm)) + 1));
+  }
+  const yearOf = new Map(CODES.map((c) => [c, Math.floor(firstTerm(c) / 2) + 1]));
+  const YEARS = [2, 3, 4];
   CODES.forEach((c) => before.set(c, needs(c)));
   const together = (a, b) => !before.get(a).has(b) && !before.get(b).has(a);
   const PAIRS = [];
@@ -80,23 +97,39 @@
   }
   const badPairs = (table) => PAIRS.filter((p) => !week(table, p));
 
+  // ---------- colours: required courses dark, core electives light, hues spread out within each year ----------
+  const STYLE = new Map();
+  for (const y of YEARS) for (const core of [false, true]) {
+    const list = CODES.filter((c) => yearOf.get(c) === y && CORE.has(c) === core);
+    list.forEach((c, i) => {
+      const h = Math.round((i * 360) / list.length + (core ? 12 : 215)) % 360;
+      STYLE.set(c, core ? `background:hsl(${h} 75% 88%);color:hsl(${h} 70% 20%);border-color:hsl(${h} 55% 55%)` : `background:hsl(${h} 62% 31%);color:#fff;border-color:hsl(${h} 62% 31%)`);
+    });
+  }
+
   // ---------- page ----------
-  const state = { table: 'draft', pick: new Set(EXAMPLE) };
+  const state = { table: 'draft', pick: new Set(EXAMPLE), earlier: false };
   const isNew = (code, kind, o) => !TABLES.now.get(code)[kind].some((x) => keyOf(x.hrs) === keyOf(o.hrs));
   const mark = (code, kind, o) => (state.table === 'draft' && isNew(code, kind, o) ? ' <span class="badge warn">New</span>' : '');
 
-  function renderTiles() {
-    const bad = { now: badPairs(TABLES.now), draft: badPairs(TABLES.draft) };
-    $('tiles').innerHTML = [[bad.now.length, 'pairs always meet in the block plans today'], [bad.draft.length, 'pairs always meet in the draft']]
-      .map(([n, t]) => `<div class="tile"><b${n ? ' class="bad-num"' : ''}>${n} <small class="muted">of ${PAIRS.length}</small></b><span>${esc(t)}</span></div>`).join('');
-    const list = bad[state.table];
-    $('bad').textContent = list.length ? `Always meet: ${list.map((p) => p.join(' and ')).join('; ')}.` : 'Every two courses a student could take together have times that don’t meet.';
+  const KINDS = [['Required + required', 0], ['Required + core elective', 1], ['Core + core', 2]];
+  const coresIn = (p) => p.filter((c) => CORE.has(c)).length;
+  const BAD = { now: badPairs(TABLES.now), draft: badPairs(TABLES.draft) };
+  function renderScore() {
+    $('score').innerHTML = `<div class="table-wrap"><table class="data as-score"><thead><tr><th>Pairs a student could take together that always meet</th><th>Block plans today</th><th>Draft</th><th>Out of</th></tr></thead><tbody>${KINDS.map(([name, k]) => {
+      const n = (t) => BAD[t].filter((p) => coresIn(p) === k).length;
+      return `<tr><td>${name}</td><td>${n('now')}</td><td><b>${n('draft')}</b></td><td>${PAIRS.filter((p) => coresIn(p) === k).length}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+    $('bad').innerHTML = KINDS.map(([name, k]) => {
+      const list = BAD[state.table].filter((p) => coresIn(p) === k);
+      return `<p><b>${name}:</b> ${list.length ? esc(list.map((p) => p.join(' and ')).join('; ')) : 'none'}.</p>`;
+    }).join('');
   }
-  function renderTable() {
+  function courseTable(codes) {
     const table = TABLES[state.table];
-    $('table').innerHTML = `<div class="table-wrap"><table class="data"><thead><tr><th>Course</th><th>Lecture</th><th>Recitation or lab (one of these)</th></tr></thead><tbody>${CODES.map((code) => {
+    return `<div class="table-wrap"><table class="data"><thead><tr><th>Course</th><th>Lecture</th><th>Recitation or lab (one of these)</th></tr></thead><tbody>${codes.map((code) => {
       const c = table.get(code);
-      return `<tr><td><b>${esc(code)}</b><div class="small muted">${esc(SUPlan.info(code).name)}</div></td>`
+      return `<tr><td>${chip(code, '', '')}<div class="small muted">${esc(SUPlan.info(code).name)}</div></td>`
         + `<td>${c.lec.map((l) => `<div>${l.sec ? `<b>${esc(l.sec)}</b> ` : ''}${esc(label(l.hrs))}${mark(code, 'lec', l)}</div>`).join('') || '–'}</td>`
         + `<td>${c.grp.map((g) => `<div>${esc(TYPE[g.type] || g.type)}: ${esc(label(g.hrs))}${mark(code, 'grp', g)}</div>`).join('') || '–'}</td></tr>`;
     }).join('')}</tbody></table></div>`;
@@ -110,16 +143,25 @@
     }
     return `${h}</tbody></table></div>`;
   }
-  const chip = (code, sec, type) => `<div class="as-chip${type ? ' part' : ''}">${esc(code)}${sec ? `-${esc(sec)}` : ''}${type ? ` ${esc((TYPE[type] || type).toLowerCase())}` : ''}</div>`;
-  function renderAll() {
+  const chip = (code, sec, type) => `<div class="as-chip" data-c="${esc(code)}" style="${STYLE.get(code)}">${esc(code)}${sec ? `-${esc(sec)}` : ''}${type ? ` <i>${esc((TYPE[type] || type).toLowerCase())}</i>` : ''}</div>`;
+  function renderYears() {
     const table = TABLES[state.table];
-    $('all').innerHTML = grid((s) => CODES.map((code) => {
-      const c = table.get(code);
-      return c.lec.filter((l) => l.hrs.includes(s)).map((l) => chip(code, l.sec, '')).join('') + c.grp.filter((g) => g.hrs.includes(s)).map((g) => chip(code, '', g.type)).join('');
-    }).join(''));
+    const open = new Set([...document.querySelectorAll('#years details[open]')].map((d) => d.dataset.y));
+    $('years').innerHTML = YEARS.map((y) => {
+      const own = CODES.filter((c) => yearOf.get(c) === y);
+      const codes = CODES.filter((c) => yearOf.get(c) === y || (state.earlier && yearOf.get(c) < y));
+      const row = (core) => { const list = codes.filter((c) => CORE.has(c) === core); return list.length ? `<div class="as-key"><span class="small muted">${core ? 'Core electives' : 'Required'}</span>${list.map((c) => chip(c, '', '')).join('')}</div>` : ''; };
+      return `<section class="as-year"><h3 class="as-h">Year ${y}</h3>`
+        + `<p class="small muted">${own.length === 1 ? '1 course opens' : `${own.length} courses open`} in Year ${y}${y > 2 ? '; the courses of earlier years can still be taken' : ''}.${y === 4 ? ' ENS 492 (Spring) has no time set.' : ''}</p>${row(false)}${row(true)}`
+        + grid((s) => codes.map((code) => {
+          const c = table.get(code);
+          return c.lec.filter((l) => l.hrs.includes(s)).map((l) => chip(code, l.sec, '')).join('') + c.grp.filter((g) => g.hrs.includes(s)).map((g) => chip(code, '', g.type)).join('');
+        }).join(''))
+        + `<details data-y="${y}"${open.has(String(y)) ? ' open' : ''}><summary>Course times</summary>${courseTable(codes)}</details></section>`;
+    }).join('');
   }
   function renderStudent() {
-    $('pick').innerHTML = CODES.map((c) => `<label class="check"><input type="checkbox" value="${esc(c)}"${state.pick.has(c) ? ' checked' : ''}> ${esc(c)}</label>`).join('');
+    $('pick').innerHTML = YEARS.map((y) => `<fieldset class="as-pick"><legend>Year ${y}</legend>${CODES.filter((c) => yearOf.get(c) === y).map((c) => `<label class="check"><input type="checkbox" value="${esc(c)}"${state.pick.has(c) ? ' checked' : ''}> ${chip(c, '', '')}</label>`).join('')}</fieldset>`).join('');
     const codes = CODES.filter((c) => state.pick.has(c));
     const order = [];
     const meet = [];
@@ -137,7 +179,7 @@
   }
   function render() {
     $('view').innerHTML = [['draft', 'Draft'], ['now', 'Block plans today']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === state.table}">${l}</button>`).join('');
-    renderTiles(); renderStudent(); renderTable(); renderAll();
+    renderScore(); renderStudent(); renderYears();
   }
   $('view').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) { state.table = b.dataset.v; render(); $('view').querySelector(`[data-v="${state.table}"]`).focus(); } });
   $('pick').addEventListener('change', (ev) => {
@@ -146,5 +188,13 @@
     renderStudent();
     $('pick').querySelector(`input[value="${c}"]`).focus();
   });
+  $('earlier').addEventListener('change', () => { state.earlier = $('earlier').checked; renderYears(); });
+  // pointing at a class lights up the same course everywhere in that week
+  $('years').addEventListener('mouseover', (ev) => {
+    const code = ev.target.closest('.as-chip')?.dataset.c;
+    document.querySelectorAll('#years .as-chip.off').forEach((x) => x.classList.remove('off'));
+    if (code) ev.target.closest('.as-year').querySelectorAll('.as-chip').forEach((x) => x.classList.toggle('off', x.dataset.c !== code));
+  });
+  $('years').addEventListener('mouseleave', () => document.querySelectorAll('#years .as-chip.off').forEach((x) => x.classList.remove('off')));
   render();
 })();

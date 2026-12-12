@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SU Planner Admin – Assignment</title>
-  <meta name="description" content="Draft times for IE's required courses, checked against what students can take together.">
-  <link rel="stylesheet" href="css/admin.css?v=202612122226">
-  <link rel="stylesheet" href="css/assign.css?v=202612122226">
+  <meta name="description" content="Draft times for IE's required courses and core electives, year by year.">
+  <link rel="stylesheet" href="css/admin.css?v=202612122236">
+  <link rel="stylesheet" href="css/assign.css?v=202612122236">
 </head>
 <body>
   <header class="topbar">
@@ -27,34 +27,37 @@
 
   <main>
     <section class="page-head">
-      <h2>Assignment draft: IE required courses</h2>
-      <p>Draft times for IE's required courses. If a student could take two courses in the same term (neither is needed before
-        the other, as on the Flowchart), they must have times that don't meet. This is an example: the block plans are unchanged.</p>
+      <h2>Assignment draft: IE required courses and core electives</h2>
+      <p>Draft times, year by year. If a student could take two courses in the same term (neither is needed before the other, as on
+        the Flowchart), they should have times that don't meet. This is an example: the block plans are unchanged.</p>
     </section>
-    <div class="controls"><div id="view" class="seg" role="group" aria-label="Timetable"></div></div>
-    <div id="tiles" class="tiles"></div>
-    <p id="bad" class="small"></p>
+    <div class="controls">
+      <div id="view" class="seg" role="group" aria-label="Timetable"></div>
+      <label class="check"><input type="checkbox" id="earlier"> Show courses of earlier years in each week</label>
+    </div>
+    <p class="small muted">Dark = required, light = core elective. Point at a class to light up the whole course.</p>
+    <div id="years"></div>
     <h3 class="as-h">Try a student</h3>
     <p class="small muted">Tick courses to see whether they fit in one week.</p>
-    <div id="pick" class="as-pick"></div>
+    <div id="pick"></div>
     <p id="answer" aria-live="polite"></p>
     <div id="student"></div>
-    <h3 class="as-h">Course times</h3>
-    <div id="table"></div>
-    <h3 class="as-h">All classes in one week</h3>
-    <div id="all"></div>
-    <p class="note">Not covered yet: core electives, rooms and seats for the new groups, other programs, and ENS 492 (no time set).</p>
+    <h3 class="as-h">How it scores</h3>
+    <div id="score"></div>
+    <details><summary>Which pairs always meet</summary><div id="bad" class="small"></div></details>
+    <p class="note">Assumes a student may pick any recitation or lab group of a course. Only core electives that no other program uses get a
+      new lecture time; shared ones only get an extra group. Not covered yet: rooms and seats for the new groups, other programs, and ENS 492 (no time set).</p>
   </main>
 
-  <script src="data/courses.js?v=202612122226"></script>
-  <script src="data/schedule-202602.js?v=202612122226"></script>
-  <script src="data/requirements.js?v=202612122226"></script>
-  <script src="data/block-plans.js?v=202612122226"></script>
-  <script src="data/draft-ie.js?v=202612122226"></script>
-  <script src="js/programs.js?v=202612122226"></script>
-  <script src="js/shared.js?v=202612122226"></script>
-  <script src="js/common.js?v=202612122226"></script>
-  <script src="js/plan-core.js?v=202612122226"></script>
-  <script src="js/assign.js?v=202612122226"></script>
+  <script src="data/courses.js?v=202612122236"></script>
+  <script src="data/schedule-202602.js?v=202612122236"></script>
+  <script src="data/requirements.js?v=202612122236"></script>
+  <script src="data/block-plans.js?v=202612122236"></script>
+  <script src="data/draft-ie.js?v=202612122236"></script>
+  <script src="js/programs.js?v=202612122236"></script>
+  <script src="js/shared.js?v=202612122236"></script>
+  <script src="js/common.js?v=202612122236"></script>
+  <script src="js/plan-core.js?v=202612122236"></script>
+  <script src="js/assign.js?v=202612122236"></script>
 </body>
 </html>

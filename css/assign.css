@@ -1,10 +1,16 @@
 /* Assignment tab */
-.as-h { margin: 22px 0 8px; font-size: 15px; }
-.as-pick { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0; }
+.as-h { margin: 24px 0 6px; font-size: 16px; }
+.as-key { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0; }
+.as-key > .small { width: 96px; }
+.as-pick { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 6px 0; padding: 4px 10px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.as-pick legend { padding: 0 4px; font-size: 12.5px; font-weight: 650; color: var(--muted); }
 .as-grid { width: 100%; min-width: 640px; border-collapse: collapse; table-layout: fixed; }
 .as-grid th { padding: 6px 8px; background: #f8f9fb; color: var(--muted); font-size: 12.5px; border-bottom: 1px solid var(--line); }
 .as-grid th:first-child { width: 60px; text-align: right; font-variant-numeric: tabular-nums; }
 .as-grid td { height: 30px; padding: 3px; border: 1px solid var(--line-soft); vertical-align: top; }
-.as-chip { margin: 1px 0; padding: 2px 6px; border-radius: 5px; background: var(--r-required); color: #fff; font-size: 12px; font-weight: 600; }
-.as-chip.part { background: #e3ecf8; color: var(--brand); }
-.bad-num { color: var(--bad); }
+.as-chip { display: inline-block; padding: 1px 6px; border: 1px solid; border-radius: 5px; font-size: 12px; font-weight: 600; }
+.as-grid .as-chip { display: block; margin: 1px 0; }
+.as-chip i { font-style: italic; font-weight: 400; }
+.as-chip.off { opacity: .18; }
+#years details, main > details { margin: 8px 0; }
+#years summary, main summary { cursor: pointer; color: var(--brand); font-size: 13px; }
