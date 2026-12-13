@@ -1,0 +1,51 @@
+"""Build data/enrolment.js: how many students are in each lecture section of IE's courses this semester.
+
+Usage:
+    python tools/build_enrolment.py
+
+Reads one page at a time, 15-20 minutes in all: SU's server fails when asked for several at once.
+Reads SU's public class search (Banner), the "Seats: capacity, actual, remaining" line of every section.
+The courses are the ones in data/draft-ie.js; the semester is the one in data/courses.js.
+"""
+import datetime
+import http.client
+import json
+import pathlib
+import re
+import time
+import urllib.request
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
+URL = "https://suis.sabanciuniv.edu/prod/bwckschd.p_disp_detail_sched?term_in=%s&crn_in=%s"
+SEATS = re.compile(r"Seats\s+(\d+)\s+(\d+)\s+(-?\d+)")
+
+
+def fetch(term, crn):
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(URL % (term, crn), headers={"User-Agent": "course-seat-reader/1.0"})
+            page = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+            time.sleep(0.5)  # be gentle with the university server
+            m = SEATS.search(re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", page)))
+            return crn, ([int(m.group(1)), int(m.group(2))] if m else None)
+        except (OSError, http.client.HTTPException) as error:
+            print(crn, error, flush=True)
+            time.sleep(5 * (attempt + 1))
+    return crn, None
+
+
+def main():
+    text = (DATA / "courses.js").read_text(encoding="utf-8")
+    courses = json.loads(text[text.index("=") + 1:].strip().rstrip(";"))
+    wanted = set(re.findall(r"code: '([^']+)'", (DATA / "draft-ie.js").read_text(encoding="utf-8")))
+    crns = [s["crn"] for c in courses["courses"] if c["code"] in wanted for k in c["classes"] if not k.get("type") for s in k["sections"]]
+    got = dict(fetch(courses["term"], crn) for crn in crns)
+    missing = [c for c, v in got.items() if v is None]
+    out = {"term": courses["term"], "date": datetime.date.today().isoformat(), "seats": {c: v for c, v in got.items() if v}}
+    (DATA / "enrolment.js").write_text("/* Lecture sections of IE's courses: CRN -> [seats, students enrolled]. Written by tools/build_enrolment.py */\nwindow.ENROLMENT = "
+                                       + json.dumps(out, separators=(",", ":")) + ";\n", encoding="utf-8")
+    print(len(crns), "sections, missing:", missing)
+
+
+if __name__ == "__main__":
+    main()

@@ -14,3 +14,7 @@
 .as-chip.off { opacity: .18; }
 #years details, main > details { margin: 8px 0; }
 #years summary, main summary { cursor: pointer; color: var(--brand); font-size: 13px; }
+.as-score th[colspan] { text-align: center; }
+.as-score td:nth-child(n+2), .as-score tfoot th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+.as-score tfoot th { border-top: 2px solid var(--line); }
+.as-score thead tr:first-child th:nth-child(2), .as-score thead tr:nth-child(2) th { text-align: right; }

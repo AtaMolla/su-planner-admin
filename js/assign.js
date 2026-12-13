@@ -1,6 +1,8 @@
 /* Assignment tab: a draft timetable for IE's required courses and core electives (data/draft-ie.js) next to the
    times in the block plans today. Two courses a student could take in the same term (neither is needed
-   before the other, as on the Flowchart) must have sections that don't meet. Read only. */
+   before the other, as on the Flowchart) must have sections that don't meet. Read only.
+   This semester tab (semester.html, <body data-page="semester">): the same view for SU's own timetable of the
+   semester in data/courses.js, scored against the draft with objective(). */
 (() => {
   'use strict';
   const A = window.SUAdmin;
@@ -10,6 +12,7 @@
   const TYPE = { R: 'Recitation', L: 'Lab' };
   const EXAMPLE = ['DSA 201', 'ENS 209', 'IE 303', 'MATH 203', 'PHYS 113'];
   const $ = (id) => document.getElementById(id);
+  const SEMESTER = document.body.dataset.page === 'semester';
   const DRAFT = window.DRAFT_ASSIGNMENT.ie;
   const CODES = DRAFT.map((c) => c.code);
   const CORE = new Set(DRAFT.filter((c) => c.core).map((c) => c.code));
@@ -19,10 +22,10 @@
   const label = (hrs) => A.slotsLabel(sorted(hrs).map((s) => Math.floor(s / ROWS) * A.ROWS + (s % ROWS)));
   const keyOf = (hrs) => sorted(hrs).join(',');
 
-  // Both timetables in one shape: code -> { lec: [{ sec, hrs }], grp: [{ type, hrs }] }
+  // Every timetable in one shape: code -> { lec: [{ sec, hrs }], grp: [{ type, sec, hrs }] }
   const draft = new Map(DRAFT.map((c) => [c.code, {
     lec: Object.entries(c.lec).map(([sec, t]) => ({ sec, hrs: slots(t) })),
-    grp: (c.grp || []).map((t) => ({ type: c.type, hrs: slots(t) })),
+    grp: (c.grp || []).map((t, i, all) => ({ type: c.type, sec: all.length > 1 ? 'ABCDEFGH'[i] : '', hrs: slots(t) })),
   }]));
   function fromPlans() {
     let local = {};
@@ -42,11 +45,37 @@
     const out = new Map(CODES.map((c) => [c, { lec: [], grp: [] }]));
     for (const [k, hrs] of [...found].sort((a, b) => a[0].localeCompare(b[0]))) {
       const [code, sec, type] = k.split('|');
-      if (type) out.get(code).grp.push({ type, hrs: sorted(hrs) }); else out.get(code).lec.push({ sec, hrs: sorted(hrs) });
+      if (type) out.get(code).grp.push({ type, sec, hrs: sorted(hrs) }); else out.get(code).lec.push({ sec, hrs: sorted(hrs) });
     }
     return out;
   }
-  const TABLES = { draft, now: fromPlans() };
+  // SU's own sections this semester; sections without a time are left out
+  function fromSU() {
+    const out = new Map(CODES.map((c) => [c, { lec: [], grp: [] }]));
+    for (const c of window.COURSE_DATA.courses) {
+      if (!out.has(c.code)) continue;
+      for (const k of c.classes) for (const s of k.sections) {
+        const hrs = sorted(s.schedule.flatMap((t) => Array.from({ length: t.duration }, (_, i) => t.day * ROWS + t.start + i)));
+        const sec = s.group === '0' ? '' : s.group;
+        if (hrs.length) out.get(c.code)[k.type ? 'grp' : 'lec'].push({ type: k.type, sec, hrs });
+      }
+    }
+    return out;
+  }
+  const TABLES = SEMESTER ? { su: fromSU(), draft } : { draft, now: fromPlans() };
+  const BASE = SEMESTER ? 'su' : 'now';
+  const VIEWS = SEMESTER ? [['su', 'SU this semester'], ['draft', 'Our draft']] : [['draft', 'Draft'], ['now', 'Block plans today']];
+
+  // Demand: students in each course this semester (data/enrolment.js). Courses that aren't open have none and are left out.
+  const demand = new Map();
+  if (SEMESTER) {
+    for (const c of window.COURSE_DATA.courses) {
+      if (!CODES.includes(c.code)) continue;
+      const crns = c.classes.flatMap((k) => k.sections.map((s) => s.crn));    // only counted sections are in the file
+      demand.set(c.code, crns.reduce((t, crn) => t + (window.ENROLMENT.seats[crn] || [0, 0])[1], 0));
+    }
+  }
+  const SHOWN = SEMESTER ? CODES.filter((c) => demand.has(c)) : CODES;
 
   // ---------- which courses can be taken in the same term ----------
   // Courses that must be done before a course. Of an "A or B" prerequisite only what every option needs
@@ -73,13 +102,16 @@
   CODES.forEach((c) => before.set(c, needs(c)));
   const together = (a, b) => !before.get(a).has(b) && !before.get(b).has(a);
   const PAIRS = [];
-  CODES.forEach((a, i) => CODES.slice(i + 1).forEach((b) => { if (together(a, b)) PAIRS.push([a, b]); }));
+  SHOWN.forEach((a, i) => SHOWN.slice(i + 1).forEach((b) => { if (together(a, b)) PAIRS.push([a, b]); }));
 
   function waysOf(table, code) {
     const c = table.get(code);
     const lec = c.lec.length ? c.lec : [{ sec: '', hrs: [] }];
-    const grp = c.grp.length ? c.grp : [null];
-    return lec.flatMap((l) => grp.filter((g) => !g || !g.hrs.some((h) => l.hrs.includes(h))).map((g) => ({ code, l, g, hrs: [...l.hrs, ...(g ? g.hrs : [])] })));
+    let ways = lec.map((l) => ({ code, l, gs: [], hrs: l.hrs }));
+    for (const type of new Set(c.grp.map((g) => g.type))) {        // one recitation, one lab, ...
+      ways = ways.flatMap((w) => c.grp.filter((g) => g.type === type && !g.hrs.some((h) => w.hrs.includes(h))).map((g) => ({ ...w, gs: [...w.gs, g], hrs: [...w.hrs, ...g.hrs] })));
+    }
+    return ways;
   }
   // one clash-free week holding all the courses, or null
   function week(table, codes) {
@@ -97,6 +129,17 @@
   }
   const badPairs = (table) => PAIRS.filter((p) => !week(table, p));
 
+  // ---------- OBJECTIVE: minimize  sum over courses c of  demand(c) x clashes(c) ----------
+  // clashes(c) = courses a student could take with c but can't, because every choice of sections meets
+  function objective(table) {
+    const bad = badPairs(table);
+    const rows = SHOWN.map((c) => {
+      const clashes = bad.filter((p) => p.includes(c)).map((p) => (p[0] === c ? p[1] : p[0]));
+      return { code: c, demand: demand.get(c), clashes, score: demand.get(c) * clashes.length };
+    });
+    return { rows, total: rows.reduce((t, r) => t + r.score, 0) };
+  }
+
   // ---------- colours: required courses dark, core electives light, hues spread out within each year ----------
   const STYLE = new Map();
   for (const y of YEARS) for (const core of [false, true]) {
@@ -108,22 +151,32 @@
   }
 
   // ---------- page ----------
-  const state = { table: 'draft', pick: new Set(EXAMPLE), earlier: false };
-  const isNew = (code, kind, o) => !TABLES.now.get(code)[kind].some((x) => keyOf(x.hrs) === keyOf(o.hrs));
+  const state = { table: VIEWS[0][0], pick: new Set(EXAMPLE), earlier: false };
+  const isNew = (code, kind, o) => !TABLES[BASE].get(code)[kind].some((x) => keyOf(x.hrs) === keyOf(o.hrs));
   const mark = (code, kind, o) => (state.table === 'draft' && isNew(code, kind, o) ? ' <span class="badge warn">New</span>' : '');
 
   const KINDS = [['Required + required', 0], ['Required + core elective', 1], ['Core + core', 2]];
   const coresIn = (p) => p.filter((c) => CORE.has(c)).length;
-  const BAD = { now: badPairs(TABLES.now), draft: badPairs(TABLES.draft) };
+  const BAD = { [BASE]: badPairs(TABLES[BASE]), draft: badPairs(TABLES.draft) };
   function renderScore() {
-    $('score').innerHTML = `<div class="table-wrap"><table class="data as-score"><thead><tr><th>Pairs a student could take together that always meet</th><th>Block plans today</th><th>Draft</th><th>Out of</th></tr></thead><tbody>${KINDS.map(([name, k]) => {
+    $('score').innerHTML = `<div class="table-wrap"><table class="data as-score"><thead><tr><th>Pairs a student could take together that always meet</th><th>${esc(BASE === 'su' ? 'SU this semester' : 'Block plans today')}</th><th>${BASE === 'su' ? 'Our draft' : 'Draft'}</th><th>Out of</th></tr></thead><tbody>${KINDS.map(([name, k]) => {
       const n = (t) => BAD[t].filter((p) => coresIn(p) === k).length;
-      return `<tr><td>${name}</td><td>${n('now')}</td><td><b>${n('draft')}</b></td><td>${PAIRS.filter((p) => coresIn(p) === k).length}</td></tr>`;
+      return `<tr><td>${name}</td><td>${n(BASE)}</td><td><b>${n('draft')}</b></td><td>${PAIRS.filter((p) => coresIn(p) === k).length}</td></tr>`;
     }).join('')}</tbody></table></div>`;
     $('bad').innerHTML = KINDS.map(([name, k]) => {
       const list = BAD[state.table].filter((p) => coresIn(p) === k);
       return `<p><b>${name}:</b> ${list.length ? esc(list.map((p) => p.join(' and ')).join('; ')) : 'none'}.</p>`;
     }).join('');
+  }
+  function renderObjective() {
+    const su = objective(TABLES.su);
+    const mine = new Map(objective(TABLES.draft).rows.map((r) => [r.code, r]));
+    const total = [...mine.values()].reduce((t, r) => t + r.score, 0);
+    const num = (n) => n.toLocaleString('en-US');
+    const cell = (r) => `<td${r.clashes.length ? ` title="${esc(r.clashes.join(', '))}"` : ''}>${r.clashes.length}</td><td>${num(r.score)}</td>`;
+    $('tiles').innerHTML = [['SU this semester', num(su.total)], ['Our draft', num(total)], ['Lower by', su.total ? `${Math.round(100 * (su.total - total) / su.total)}%` : '–']]
+      .map(([l, v]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
+    $('objective').innerHTML = `<div class="table-wrap"><table class="data as-score"><thead><tr><th rowspan="2">Course</th><th rowspan="2">Students</th><th colspan="2">SU this semester</th><th colspan="2">Our draft</th></tr><tr><th>Clashes</th><th>Score</th><th>Clashes</th><th>Score</th></tr></thead><tbody>${[...su.rows].sort((a, b) => b.score - a.score || b.demand - a.demand).map((r) => `<tr><td>${chip(r.code, '', '')}</td><td>${r.demand ? num(r.demand) : 'not listed'}</td>${cell(r)}${cell(mine.get(r.code))}</tr>`).join('')}</tbody><tfoot><tr><th>Total</th><th></th><th></th><th>${num(su.total)}</th><th></th><th>${num(total)}</th></tr></tfoot></table></div>`;
   }
   function courseTable(codes) {
     const table = TABLES[state.table];
@@ -131,7 +184,7 @@
       const c = table.get(code);
       return `<tr><td>${chip(code, '', '')}<div class="small muted">${esc(SUPlan.info(code).name)}</div></td>`
         + `<td>${c.lec.map((l) => `<div>${l.sec ? `<b>${esc(l.sec)}</b> ` : ''}${esc(label(l.hrs))}${mark(code, 'lec', l)}</div>`).join('') || '–'}</td>`
-        + `<td>${c.grp.map((g) => `<div>${esc(TYPE[g.type] || g.type)}: ${esc(label(g.hrs))}${mark(code, 'grp', g)}</div>`).join('') || '–'}</td></tr>`;
+        + `<td>${c.grp.map((g) => `<div>${esc(TYPE[g.type] || g.type)}${g.sec ? ` <b>${esc(g.sec)}</b>` : ''}: ${esc(label(g.hrs))}${mark(code, 'grp', g)}</div>`).join('') || '–'}</td></tr>`;
     }).join('')}</tbody></table></div>`;
   }
   function grid(cellOf) {
@@ -148,21 +201,21 @@
     const table = TABLES[state.table];
     const open = new Set([...document.querySelectorAll('#years details[open]')].map((d) => d.dataset.y));
     $('years').innerHTML = YEARS.map((y) => {
-      const own = CODES.filter((c) => yearOf.get(c) === y);
-      const codes = CODES.filter((c) => yearOf.get(c) === y || (state.earlier && yearOf.get(c) < y));
+      const own = SHOWN.filter((c) => yearOf.get(c) === y);
+      const codes = SHOWN.filter((c) => yearOf.get(c) === y || (state.earlier && yearOf.get(c) < y));
       const row = (core) => { const list = codes.filter((c) => CORE.has(c) === core); return list.length ? `<div class="as-key"><span class="small muted">${core ? 'Core electives' : 'Required'}</span>${list.map((c) => chip(c, '', '')).join('')}</div>` : ''; };
       return `<section class="as-year"><h3 class="as-h">Year ${y}</h3>`
         + `<p class="small muted">${own.length === 1 ? '1 course opens' : `${own.length} courses open`} in Year ${y}${y > 2 ? '; the courses of earlier years can still be taken' : ''}.${y === 4 ? ' ENS 492 (Spring) has no time set.' : ''}</p>${row(false)}${row(true)}`
         + grid((s) => codes.map((code) => {
           const c = table.get(code);
-          return c.lec.filter((l) => l.hrs.includes(s)).map((l) => chip(code, l.sec, '')).join('') + c.grp.filter((g) => g.hrs.includes(s)).map((g) => chip(code, '', g.type)).join('');
+          return c.lec.filter((l) => l.hrs.includes(s)).map((l) => chip(code, l.sec, '')).join('') + c.grp.filter((g) => g.hrs.includes(s)).map((g) => chip(code, g.sec, g.type)).join('');
         }).join(''))
         + `<details data-y="${y}"${open.has(String(y)) ? ' open' : ''}><summary>Course times</summary>${courseTable(codes)}</details></section>`;
     }).join('');
   }
   function renderStudent() {
-    $('pick').innerHTML = YEARS.map((y) => `<fieldset class="as-pick"><legend>Year ${y}</legend>${CODES.filter((c) => yearOf.get(c) === y).map((c) => `<label class="check"><input type="checkbox" value="${esc(c)}"${state.pick.has(c) ? ' checked' : ''}> ${chip(c, '', '')}</label>`).join('')}</fieldset>`).join('');
-    const codes = CODES.filter((c) => state.pick.has(c));
+    $('pick').innerHTML = YEARS.map((y) => `<fieldset class="as-pick"><legend>Year ${y}</legend>${SHOWN.filter((c) => yearOf.get(c) === y).map((c) => `<label class="check"><input type="checkbox" value="${esc(c)}"${state.pick.has(c) ? ' checked' : ''}> ${chip(c, '', '')}</label>`).join('')}</fieldset>`).join('');
+    const codes = SHOWN.filter((c) => state.pick.has(c));
     const order = [];
     const meet = [];
     codes.forEach((a, i) => codes.slice(i + 1).forEach((b) => {
@@ -175,11 +228,16 @@
         : w ? ['ok', 'Fits', `${codes.length} course${codes.length === 1 ? '' : 's'} in one week without a clash.`]
           : ['bad', 'Clash', meet.length ? `${meet.join('; ')} always meet.` : 'Each two of them fit, but not all of them in one week.'];
     $('answer').innerHTML = `<span class="badge ${msg[0]}">${esc(msg[1])}</span> ${esc(msg[2])}`;
-    $('student').innerHTML = grid((s) => (w || []).filter((x) => x.hrs.includes(s)).map((x) => (x.l.hrs.includes(s) ? chip(x.code, x.l.sec, '') : chip(x.code, '', x.g.type))).join(''));
+    $('student').innerHTML = grid((s) => (w || []).filter((x) => x.hrs.includes(s)).map((x) => { const g = x.gs.find((o) => o.hrs.includes(s)); return g ? chip(x.code, g.sec, g.type) : chip(x.code, x.l.sec, ''); }).join(''));
   }
   function render() {
-    $('view').innerHTML = [['draft', 'Draft'], ['now', 'Block plans today']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === state.table}">${l}</button>`).join('');
+    $('view').innerHTML = VIEWS.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === state.table}">${l}</button>`).join('');
     renderScore(); renderStudent(); renderYears();
+    if (SEMESTER) {
+      renderObjective();
+      const noCount = SHOWN.filter((c) => !demand.get(c));
+      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date} (SU's class search), from all programs, not only IE. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no student count in the class search, so the score is 0.` : ''} Assumes a student may pick any recitation or lab group. The draft has SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses).`;
+    }
   }
   $('view').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) { state.table = b.dataset.v; render(); $('view').querySelector(`[data-v="${state.table}"]`).focus(); } });
   $('pick').addEventListener('change', (ev) => {
