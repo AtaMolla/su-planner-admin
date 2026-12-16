@@ -68,14 +68,14 @@
 
   // Demand: students in each course this semester (data/enrolment.js). Courses that aren't open have none and are left out.
   const demand = new Map();
-  if (SEMESTER) {
+  {
     for (const c of window.COURSE_DATA.courses) {
       if (!CODES.includes(c.code)) continue;
       const crns = c.classes.flatMap((k) => k.sections.map((s) => s.crn));    // only counted sections are in the file
       demand.set(c.code, crns.reduce((t, crn) => t + (window.ENROLMENT.seats[crn] || [0, 0])[1], 0));
     }
   }
-  const SHOWN = SEMESTER ? CODES.filter((c) => demand.has(c)) : CODES;
+  const SHOWN = CODES.filter((c) => demand.get(c) > 0);          // courses no one is taking now are left out
 
   // ---------- which courses can be taken in the same term ----------
   // Courses that must be done before a course. Of an "A or B" prerequisite only what every option needs
@@ -102,7 +102,8 @@
   CODES.forEach((c) => before.set(c, needs(c)));
   const together = (a, b) => !before.get(a).has(b) && !before.get(b).has(a);
   const PAIRS = [];
-  SHOWN.forEach((a, i) => SHOWN.slice(i + 1).forEach((b) => { if (together(a, b)) PAIRS.push([a, b]); }));
+  // only pairs of the same year count: a clash with a course of another year is not scored
+  SHOWN.forEach((a, i) => SHOWN.slice(i + 1).forEach((b) => { if (together(a, b) && yearOf.get(a) === yearOf.get(b)) PAIRS.push([a, b]); }));
 
   function waysOf(table, code) {
     const c = table.get(code);
@@ -196,7 +197,7 @@
     }
     return `${h}</tbody></table></div>`;
   }
-  const chip = (code, sec, type) => `<div class="as-chip" data-c="${esc(code)}" style="${STYLE.get(code)}">${esc(code)}${sec ? `-${esc(sec)}` : ''}${type ? ` <i>${esc((TYPE[type] || type).toLowerCase())}</i>` : ''}</div>`;
+  const chip = (code, sec, type) => `<div class="as-chip" data-c="${esc(code)}" style="${STYLE.get(code)}">${esc(code)}${sec ? `-${esc(sec)}` : ''}${type ? ` <i>${esc((TYPE[type] || type).toLowerCase())}</i>` : ''} (${demand.get(code) || 0})</div>`;
   function renderYears() {
     const table = TABLES[state.table];
     const open = new Set([...document.querySelectorAll('#years details[open]')].map((d) => d.dataset.y));
@@ -235,8 +236,8 @@
     renderScore(); renderStudent(); renderYears();
     if (SEMESTER) {
       renderObjective();
-      const noCount = SHOWN.filter((c) => !demand.get(c));
-      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date} (SU's class search), from all programs, not only IE. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no student count in the class search, so the score is 0.` : ''} Assumes a student may pick any recitation or lab group. The draft has SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses).`;
+      const noCount = CODES.filter((c) => !SHOWN.includes(c));
+      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date} (SU's class search), from all programs, not only IE. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. The draft has SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses).`;
     }
   }
   $('view').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) { state.table = b.dataset.v; render(); $('view').querySelector(`[data-v="${state.table}"]`).focus(); } });
