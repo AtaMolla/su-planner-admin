@@ -2,7 +2,7 @@
    times in the block plans today. Two courses a student could take in the same term (neither is needed
    before the other, as on the Flowchart) must have sections that don't meet. Read only.
    This semester tab (semester.html, <body data-page="semester">): the same view for SU's own timetable of the
-   semester in data/courses.js, scored against the draft with objective(). */
+   semester in data/courses.js, scored against the draft and the Algorithm timetable (data/algo-ie.js, ie_fast.py) with objective(). */
 (() => {
   'use strict';
   const A = window.SUAdmin;
@@ -23,10 +23,14 @@
   const keyOf = (hrs) => sorted(hrs).join(',');
 
   // Every timetable in one shape: code -> { lec: [{ sec, hrs }], grp: [{ type, sec, hrs }] }
-  const draft = new Map(DRAFT.map((c) => [c.code, {
-    lec: Object.entries(c.lec).map(([sec, t]) => ({ sec, hrs: slots(t) })),
-    grp: (c.grp || []).map((t, i, all) => ({ type: c.type, sec: all.length > 1 ? 'ABCDEFGH'[i] : '', hrs: slots(t) })),
-  }]));
+  const fromList = (list) => new Map(CODES.map((code) => {
+    const c = list.find((x) => x.code === code) || { lec: {} };
+    return [code, {
+      lec: Object.entries(c.lec).map(([sec, t]) => ({ sec, hrs: slots(t) })),
+      grp: (c.grp || []).map((t, i, all) => ({ type: c.type, sec: all.length > 1 ? 'ABCDEFGH'[i] : '', hrs: slots(t) })),
+    }];
+  }));
+  const draft = fromList(DRAFT);
   function fromPlans() {
     let local = {};
     try { local = JSON.parse(localStorage.getItem('bp-plans') || '{}'); } catch { local = {}; }
@@ -62,9 +66,10 @@
     }
     return out;
   }
-  const TABLES = SEMESTER ? { su: fromSU(), draft } : { draft, now: fromPlans() };
+  const TABLES = SEMESTER ? { su: fromSU(), draft, algo: fromList(window.ALGO_ASSIGNMENT.ie) } : { draft, now: fromPlans() };
   const BASE = SEMESTER ? 'su' : 'now';
-  const VIEWS = SEMESTER ? [['su', 'SU this semester'], ['draft', 'Our draft']] : [['draft', 'Draft'], ['now', 'Block plans today']];
+  const VIEWS = SEMESTER ? [['su', 'SU this semester'], ['draft', 'Our draft (Gurobi)'], ['algo', 'Algorithm']] : [['draft', 'Draft'], ['now', 'Block plans today']];
+  const NEW = VIEWS.map((v) => v[0]).filter((v) => v !== BASE);     // the timetables compared with BASE
 
   // Demand: students in each course this semester (data/enrolment.js). Courses that aren't open have none and are left out.
   const demand = new Map();
@@ -154,15 +159,16 @@
   // ---------- page ----------
   const state = { table: VIEWS[0][0], pick: new Set(EXAMPLE), earlier: false };
   const isNew = (code, kind, o) => !TABLES[BASE].get(code)[kind].some((x) => keyOf(x.hrs) === keyOf(o.hrs));
-  const mark = (code, kind, o) => (state.table === 'draft' && isNew(code, kind, o) ? ' <span class="badge warn">New</span>' : '');
+  const mark = (code, kind, o) => (state.table !== BASE && isNew(code, kind, o) ? ' <span class="badge warn">New</span>' : '');
 
   const KINDS = [['Required + required', 0], ['Required + core elective', 1], ['Core + core', 2]];
   const coresIn = (p) => p.filter((c) => CORE.has(c)).length;
-  const BAD = { [BASE]: badPairs(TABLES[BASE]), draft: badPairs(TABLES.draft) };
+  const BAD = Object.fromEntries(Object.entries(TABLES).map(([k, t]) => [k, badPairs(t)]));
+  const NAME = Object.fromEntries(VIEWS);
   function renderScore() {
-    $('score').innerHTML = `<div class="table-wrap"><table class="data as-score"><thead><tr><th>Pairs a student could take together that always meet</th><th>${esc(BASE === 'su' ? 'SU this semester' : 'Block plans today')}</th><th>${BASE === 'su' ? 'Our draft' : 'Draft'}</th><th>Out of</th></tr></thead><tbody>${KINDS.map(([name, k]) => {
+    $('score').innerHTML = `<div class="table-wrap"><table class="data as-score"><thead><tr><th>Pairs a student could take together that always meet</th><th>${esc(NAME[BASE])}</th>${NEW.map((t) => `<th>${esc(NAME[t])}</th>`).join('')}<th>Out of</th></tr></thead><tbody>${KINDS.map(([name, k]) => {
       const n = (t) => BAD[t].filter((p) => coresIn(p) === k).length;
-      return `<tr><td>${name}</td><td>${n(BASE)}</td><td><b>${n('draft')}</b></td><td>${PAIRS.filter((p) => coresIn(p) === k).length}</td></tr>`;
+      return `<tr><td>${name}</td><td>${n(BASE)}</td>${NEW.map((t) => `<td><b>${n(t)}</b></td>`).join('')}<td>${PAIRS.filter((p) => coresIn(p) === k).length}</td></tr>`;
     }).join('')}</tbody></table></div>`;
     $('bad').innerHTML = KINDS.map(([name, k]) => {
       const list = BAD[state.table].filter((p) => coresIn(p) === k);
@@ -171,13 +177,15 @@
   }
   function renderObjective() {
     const su = objective(TABLES.su);
-    const mine = new Map(objective(TABLES.draft).rows.map((r) => [r.code, r]));
-    const total = [...mine.values()].reduce((t, r) => t + r.score, 0);
+    const ours = NEW.map((t) => ({ t, ...objective(TABLES[t]) }));
+    ours.forEach((o) => { o.by = new Map(o.rows.map((r) => [r.code, r])); });
     const num = (n) => n.toLocaleString('en-US');
+    const lower = (n) => (su.total ? ` <small>${Math.round(100 * (su.total - n) / su.total)}% lower</small>` : '');
     const cell = (r) => `<td${r.clashes.length ? ` title="${esc(r.clashes.join(', '))}"` : ''}>${r.clashes.length}</td><td>${num(r.score)}</td>`;
-    $('tiles').innerHTML = [['SU this semester', num(su.total)], ['Our draft', num(total)], ['Lower by', su.total ? `${Math.round(100 * (su.total - total) / su.total)}%` : '–']]
-      .map(([l, v]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
-    $('objective').innerHTML = `<div class="table-wrap"><table class="data as-score"><thead><tr><th rowspan="2">Course</th><th rowspan="2">Students</th><th colspan="2">SU this semester</th><th colspan="2">Our draft</th></tr><tr><th>Clashes</th><th>Score</th><th>Clashes</th><th>Score</th></tr></thead><tbody>${[...su.rows].sort((a, b) => b.score - a.score || b.demand - a.demand).map((r) => `<tr><td>${chip(r.code, '', '')}</td><td>${r.demand ? num(r.demand) : 'not listed'}</td>${cell(r)}${cell(mine.get(r.code))}</tr>`).join('')}</tbody><tfoot><tr><th>Total</th><th></th><th></th><th>${num(su.total)}</th><th></th><th>${num(total)}</th></tr></tfoot></table></div>`;
+    $('tiles').innerHTML = [[NAME.su, num(su.total)], ...ours.map((o) => [NAME[o.t], num(o.total) + lower(o.total)])]
+      .map(([l, v]) => `<div class="tile"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+    const heads = ['su', ...NEW].map((t) => `<th colspan="2">${esc(NAME[t])}</th>`).join('');
+    $('objective').innerHTML = `<div class="table-wrap"><table class="data as-score"><thead><tr><th rowspan="2">Course</th><th rowspan="2">Students</th>${heads}</tr><tr>${'<th>Clashes</th><th>Score</th>'.repeat(1 + NEW.length)}</tr></thead><tbody>${[...su.rows].sort((a, b) => b.score - a.score || b.demand - a.demand).map((r) => `<tr><td>${chip(r.code, '', '')}</td><td>${r.demand ? num(r.demand) : 'not listed'}</td>${cell(r)}${ours.map((o) => cell(o.by.get(r.code))).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Total</th><th></th><th></th><th>${num(su.total)}</th>${ours.map((o) => `<th></th><th>${num(o.total)}</th>`).join('')}</tr></tfoot></table></div>`;
   }
   function courseTable(codes) {
     const table = TABLES[state.table];
