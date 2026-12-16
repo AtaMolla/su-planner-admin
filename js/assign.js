@@ -19,16 +19,19 @@
   const ask = new URLSearchParams(location.search).get('p');
   const PROG = !SEMESTER ? 'ie' : PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
   if (SEMESTER) A.save('program', PROG);
-  // courses: required + core electives, or also the area electives (?c=area: the "<program>_area" timetables)
-  const askC = new URLSearchParams(location.search).get('c');
-  const AREA_ON = SEMESTER && !!window.ALGO_ASSIGNMENT[`${PROG}_area`] && (askC ? askC === 'area' : A.remember('courses', 'core') === 'area');
-  if (SEMESTER) A.save('courses', AREA_ON ? 'area' : 'core');
-  const KEY = AREA_ON ? `${PROG}_area` : PROG;
+  // courses: required + core electives (?c=core), also area electives (?c=area: the "<program>_area" timetables), also free electives (?c=free)
+  const askC = new URLSearchParams(location.search).get('c') || A.remember('courses', 'core');
+  const LEVEL = SEMESTER && ['area', 'free'].includes(askC) && window.ALGO_ASSIGNMENT[`${PROG}_${askC}`] ? askC : 'core';
+  if (SEMESTER) A.save('courses', LEVEL);
+  const AREA_ON = LEVEL !== 'core';
+  const FREE_ON = LEVEL === 'free';
+  const KEY = AREA_ON ? `${PROG}_${LEVEL}` : PROG;
   const DRAFT = KEY === 'ie' ? window.DRAFT_ASSIGNMENT.ie : null;      // our Gurobi draft: IE only, without area electives
   const LIST = DRAFT || window.ALGO_ASSIGNMENT[KEY];
   const CODES = LIST.map((c) => c.code);
   const CORE = new Set(LIST.filter((c) => c.core).map((c) => c.code));     // every elective (core or area)
   const AREA = new Set(LIST.filter((c) => c.area).map((c) => c.code));     // area electives
+  const FREE = new Set(LIST.filter((c) => c.free).map((c) => c.code));     // free electives
   const EXAMPLE = PROG === 'cs' ? ['CS 201', 'MATH 203', 'MATH 212', 'PHYS 113'] : ['ie', 'combined'].includes(PROG) ? ['DSA 201', 'ENS 209', 'IE 303', 'MATH 203', 'PHYS 113'] : LIST.filter((c) => !c.core).slice(0, 4).map((c) => c.code);
   const STATUS = Object.fromEntries(LIST.filter((c) => c.progs).map((c) => [c.code, c.progs]));   // Combined: required, core or area in each program
 
@@ -128,7 +131,7 @@
   // each program: its courses and its core electives
   // Combined: every program (IE's courses from the draft's list, as on IE's own page)
   const MEMBERS = COMBINED ? Object.keys(PROGRAMS).filter((p) => p !== 'combined' && window.ALGO_ASSIGNMENT[p])
-    .map((p) => [p === 'ie' && !AREA_ON ? window.DRAFT_ASSIGNMENT.ie : window.ALGO_ASSIGNMENT[AREA_ON ? `${p}_area` : p], PROGRAMS[p]]).map(([list, name]) => ({ name, ...model(listCodes(list)), core: new Set(list.filter((c) => c.core).map((c) => c.code)) }))
+    .map((p) => [p === 'ie' && !AREA_ON ? window.DRAFT_ASSIGNMENT.ie : window.ALGO_ASSIGNMENT[AREA_ON ? `${p}_${LEVEL}` : p], PROGRAMS[p]]).map(([list, name]) => ({ name, ...model(listCodes(list)), core: new Set(list.filter((c) => c.core).map((c) => c.code)) }))
     : [{ name: PROGRAMS[PROG], ...model(CODES), core: CORE }];
   const ALL = COMBINED ? model(CODES) : MEMBERS[0];
   const yearOf = new Map(CODES.map((c) => [c, Math.min(...MEMBERS.filter((m) => m.codes.includes(c)).map((m) => m.yearOf.get(c)))]));   // Combined: the lower year
@@ -186,14 +189,14 @@
     return { rows, total: rows.reduce((t, r) => t + r.score, 0) };
   }
 
-  // ---------- colours: required courses dark, core electives light, area electives white with a coloured edge; hues spread out within each year ----------
+  // ---------- colours: required courses dark, core electives light, area electives white with a coloured edge, free electives grey; hues spread out within each year ----------
   const STYLE = new Map();
-  const kindOf = (c) => (AREA.has(c) ? 2 : CORE.has(c) ? 1 : 0);
-  for (const y of YEARS) for (const kind of [0, 1, 2]) {
+  const kindOf = (c) => (FREE.has(c) ? 3 : AREA.has(c) ? 2 : CORE.has(c) ? 1 : 0);
+  for (const y of YEARS) for (const kind of [0, 1, 2, 3]) {
     const list = CODES.filter((c) => yearOf.get(c) === y && kindOf(c) === kind);
     list.forEach((c, i) => {
-      const h = Math.round((i * 360) / list.length + [215, 12, 100][kind]) % 360;
-      STYLE.set(c, [`background:hsl(${h} 62% 31%);color:#fff;border-color:hsl(${h} 62% 31%)`, `background:hsl(${h} 75% 88%);color:hsl(${h} 70% 20%);border-color:hsl(${h} 55% 55%)`, `background:#fff;color:hsl(${h} 65% 28%);border-color:hsl(${h} 55% 50%)`][kind]);
+      const h = Math.round((i * 360) / list.length + [215, 12, 100, 160][kind]) % 360;
+      STYLE.set(c, [`background:hsl(${h} 62% 31%);color:#fff;border-color:hsl(${h} 62% 31%)`, `background:hsl(${h} 75% 88%);color:hsl(${h} 70% 20%);border-color:hsl(${h} 55% 55%)`, `background:#fff;color:hsl(${h} 65% 28%);border-color:hsl(${h} 55% 50%)`, `background:#eceef1;color:hsl(${h} 45% 28%);border-color:#c3c8d0`][kind]);
     });
   }
 
@@ -238,7 +241,7 @@
     const table = TABLES[state.table];
     return `<div class="table-wrap"><table class="data"><thead><tr><th>Course</th><th>Lecture</th><th>Recitation or lab (one of these)</th></tr></thead><tbody>${codes.map((code) => {
       const c = table.get(code);
-      return `<tr><td>${chip(code, '', '')}<div class="small muted">${esc(SUPlan.info(code).name)}${STATUS[code] ? ` · ${esc(Object.entries(STATUS[code]).map(([p, k]) => `${PROGRAMS[p]} ${k === 'req' ? 'required' : k === 'area' ? 'area elective' : 'core'}`).join(', '))}` : ''}</div></td>`
+      return `<tr><td>${chip(code, '', '')}<div class="small muted">${esc(SUPlan.info(code).name)}${STATUS[code] ? ` · ${esc(Object.entries(STATUS[code]).map(([p, k]) => `${PROGRAMS[p]} ${k === 'req' ? 'required' : k === 'area' ? 'area elective' : k === 'free' ? 'free elective' : 'core'}`).join(', '))}` : ''}</div></td>`
         + `<td>${c.lec.map((l) => `<div>${l.sec ? `<b>${esc(l.sec)}</b> ` : ''}${esc(label(l.hrs))}${mark(code, 'lec', l)}</div>`).join('') || '–'}</td>`
         + `<td>${c.grp.map((g) => `<div>${esc(TYPE[g.type] || g.type)}${g.sec ? ` <b>${esc(g.sec)}</b>` : ''}: ${esc(label(g.hrs))}${mark(code, 'grp', g)}</div>`).join('') || '–'}</td></tr>`;
     }).join('')}</tbody></table></div>`;
@@ -259,9 +262,9 @@
     $('years').innerHTML = YEARS.map((y) => {
       const own = SHOWN.filter((c) => yearOf.get(c) === y);
       const codes = SHOWN.filter((c) => yearOf.get(c) === y || (state.earlier && yearOf.get(c) < y));
-      const row = (kind) => { const list = codes.filter((c) => kindOf(c) === kind); return list.length ? `<div class="as-key"><span class="small muted">${['Required', 'Core electives', 'Area electives'][kind]}</span>${list.map((c) => chip(c, '', '')).join('')}</div>` : ''; };
+      const row = (kind) => { const list = codes.filter((c) => kindOf(c) === kind); return list.length ? `<div class="as-key"><span class="small muted">${['Required', 'Core electives', 'Area electives', 'Free electives'][kind]}</span>${list.map((c) => chip(c, '', '')).join('')}</div>` : ''; };
       return `<section class="as-year"><h3 class="as-h">Year ${y}</h3>`
-        + `<p class="small muted">${own.length === 1 ? '1 course opens' : `${own.length} courses open`} in Year ${y}${y > 2 ? '; the courses of earlier years can still be taken' : ''}.${y === 4 ? ' ENS 492 (Spring) has no time set.' : ''}</p>${row(0)}${row(1)}${row(2)}`
+        + `<p class="small muted">${own.length === 1 ? '1 course opens' : `${own.length} courses open`} in Year ${y}${y > 2 ? '; the courses of earlier years can still be taken' : ''}.${y === 4 ? ' ENS 492 (Spring) has no time set.' : ''}</p>${row(0)}${row(1)}${row(2)}${row(3)}`
         + grid((s) => codes.map((code) => {
           const c = table.get(code);
           return c.lec.filter((l) => l.hrs.includes(s)).map((l) => chip(code, l.sec, '')).join('') + c.grp.filter((g) => g.hrs.includes(s)).map((g) => chip(code, g.sec, g.type)).join('');
@@ -288,14 +291,14 @@
   }
   if (SEMESTER) {
     $('program').innerHTML = Object.entries(PROGRAMS).filter(([p]) => window.ALGO_ASSIGNMENT[p])
-      .map(([p, l]) => `<a href="?p=${p}${AREA_ON ? '&c=area' : ''}"${p === PROG ? ' aria-current="true"' : ''}>${p === 'combined' ? 'Combined' : l}</a>`).join('');
-    $('courses').innerHTML = [['core', 'Required + core electives'], ['area', '+ Area electives']]
-      .map(([c, l]) => `<a href="?p=${PROG}&c=${c}"${(c === 'area') === AREA_ON ? ' aria-current="true"' : ''}>${l}</a>`).join('');
-    const which = AREA_ON ? 'required courses, core electives and area electives' : 'required courses and core electives';
+      .map(([p, l]) => `<a href="?p=${p}&c=${LEVEL}"${p === PROG ? ' aria-current="true"' : ''}>${p === 'combined' ? 'Combined' : l}</a>`).join('');
+    $('courses').innerHTML = [['core', 'Required + core electives'], ['area', '+ Area electives'], ['free', '+ Free electives']].filter(([c]) => c === 'core' || window.ALGO_ASSIGNMENT[`${PROG}_${c}`])
+      .map(([c, l]) => `<a href="?p=${PROG}&c=${c}"${c === LEVEL ? ' aria-current="true"' : ''}>${l}</a>`).join('');
+    const which = FREE_ON ? 'required courses and core, area and free electives' : AREA_ON ? 'required courses, core electives and area electives' : 'required courses and core electives';
     $('prog-name').textContent = COMBINED ? 'Combined schedules, all programs\'' : PROGRAMS[PROG];
     $('prog-lead').textContent = COMBINED
-      ? `All ${MEMBERS.length} programs' ${which} in one timetable: SU's own Fall 2026-2027 times against the Algorithm timetable (classes placed one by one in rounds, no solver) and Gurobi (the same rules solved exactly). A course is required if any program requires it (CS 300: IE core elective, CS required) and is placed early${AREA_ON ? '; an area elective is one only if it is an area elective in every program that has it, and is placed last' : ''}. A pair counts if it counts in some program. Each program's own timetable is not changed. Only courses open this semester are here.`
-      : `SU's own Fall 2026-2027 times for ${PROGRAMS[PROG]}'s ${which}, scored against ${DRAFT ? 'our old Gurobi draft (older rules), ' : ''}the Algorithm timetable (classes placed one by one in rounds, no solver${AREA_ON ? '; area electives are placed last' : ''})${GUROBI ? ' and Gurobi (the same rules as a mathematical model, solved exactly)' : ''}. Only courses open this semester are here.`;
+      ? `All ${MEMBERS.length} programs' ${which} in one timetable: SU's own Fall 2026-2027 times against the Algorithm timetable (classes placed one by one in rounds, no solver) and Gurobi (the same rules solved exactly). A course is required if any program requires it (CS 300: IE core elective, CS required) and is placed early${AREA_ON ? '; an area (free) elective is one only if it is an area or free (only free) elective in every program that has it, and is placed last' : ''}. A pair counts if it counts in some program. Each program's own timetable is not changed. Only courses open this semester are here.`
+      : `SU's own Fall 2026-2027 times for ${PROGRAMS[PROG]}'s ${which}, scored against ${DRAFT ? 'our old Gurobi draft (older rules), ' : ''}the Algorithm timetable (classes placed one by one in rounds, no solver${AREA_ON ? (FREE_ON ? '; area, then free electives are placed last' : '; area electives are placed last') : ''})${GUROBI ? ' and Gurobi (the same rules as a mathematical model, solved exactly)' : ''}. Only courses open this semester are here.`;
   }
   function render() {
     $('view').innerHTML = VIEWS.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === state.table}">${l}</button>`).join('');
