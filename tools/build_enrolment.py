@@ -1,4 +1,4 @@
-"""Build data/enrolment.js: how many students are in each lecture section of every program's required courses and core electives this semester.
+"""Build data/enrolment.js: how many students are in each lecture section of every program's required courses, core electives and area electives this semester.
 
 Usage:
     python tools/build_enrolment.py          every section again
@@ -6,7 +6,7 @@ Usage:
 
 Reads one page at a time, 15-20 minutes in all: SU's server fails when asked for several at once.
 Reads SU's public class search (Banner), the "Seats: capacity, actual, remaining" line of every section.
-The courses are the ones in data/draft-ie.js plus the required courses and core electives of every program in requirements.js;
+The courses are the ones in data/draft-ie.js plus the required courses, core electives and area electives of every program in requirements.js;
 the semester is the one in data/courses.js.
 """
 import datetime
@@ -20,7 +20,7 @@ import urllib.request
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 URL = "https://suis.sabanciuniv.edu/prod/bwckschd.p_disp_detail_sched?term_in=%s&crn_in=%s"
-NOT_CORE = ("UC_", "FC_", "_AEL", "_ARE", "_FEL", "_FRE")   # every other group is required or a core elective (CEL, COR, C1, CE1, MEL, ...)
+NOT_CORE = ("UC_", "FC_", "_FEL", "_FRE")   # every other group is required, a core elective (CEL, COR, C1, CE1, MEL, ...) or an area elective (AEL, ARE)
 SEATS = re.compile(r"Seats\s+(\d+)\s+(\d+)\s+(-?\d+)")
 
 
@@ -63,7 +63,7 @@ def main():
         out["added"] = {**old.get("added", {}), **{c: today for c, v in got.items() if v}}
     else:
         out = {"term": courses["term"], "date": today, "seats": {c: v for c, v in got.items() if v}}
-    (DATA / "enrolment.js").write_text("/* Lecture sections of every program's required courses and core electives: CRN -> [seats, students enrolled]; \"added\": CRN -> date, for sections read later than \"date\". Written by tools/build_enrolment.py */\nwindow.ENROLMENT = "
+    (DATA / "enrolment.js").write_text("/* Lecture sections of every program's required courses, core electives and area electives: CRN -> [seats, students enrolled]; \"added\": CRN -> date, for sections read later than \"date\". Written by tools/build_enrolment.py */\nwindow.ENROLMENT = "
                                        + json.dumps(out, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(len(crns), "sections, missing:", missing)
 
