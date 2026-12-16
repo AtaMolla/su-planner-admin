@@ -1,6 +1,6 @@
 /* The Algorithm timetable for IE's required courses and core electives (This semester tab), next to SU's times and the Gurobi draft.
    Times come from ie_fast.py (no solver: classes placed one by one, each at the next allowed time, in rounds).
-   Rules: HUM 201/202 and SPS 303 keep SU's times; MATH 212 on the Mon/Wed 4-hour blocks; lectures with a recitation on the six
+   Rules: HUM 201/202 and SPS 303 keep SU's times; MATH 212 on Mon/Wed 4-hour blocks (2 h + 2 h); two lectures that meet do so at exactly the same hours (not MATH 212); lectures with a recitation on the six
    Mon/Wed blocks; other lectures on any block, Tue/Thu first; labs (2 h) and recitations on Friday; no 08:40 or 18:40,
    Friday 12:40-14:30 free; an instructor, and sections of a course, never at the same time (MATH 212 has 4 four-hour blocks; PHYS 113 has 3 lab groups).
    Objective = students of both courses for every pair that clashes (same-year pairs that can be taken together); courses no one takes now are left out.
