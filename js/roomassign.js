@@ -12,7 +12,7 @@
   const GRID_ROWS = 11;                                      // 08:40 … 18:40
   const HOURS_PER_ROOM = 5 * GRID_ROWS - 2;                  // minus the Friday 12:40–14:30 break
   const data = window.COURSE_DATA;
-  const PROGRAMS = { ie: 'IE', cs: 'CS' };
+  const PROGRAMS = { ie: 'IE', cs: 'CS', combined: 'IE + CS' };
   const ask = new URLSearchParams(location.search).get('p');
   const PROG = PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
   A.save('program', PROG);                                   // the same choice as on This semester
@@ -56,7 +56,7 @@
 
   // ---------- page ----------
   $('#program').innerHTML = Object.entries(PROGRAMS).filter(([p]) => window.ALGO_ASSIGNMENT[p])
-    .map(([p, l]) => `<a href="?p=${p}"${p === PROG ? ' aria-current="true"' : ''}>${l}</a>`).join('');
+    .map(([p, l]) => `<a href="?p=${p}"${p === PROG ? ' aria-current="true"' : ''}>${p === 'combined' ? 'Combined' : l}</a>`).join('');
   document.querySelectorAll('.prog-name').forEach((x) => { x.textContent = NAME; });
   const state = { view: A.remember('roomassign-view', 'week') };
   const isBreak = (d, r) => d === 4 && (r === 4 || r === 5);

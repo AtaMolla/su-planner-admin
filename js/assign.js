@@ -14,7 +14,7 @@
   const $ = (id) => document.getElementById(id);
   const SEMESTER = document.body.dataset.page === 'semester';
   // program: ?p=cs in the address, else the last one picked; the Assignment tab is IE only
-  const PROGRAMS = { ie: 'IE', cs: 'CS' };
+  const PROGRAMS = { ie: 'IE', cs: 'CS', combined: 'IE + CS' };
   const ask = new URLSearchParams(location.search).get('p');
   const PROG = !SEMESTER ? 'ie' : PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
   if (SEMESTER) A.save('program', PROG);
@@ -22,7 +22,8 @@
   const LIST = DRAFT || window.ALGO_ASSIGNMENT[PROG];
   const CODES = LIST.map((c) => c.code);
   const CORE = new Set(LIST.filter((c) => c.core).map((c) => c.code));
-  const EXAMPLE = PROG === 'ie' ? ['DSA 201', 'ENS 209', 'IE 303', 'MATH 203', 'PHYS 113'] : ['CS 201', 'MATH 203', 'MATH 212', 'PHYS 113'];
+  const EXAMPLE = PROG === 'cs' ? ['CS 201', 'MATH 203', 'MATH 212', 'PHYS 113'] : ['DSA 201', 'ENS 209', 'IE 303', 'MATH 203', 'PHYS 113'];
+  const STATUS = Object.fromEntries(LIST.filter((c) => c.progs).map((c) => [c.code, c.progs]));   // Combined: required or core in each program
 
   const slots = (text) => text.split(',').map((x) => DAY.indexOf(x[0]) * ROWS + Number(x.slice(1)) - 8);
   const sorted = (hrs) => [...hrs].sort((a, b) => a - b);
@@ -90,32 +91,54 @@
   const SHOWN = CODES.filter((c) => demand.get(c) > 0);          // courses no one is taking now are left out
 
   // ---------- which courses can be taken in the same term ----------
+  // Worked out for each program on its own courses (Combined: IE and CS each, then put together).
   // Courses that must be done before a course. Of an "A or B" prerequisite only what every option needs
   // counts (CS 306 needs CS 204 or DSA 201, so a student with DSA 201 can take CS 204 and CS 306 together).
-  const before = new Map();
-  const onChart = (group) => { const here = group.filter((p) => CODES.includes(p)); return here.length ? here : group; };
-  function needs(code, path = []) {
-    const out = new Set();
-    if (path.includes(code)) return out;
-    for (const group of SUPlan.prereqOf(code)) {
-      const sets = onChart(group).map((p) => new Set([p, ...needs(p, [...path, code])]));
-      for (const c of sets[0]) if (sets.every((x) => x.has(c))) out.add(c);
+  function model(codes) {
+    const onChart = (group) => { const here = group.filter((p) => codes.includes(p)); return here.length ? here : group; };
+    function needs(code, path = []) {
+      const out = new Set();
+      if (path.includes(code)) return out;
+      for (const group of SUPlan.prereqOf(code)) {
+        const sets = onChart(group).map((p) => new Set([p, ...needs(p, [...path, code])]));
+        for (const c of sets[0]) if (sets.every((x) => x.has(c))) out.add(c);
+      }
+      return out;
     }
-    return out;
+    // First term a course can be taken, as on the Flowchart: 2 = Year 2 Fall ... 7 = Year 4 Spring
+    function firstTerm(code) {
+      if (!codes.includes(code)) return 1;
+      if (code === 'ENS 491') return 6;
+      return Math.max(2, ...SUPlan.prereqOf(code).map((g) => Math.min(...onChart(g).map(firstTerm)) + 1));
+    }
+    const yearOf = new Map(codes.map((c) => [c, Math.floor(firstTerm(c) / 2) + 1]));
+    const before = new Map(codes.map((c) => [c, needs(c)]));
+    return { codes, yearOf, before, together: (a, b) => !before.get(a).has(b) && !before.get(b).has(a) };
   }
-  // First term a course can be taken, as on the Flowchart: 2 = Year 2 Fall ... 7 = Year 4 Spring
-  function firstTerm(code) {
-    if (!CODES.includes(code)) return 1;
-    if (code === 'ENS 491') return 6;
-    return Math.max(2, ...SUPlan.prereqOf(code).map((g) => Math.min(...onChart(g).map(firstTerm)) + 1));
-  }
-  const yearOf = new Map(CODES.map((c) => [c, Math.floor(firstTerm(c) / 2) + 1]));
+  const COMBINED = PROG === 'combined';
+  const listCodes = (list) => list.map((c) => c.code);
+  // each program: its courses and its core electives
+  const MEMBERS = COMBINED ? [[window.DRAFT_ASSIGNMENT.ie, 'IE'], [window.ALGO_ASSIGNMENT.cs, 'CS']].map(([list, name]) => ({ name, ...model(listCodes(list)), core: new Set(list.filter((c) => c.core).map((c) => c.code)) }))
+    : [{ name: PROGRAMS[PROG], ...model(CODES), core: CORE }];
+  const ALL = COMBINED ? model(CODES) : MEMBERS[0];
+  const yearOf = new Map(CODES.map((c) => [c, Math.min(...MEMBERS.filter((m) => m.codes.includes(c)).map((m) => m.yearOf.get(c)))]));   // Combined: the lower year
   const YEARS = [2, 3, 4];
-  CODES.forEach((c) => before.set(c, needs(c)));
-  const together = (a, b) => !before.get(a).has(b) && !before.get(b).has(a);
+  const before = ALL.before;
+  const together = ALL.together;
   const PAIRS = [];
-  // only pairs of the same year count: a clash with a course of another year is not scored
-  SHOWN.forEach((a, i) => SHOWN.slice(i + 1).forEach((b) => { if (together(a, b) && yearOf.get(a) === yearOf.get(b)) PAIRS.push([a, b]); }));
+  const PAIR_KIND = new Map();          // pair -> 0, 1 or 2 core electives in it (Combined: the program where it has the fewest)
+  // only pairs of the same year count: a clash with a course of another year is not scored. Combined: a pair counts if it counts in IE or in CS.
+  for (const m of MEMBERS) {
+    const here = SHOWN.filter((c) => m.codes.includes(c));
+    here.forEach((a, i) => here.slice(i + 1).forEach((b) => {
+      if (!m.together(a, b) || m.yearOf.get(a) !== m.yearOf.get(b)) return;
+      const [x, y] = SHOWN.indexOf(a) < SHOWN.indexOf(b) ? [a, b] : [b, a];
+      const k = `${x}|${y}`;
+      const cores = [x, y].filter((c) => m.core.has(c)).length;
+      if (!PAIR_KIND.has(k)) PAIRS.push([x, y]);
+      PAIR_KIND.set(k, Math.min(cores, PAIR_KIND.get(k) ?? 2));
+    }));
+  }
 
   function waysOf(table, code) {
     const c = table.get(code);
@@ -169,7 +192,7 @@
   const mark = (code, kind, o) => (state.table !== BASE && isNew(code, kind, o) ? ' <span class="badge warn">New</span>' : '');
 
   const KINDS = [['Required + required', 0], ['Required + core elective', 1], ['Core + core', 2]];
-  const coresIn = (p) => p.filter((c) => CORE.has(c)).length;
+  const coresIn = (p) => PAIR_KIND.get(p.join('|'));
   const BAD = Object.fromEntries(Object.entries(TABLES).map(([k, t]) => [k, badPairs(t)]));
   const NAME = Object.fromEntries(VIEWS);
   function renderScore() {
@@ -198,7 +221,7 @@
     const table = TABLES[state.table];
     return `<div class="table-wrap"><table class="data"><thead><tr><th>Course</th><th>Lecture</th><th>Recitation or lab (one of these)</th></tr></thead><tbody>${codes.map((code) => {
       const c = table.get(code);
-      return `<tr><td>${chip(code, '', '')}<div class="small muted">${esc(SUPlan.info(code).name)}</div></td>`
+      return `<tr><td>${chip(code, '', '')}<div class="small muted">${esc(SUPlan.info(code).name)}${STATUS[code] ? ` · ${esc(Object.entries(STATUS[code]).map(([p, k]) => `${PROGRAMS[p]} ${k === 'req' ? 'required' : 'core'}`).join(', '))}` : ''}</div></td>`
         + `<td>${c.lec.map((l) => `<div>${l.sec ? `<b>${esc(l.sec)}</b> ` : ''}${esc(label(l.hrs))}${mark(code, 'lec', l)}</div>`).join('') || '–'}</td>`
         + `<td>${c.grp.map((g) => `<div>${esc(TYPE[g.type] || g.type)}${g.sec ? ` <b>${esc(g.sec)}</b>` : ''}: ${esc(label(g.hrs))}${mark(code, 'grp', g)}</div>`).join('') || '–'}</td></tr>`;
     }).join('')}</tbody></table></div>`;
@@ -248,9 +271,11 @@
   }
   if (SEMESTER) {
     $('program').innerHTML = Object.entries(PROGRAMS).filter(([p]) => window.ALGO_ASSIGNMENT[p])
-      .map(([p, l]) => `<a href="?p=${p}"${p === PROG ? ' aria-current="true"' : ''}>${l}</a>`).join('');
-    $('prog-name').textContent = PROGRAMS[PROG];
-    $('prog-lead').textContent = `SU's own Fall 2026-2027 times for ${PROGRAMS[PROG]}'s required courses and core electives, scored against ${DRAFT ? 'our Gurobi draft and ' : ''}the Algorithm timetable (classes placed one by one in rounds, no solver). Only courses open this semester are here.`;
+      .map(([p, l]) => `<a href="?p=${p}"${p === PROG ? ' aria-current="true"' : ''}>${p === 'combined' ? 'Combined' : l}</a>`).join('');
+    $('prog-name').textContent = COMBINED ? 'Combined schedules, IE + CS' : PROGRAMS[PROG];
+    $('prog-lead').textContent = COMBINED
+      ? "IE's and CS's courses in one timetable: SU's own Fall 2026-2027 times against the Algorithm timetable (classes placed one by one in rounds, no solver). A course is required if either program requires it (CS 300: IE core elective, CS required) and is placed early. A pair counts if it counts in IE or in CS. IE's own timetable is not changed. Only courses open this semester are here."
+      : `SU's own Fall 2026-2027 times for ${PROGRAMS[PROG]}'s required courses and core electives, scored against ${DRAFT ? 'our Gurobi draft and ' : ''}the Algorithm timetable (classes placed one by one in rounds, no solver). Only courses open this semester are here.`;
   }
   function render() {
     $('view').innerHTML = VIEWS.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === state.table}">${l}</button>`).join('');
@@ -258,7 +283,7 @@
     if (SEMESTER) {
       renderObjective();
       const noCount = CODES.filter((c) => !SHOWN.includes(c));
-      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date}${window.ENROLMENT.added ? ` (sections read later: ${[...new Set(Object.values(window.ENROLMENT.added))].join(', ')})` : ''} (SU's class search), from all programs, not only ${PROGRAMS[PROG]}. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. ${DRAFT ? 'The draft has' : 'The Algorithm timetable has'} SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses)${DRAFT ? '' : '; courses IE also has use the same sections and groups as in IE'}.`;
+      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date}${window.ENROLMENT.added ? ` (sections read later: ${[...new Set(Object.values(window.ENROLMENT.added))].join(', ')})` : ''} (SU's class search), from all programs, not only ${PROGRAMS[PROG]}. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. ${DRAFT ? 'The draft has' : 'The Algorithm timetable has'} SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses)${DRAFT ? '' : '; courses IE also has use the same sections and groups as in IE'}.${COMBINED ? ' Combined: years and pairs are worked out in each program on its own; a course shows in its lower year; "Required" = required in IE or CS, "Core electives" = core in every program that has it.' : ''}`;
     }
   }
   $('view').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) { state.table = b.dataset.v; render(); $('view').querySelector(`[data-v="${state.table}"]`).focus(); } });
