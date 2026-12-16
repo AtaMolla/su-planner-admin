@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SU Planner Admin – Room assignment</title>
+  <meta name="description" content="A room for every class of the Algorithm timetable, by number of students.">
+  <link rel="stylesheet" href="css/admin.css?v=202612161259">
+  <style>.ra-short td { background: #fdecea; }</style>
+</head>
+<body data-page="roomassign">
+  <header class="topbar">
+    <h1 class="brand"><a href="bigrooms.html">SU<span class="bp"> Planner</span> <small>Admin</small></a></h1>
+    <nav class="page-tabs" aria-label="Pages">
+      <a href="bigrooms.html"><span class="long">Big rooms</span><span class="short">Big rooms</span></a>
+      <a href="flow.html"><span class="long">Flowchart</span><span class="short">Flow</span></a>
+      <a href="semester.html"><span class="long">This semester</span><span class="short">Semester</span></a>
+      <a href="roomassign.html" aria-current="page"><span class="long">Room assignment</span><span class="short">Rooms</span></a>
+      <a href="others.html"><span class="long">Others</span><span class="short">Others</span></a>
+    </nav>
+    <a class="student-link" href="https://atamolla.github.io/su-planner/">Student site ↗</a>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h2>Room assignment</h2>
+      <p>Rooms for the Algorithm timetable (This semester tab). Biggest classes choose first; each class takes the smallest free room that seats its students.</p>
+    </section>
+    <div id="tiles" class="tiles"></div>
+    <div class="controls">
+      <div id="view" class="seg" role="group" aria-label="View"></div>
+    </div>
+    <div id="table"></div>
+    <p class="note">Students: lecture sections from SU's class search (13 Dec 2026); a recitation or lab group gets the course's students divided by its groups.
+      If no free room is big enough, the class is split over the biggest free rooms. Labs go first and use the lab room SU uses for that course, else another lab room.
+      Rooms: SU's teaching rooms (classrooms, TEAL rooms, auditoriums; over 18 seats). Only IE's courses are placed: other departments' classes are not counted.</p>
+  </main>
+
+  <script src="data/courses.js?v=202612161259"></script>
+  <script src="data/schedule-202602.js?v=202612161259"></script>
+  <script src="data/requirements.js?v=202612161259"></script>
+  <script src="data/rooms.js?v=202612161259"></script>
+  <script src="data/enrolment.js?v=202612161259"></script>
+  <script src="data/algo-ie.js?v=202612161259"></script>
+  <script src="js/programs.js?v=202612161259"></script>
+  <script src="js/shared.js?v=202612161259"></script>
+  <script src="js/common.js?v=202612161259"></script>
+  <script src="js/roomassign.js?v=202612161259"></script>
+</body>
+</html>
