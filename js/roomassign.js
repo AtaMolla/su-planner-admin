@@ -1,5 +1,5 @@
-/* Room assignment tab: the big rooms (81+ seats), laid out like the Big rooms tab, with IE's (or CS's, ?p=cs) lectures of the
-   Algorithm timetable (data/algo-ie.js) placed in them. Only lectures with more than 80 students need a big room;
+/* Room assignment tab: the big rooms (81+ seats), laid out like the Big rooms tab, with a program's (?p=cs, ?p=combined, ...) lectures of the
+   Gurobi timetable (data/gurobi-<p>.js; ?t=algo: the Algorithm timetable, data/algo-<p>.js) placed in them; ?c=area: with area electives. Only lectures with more than 80 students need a big room;
    recitations and labs fit in normal rooms. Other courses are left out: this is a picture of IE's lectures only.
    Biggest lecture first; each takes the smallest big room that is free at all its hours and seats its students. */
 (() => {
@@ -18,7 +18,17 @@
   const PROG = PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
   A.save('program', PROG);                                   // the same choice as on This semester
   const NAME = PROGRAMS[PROG];
-  const ALGO = window.ALGO_ASSIGNMENT[PROG];
+  // courses: required + core electives, or also area electives (the same choice as on This semester)
+  const q = new URLSearchParams(location.search);
+  const AREA_ON = !!window.ALGO_ASSIGNMENT[`${PROG}_area`] && (q.get('c') ? q.get('c') === 'area' : A.remember('courses', 'core') === 'area');
+  A.save('courses', AREA_ON ? 'area' : 'core');
+  const KEY = AREA_ON ? `${PROG}_area` : PROG;
+  // timetable: Gurobi's (default) or the Algorithm's; Algorithm if Gurobi has none for this choice yet
+  const HAS_GUROBI = !!window.GUROBI_ASSIGNMENT?.[KEY];
+  const SOURCE = HAS_GUROBI && (q.get('t') || A.remember('rooms-source', 'gurobi')) !== 'algo' ? 'gurobi' : 'algo';
+  if (HAS_GUROBI) A.save('rooms-source', SOURCE);
+  const ALGO = SOURCE === 'gurobi' ? window.GUROBI_ASSIGNMENT[KEY].list : window.ALGO_ASSIGNMENT[KEY];
+  const SOURCE_NAME = SOURCE === 'gurobi' ? 'Gurobi' : 'Algorithm';
     const yearOf = (code) => { const d = Number((String(code).match(/\d/) || ['1'])[0]); return d >= 5 ? 'g' : String(Math.max(1, d)); };
   const slots = (text) => text.split(',').map((x) => 'MTWRF'.indexOf(x[0]) * ROWS + Number(x.slice(1)) - 8);   // 'M9' = Mon 09:40
 
@@ -58,6 +68,11 @@
   // ---------- page ----------
   $('#program').innerHTML = Object.entries(PROGRAMS).filter(([p]) => window.ALGO_ASSIGNMENT[p])
     .map(([p, l]) => `<a href="?p=${p}"${p === PROG ? ' aria-current="true"' : ''}>${p === 'combined' ? 'Combined' : l}</a>`).join('');
+  $('#courses').innerHTML = [['core', 'Required + core electives'], ['area', '+ Area electives']].filter(([c]) => c === 'core' || window.ALGO_ASSIGNMENT[`${PROG}_area`])
+    .map(([c, l]) => `<a href="?p=${PROG}&c=${c}"${(c === 'area') === AREA_ON ? ' aria-current="true"' : ''}>${l}</a>`).join('');
+  $('#source').innerHTML = [['gurobi', 'Gurobi timetable'], ['algo', 'Algorithm timetable']]
+    .map(([t, l]) => (t === 'gurobi' && !HAS_GUROBI ? `<span class="muted small">Gurobi: not run yet</span>` : `<a href="?p=${PROG}&c=${AREA_ON ? 'area' : 'core'}&t=${t}"${t === SOURCE ? ' aria-current="true"' : ''}>${l}</a>`)).join('');
+  document.querySelectorAll('.source-name').forEach((x) => { x.textContent = SOURCE_NAME; });
   document.querySelectorAll('.prog-name').forEach((x) => { x.textContent = NAME; });
   document.querySelectorAll('.prog-own').forEach((x) => { x.textContent = PROG === 'combined' ? "All programs'" : `${NAME}'s`; });
   const state = { view: A.remember('roomassign-view', 'week') };
@@ -84,7 +99,7 @@
     const placed = LECTURES.length - notPlaced.length;
     $('#tiles').innerHTML = `
       <div class="tile"><b>${bigRooms.length}</b><span>big rooms (${LARGE}+ seats)</span></div>
-      <div class="tile"><b>${LECTURES.length}</b><span>${NAME} lectures with ${LARGE}+ students</span></div>
+      <div class="tile"><b>${LECTURES.length}</b><span>${PROG === 'combined' ? 'All programs\'' : NAME} lectures with ${LARGE}+ students (${SOURCE_NAME}${AREA_ON ? ', with area electives' : ''})</span></div>
       <div class="tile"><b>${placed}</b><span>placed in a big room</span></div>
       <div class="tile"><b>${notPlaced.length}</b><span>no big room free</span></div>`;
     $('#missing').innerHTML = notPlaced.length ? `<div class="ra-miss"><b>No big room free:</b><ul>${notPlaced.map((l) => `<li>${esc(l.label)} · ${l.students} students · ${esc(A.slotsLabel(l.slots))}</li>`).join('')}</ul></div>` : '';
