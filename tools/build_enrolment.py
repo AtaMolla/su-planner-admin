@@ -1,22 +1,26 @@
-"""Build data/enrolment.js: how many students are in each lecture section of IE's courses this semester.
+"""Build data/enrolment.js: how many students are in each lecture section of IE's and CS's courses this semester.
 
 Usage:
-    python tools/build_enrolment.py
+    python tools/build_enrolment.py          every section again
+    python tools/build_enrolment.py --add    only sections not in the file yet (their date goes in "added")
 
 Reads one page at a time, 15-20 minutes in all: SU's server fails when asked for several at once.
 Reads SU's public class search (Banner), the "Seats: capacity, actual, remaining" line of every section.
-The courses are the ones in data/draft-ie.js; the semester is the one in data/courses.js.
+The courses are the ones in data/draft-ie.js plus the required courses and core electives of PROGRAMS;
+the semester is the one in data/courses.js.
 """
 import datetime
 import http.client
 import json
 import pathlib
 import re
+import sys
 import time
 import urllib.request
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 URL = "https://suis.sabanciuniv.edu/prod/bwckschd.p_disp_detail_sched?term_in=%s&crn_in=%s"
+PROGRAMS = ["ie", "cs"]
 SEATS = re.compile(r"Seats\s+(\d+)\s+(\d+)\s+(-?\d+)")
 
 
@@ -38,11 +42,28 @@ def main():
     text = (DATA / "courses.js").read_text(encoding="utf-8")
     courses = json.loads(text[text.index("=") + 1:].strip().rstrip(";"))
     wanted = set(re.findall(r"code: '([^']+)'", (DATA / "draft-ie.js").read_text(encoding="utf-8")))
+    text = (DATA / "requirements.js").read_text(encoding="utf-8")
+    req = json.loads(text[text.index("=") + 1:].strip().rstrip(";"))
+    for pid in PROGRAMS:
+        terms = req["programs"][pid]["terms"]
+        for g in terms[max(terms)]:
+            if g["id"].endswith(("_REQ", "_CEL")):
+                wanted |= set(req["pools"][g["pool"]])
     crns = [s["crn"] for c in courses["courses"] if c["code"] in wanted for k in c["classes"] if not k.get("type") for s in k["sections"]]
+    old = None
+    if "--add" in sys.argv:
+        text = (DATA / "enrolment.js").read_text(encoding="utf-8")
+        old = json.loads(text[text.index("=") + 1:].strip().rstrip(";"))
+        crns = [c for c in crns if c not in old["seats"]]
     got = dict(fetch(courses["term"], crn) for crn in crns)
     missing = [c for c, v in got.items() if v is None]
-    out = {"term": courses["term"], "date": datetime.date.today().isoformat(), "seats": {c: v for c, v in got.items() if v}}
-    (DATA / "enrolment.js").write_text("/* Lecture sections of IE's courses: CRN -> [seats, students enrolled]. Written by tools/build_enrolment.py */\nwindow.ENROLMENT = "
+    today = datetime.date.today().isoformat()
+    if old:
+        out = {**old, "seats": {**old["seats"], **{c: v for c, v in got.items() if v}}}
+        out["added"] = {**old.get("added", {}), **{c: today for c, v in got.items() if v}}
+    else:
+        out = {"term": courses["term"], "date": today, "seats": {c: v for c, v in got.items() if v}}
+    (DATA / "enrolment.js").write_text("/* Lecture sections of IE's and CS's courses: CRN -> [seats, students enrolled]; \"added\": CRN -> date, for sections read later than \"date\". Written by tools/build_enrolment.py */\nwindow.ENROLMENT = "
                                        + json.dumps(out, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(len(crns), "sections, missing:", missing)
 

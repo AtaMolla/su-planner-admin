@@ -1,4 +1,4 @@
-/* Room assignment tab: the big rooms (81+ seats), laid out like the Big rooms tab, with IE's lectures of the
+/* Room assignment tab: the big rooms (81+ seats), laid out like the Big rooms tab, with IE's (or CS's, ?p=cs) lectures of the
    Algorithm timetable (data/algo-ie.js) placed in them. Only lectures with more than 80 students need a big room;
    recitations and labs fit in normal rooms. Other courses are left out: this is a picture of IE's lectures only.
    Biggest lecture first; each takes the smallest big room that is free at all its hours and seats its students. */
@@ -12,7 +12,12 @@
   const GRID_ROWS = 11;                                      // 08:40 … 18:40
   const HOURS_PER_ROOM = 5 * GRID_ROWS - 2;                  // minus the Friday 12:40–14:30 break
   const data = window.COURSE_DATA;
-  const ALGO = window.ALGO_ASSIGNMENT.ie;
+  const PROGRAMS = { ie: 'IE', cs: 'CS' };
+  const ask = new URLSearchParams(location.search).get('p');
+  const PROG = PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
+  A.save('program', PROG);                                   // the same choice as on This semester
+  const NAME = PROGRAMS[PROG];
+  const ALGO = window.ALGO_ASSIGNMENT[PROG];
     const yearOf = (code) => { const d = Number((String(code).match(/\d/) || ['1'])[0]); return d >= 5 ? 'g' : String(Math.max(1, d)); };
   const slots = (text) => text.split(',').map((x) => 'MTWRF'.indexOf(x[0]) * ROWS + Number(x.slice(1)) - 8);   // 'M9' = Mon 09:40
 
@@ -23,9 +28,9 @@
     .sort((a, b) => b.seats - a.seats || a.id.localeCompare(b.id));
   const isBig = new Map(bigRooms.map((r) => [r.id, r]));
 
-  const uses = [];                                         // only IE's lectures: other courses are left out on purpose
+  const uses = [];                                         // only this program's lectures: other courses are left out on purpose
 
-  // ---------- IE's lectures with more than 80 students ----------
+  // ---------- the program's lectures with more than 80 students ----------
   const enrolled = (crn) => (window.ENROLMENT.seats[crn] || [0, 0])[1];
   const LECTURES = [];
   for (const c of ALGO) {
@@ -50,6 +55,9 @@
   }
 
   // ---------- page ----------
+  $('#program').innerHTML = Object.entries(PROGRAMS).filter(([p]) => window.ALGO_ASSIGNMENT[p])
+    .map(([p, l]) => `<a href="?p=${p}"${p === PROG ? ' aria-current="true"' : ''}>${l}</a>`).join('');
+  document.querySelectorAll('.prog-name').forEach((x) => { x.textContent = NAME; });
   const state = { view: A.remember('roomassign-view', 'week') };
   const isBreak = (d, r) => d === 4 && (r === 4 || r === 5);
   const chip = (s, room) => `<span class="wk-chip y${s.year}${s.students > room.seats ? ' oq' : ''}">${esc(s.label)}</span>`;
@@ -74,7 +82,7 @@
     const placed = LECTURES.length - notPlaced.length;
     $('#tiles').innerHTML = `
       <div class="tile"><b>${bigRooms.length}</b><span>big rooms (${LARGE}+ seats)</span></div>
-      <div class="tile"><b>${LECTURES.length}</b><span>IE lectures with ${LARGE}+ students</span></div>
+      <div class="tile"><b>${LECTURES.length}</b><span>${NAME} lectures with ${LARGE}+ students</span></div>
       <div class="tile"><b>${placed}</b><span>placed in a big room</span></div>
       <div class="tile"><b>${notPlaced.length}</b><span>no big room free</span></div>`;
     $('#missing').innerHTML = notPlaced.length ? `<div class="ra-miss"><b>No big room free:</b><ul>${notPlaced.map((l) => `<li>${esc(l.label)} · ${l.students} students · ${esc(A.slotsLabel(l.slots))}</li>`).join('')}</ul></div>` : '';

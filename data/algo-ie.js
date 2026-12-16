@@ -1,12 +1,12 @@
 /* The Algorithm timetable for IE's required courses and core electives (This semester tab), next to SU's times and the Gurobi draft.
    Times come from ie_fast.py (no solver: classes placed one by one, each at the next allowed time, in rounds).
-   Rules: HUM 201/202 and SPS 303 keep SU's times; MATH 212 on Mon/Wed 4-hour blocks (2 h + 2 h); two lectures that meet do so at exactly the same hours (not MATH 212); lectures with a recitation on the six
-   Mon/Wed blocks; other lectures on any block, Tue/Thu first; labs (2 h) and recitations on Friday; no 08:40 or 18:40,
+   Rules: HUM 201/202 and SPS 303 keep SU's times; 4-hour lectures (MATH 212) on Mon/Wed 4-hour blocks (2 h + 2 h); two lectures that meet do so at exactly the same hours (not 4-hour lectures); lectures with a recitation on the six
+   Mon/Wed blocks; other lectures on any block, Tue/Thu first; labs and recitations on Friday; no 08:40 or 18:40,
    Friday 12:40-14:30 free; an instructor, and sections of a course, never at the same time (MATH 212 has 4 four-hour blocks; PHYS 113 has 3 lab groups).
    Objective = students of both courses for every pair that clashes (same-year pairs that can be taken together); courses no one takes now are left out.
    Times: day letter (M T W R F) + start hour, e.g. "M9" = Monday 09:40-10:30.
    lec: section -> hours; grp: recitation (R) or lab (L) choices, a student takes one of them. */
-window.ALGO_ASSIGNMENT = {
+window.ALGO_ASSIGNMENT = Object.assign(window.ALGO_ASSIGNMENT || {}, {
   ie: [
     { code: 'ENS 208', lec: { A: 'T9,T10,R9', B: 'T11,R10,R11' } },
     { code: 'MATH 203', lec: { A: 'M9,M10,W9', B: 'M12,M13,W12' }, type: 'R', grp: ['F9', 'F14', 'F15', 'F16'] },
@@ -44,4 +44,4 @@ window.ALGO_ASSIGNMENT = {
     { code: 'CS 301', core: true, lec: { '': 'M17,W16,W17' }, type: 'R', grp: ['F9', 'F15'] },
     { code: 'IE 430', core: true, lec: { '': 'M9,M10,W9' } },
   ],
-};
+});

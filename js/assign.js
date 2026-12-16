@@ -2,7 +2,8 @@
    times in the block plans today. Two courses a student could take in the same term (neither is needed
    before the other, as on the Flowchart) must have sections that don't meet. Read only.
    This semester tab (semester.html, <body data-page="semester">): the same view for SU's own timetable of the
-   semester in data/courses.js, scored against the draft and the Algorithm timetable (data/algo-ie.js, ie_fast.py: filled in rounds) with objective(). */
+   semester in data/courses.js, scored against the draft and the Algorithm timetable (data/algo-ie.js, ie_fast.py: filled in rounds) with objective().
+   There a program can be picked (?p=cs): CS has the Algorithm timetable (data/algo-cs.js) but no Gurobi draft. */
 (() => {
   'use strict';
   const A = window.SUAdmin;
@@ -10,12 +11,18 @@
   const ROWS = 11;                                   // 08:40 ... 18:40
   const DAY = 'MTWRF';
   const TYPE = { R: 'Recitation', L: 'Lab' };
-  const EXAMPLE = ['DSA 201', 'ENS 209', 'IE 303', 'MATH 203', 'PHYS 113'];
   const $ = (id) => document.getElementById(id);
   const SEMESTER = document.body.dataset.page === 'semester';
-  const DRAFT = window.DRAFT_ASSIGNMENT.ie;
-  const CODES = DRAFT.map((c) => c.code);
-  const CORE = new Set(DRAFT.filter((c) => c.core).map((c) => c.code));
+  // program: ?p=cs in the address, else the last one picked; the Assignment tab is IE only
+  const PROGRAMS = { ie: 'IE', cs: 'CS' };
+  const ask = new URLSearchParams(location.search).get('p');
+  const PROG = !SEMESTER ? 'ie' : PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
+  if (SEMESTER) A.save('program', PROG);
+  const DRAFT = PROG === 'ie' ? window.DRAFT_ASSIGNMENT.ie : null;      // our Gurobi draft: IE only
+  const LIST = DRAFT || window.ALGO_ASSIGNMENT[PROG];
+  const CODES = LIST.map((c) => c.code);
+  const CORE = new Set(LIST.filter((c) => c.core).map((c) => c.code));
+  const EXAMPLE = PROG === 'ie' ? ['DSA 201', 'ENS 209', 'IE 303', 'MATH 203', 'PHYS 113'] : ['CS 201', 'MATH 203', 'MATH 212', 'PHYS 113'];
 
   const slots = (text) => text.split(',').map((x) => DAY.indexOf(x[0]) * ROWS + Number(x.slice(1)) - 8);
   const sorted = (hrs) => [...hrs].sort((a, b) => a - b);
@@ -30,7 +37,7 @@
       grp: (c.grp || []).map((t, i, all) => ({ type: c.type, sec: all.length > 1 ? 'ABCDEFGH'[i] : '', hrs: slots(t) })),
     }];
   }));
-  const draft = fromList(DRAFT);
+  const draft = DRAFT && fromList(DRAFT);
   function fromPlans() {
     let local = {};
     try { local = JSON.parse(localStorage.getItem('bp-plans') || '{}'); } catch { local = {}; }
@@ -66,9 +73,9 @@
     }
     return out;
   }
-  const TABLES = SEMESTER ? { su: fromSU(), draft, algo: fromList(window.ALGO_ASSIGNMENT.ie) } : { draft, now: fromPlans() };
+  const TABLES = SEMESTER ? { su: fromSU(), ...(draft ? { draft } : {}), algo: fromList(window.ALGO_ASSIGNMENT[PROG]) } : { draft, now: fromPlans() };
   const BASE = SEMESTER ? 'su' : 'now';
-  const VIEWS = SEMESTER ? [['su', 'SU this semester'], ['draft', 'Our draft (Gurobi)'], ['algo', 'Algorithm']] : [['draft', 'Draft'], ['now', 'Block plans today']];
+  const VIEWS = (SEMESTER ? [['su', 'SU this semester'], ['draft', 'Our draft (Gurobi)'], ['algo', 'Algorithm']] : [['draft', 'Draft'], ['now', 'Block plans today']]).filter(([v]) => TABLES[v]);
   const NEW = VIEWS.map((v) => v[0]).filter((v) => v !== BASE);     // the timetables compared with BASE
 
   // Demand: students in each course this semester (data/enrolment.js). Courses that aren't open have none and are left out.
@@ -239,13 +246,19 @@
     $('answer').innerHTML = `<span class="badge ${msg[0]}">${esc(msg[1])}</span> ${esc(msg[2])}`;
     $('student').innerHTML = grid((s) => (w || []).filter((x) => x.hrs.includes(s)).map((x) => { const g = x.gs.find((o) => o.hrs.includes(s)); return g ? chip(x.code, g.sec, g.type) : chip(x.code, x.l.sec, ''); }).join(''));
   }
+  if (SEMESTER) {
+    $('program').innerHTML = Object.entries(PROGRAMS).filter(([p]) => window.ALGO_ASSIGNMENT[p])
+      .map(([p, l]) => `<a href="?p=${p}"${p === PROG ? ' aria-current="true"' : ''}>${l}</a>`).join('');
+    $('prog-name').textContent = PROGRAMS[PROG];
+    $('prog-lead').textContent = `SU's own Fall 2026-2027 times for ${PROGRAMS[PROG]}'s required courses and core electives, scored against ${DRAFT ? 'our Gurobi draft and ' : ''}the Algorithm timetable (classes placed one by one in rounds, no solver). Only courses open this semester are here.`;
+  }
   function render() {
     $('view').innerHTML = VIEWS.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === state.table}">${l}</button>`).join('');
     renderScore(); renderStudent(); renderYears();
     if (SEMESTER) {
       renderObjective();
       const noCount = CODES.filter((c) => !SHOWN.includes(c));
-      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date} (SU's class search), from all programs, not only IE. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. The draft has SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses).`;
+      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date}${window.ENROLMENT.added ? ` (sections read later: ${[...new Set(Object.values(window.ENROLMENT.added))].join(', ')})` : ''} (SU's class search), from all programs, not only ${PROGRAMS[PROG]}. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. ${DRAFT ? 'The draft has' : 'The Algorithm timetable has'} SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses)${DRAFT ? '' : '; courses IE also has use the same sections and groups as in IE'}.`;
     }
   }
   $('view').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) { state.table = b.dataset.v; render(); $('view').querySelector(`[data-v="${state.table}"]`).focus(); } });
