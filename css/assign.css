@@ -12,6 +12,8 @@
 .as-grid .as-chip { display: block; margin: 1px 0; }
 .as-chip i { font-style: italic; font-weight: 400; }
 .as-chip.off { opacity: .18; }
+.as-chip.as-grp { border-style: dashed; border-width: 2px; }
+.as-tag { display: inline-block; margin-left: 2px; padding: 0 4px; border-radius: 4px; background: #fff; color: #222; font-size: 10px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
 #years details, main > details { margin: 8px 0; }
 #years summary, main summary { cursor: pointer; color: var(--brand); font-size: 13px; }
 .as-score th[colspan] { text-align: center; }

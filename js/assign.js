@@ -245,7 +245,10 @@
     }
     return `${h}</tbody></table></div>`;
   }
-  const chip = (code, sec, type) => `<div class="as-chip" data-c="${esc(code)}" style="${STYLE.get(code)}">${esc(code)}${sec ? `-${esc(sec)}` : ''}${type ? ` <i>${esc((TYPE[type] || type).toLowerCase())}</i>` : ''} (${demand.get(code) || 0})</div>`;
+  // a recitation or lab: dashed border and a REC / LAB tag with its group letter (REC A, LAB B; no letter if there is only one)
+  const chip = (code, sec, type) => type
+    ? `<div class="as-chip as-grp" data-c="${esc(code)}" style="${STYLE.get(code)}" title="${esc(`${code} ${(TYPE[type] || type).toLowerCase()}${sec ? ` ${sec}` : ''}`)}">${esc(code)} <b class="as-tag">${type === 'L' ? 'LAB' : type === 'R' ? 'REC' : esc(type)}${sec ? ` ${esc(sec)}` : ''}</b></div>`
+    : `<div class="as-chip" data-c="${esc(code)}" style="${STYLE.get(code)}">${esc(code)}${sec ? `-${esc(sec)}` : ''} (${demand.get(code) || 0})</div>`;
   function renderYears() {
     const table = TABLES[state.table];
     const open = new Set([...document.querySelectorAll('#years details[open]')].map((d) => d.dataset.y));
