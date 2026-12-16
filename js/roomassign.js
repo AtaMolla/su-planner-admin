@@ -12,7 +12,7 @@
   const GRID_ROWS = 11;                                      // 08:40 … 18:40
   const HOURS_PER_ROOM = 5 * GRID_ROWS - 2;                  // minus the Friday 12:40–14:30 break
   const data = window.COURSE_DATA;
-  const PROGRAMS = { ie: 'IE', cs: 'CS', combined: 'IE + CS' };
+  const PROGRAMS = { ie: 'IE', cs: 'CS', combined: 'All programs' };
   for (const f of window.SU_PROGRAMS.faculties) for (const g of f.programs) if (!PROGRAMS[g.id]) PROGRAMS[g.id] = g.id.toUpperCase();   // the other programs
   const ask = new URLSearchParams(location.search).get('p');
   const PROG = PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
@@ -59,6 +59,7 @@
   $('#program').innerHTML = Object.entries(PROGRAMS).filter(([p]) => window.ALGO_ASSIGNMENT[p])
     .map(([p, l]) => `<a href="?p=${p}"${p === PROG ? ' aria-current="true"' : ''}>${p === 'combined' ? 'Combined' : l}</a>`).join('');
   document.querySelectorAll('.prog-name').forEach((x) => { x.textContent = NAME; });
+  document.querySelectorAll('.prog-own').forEach((x) => { x.textContent = PROG === 'combined' ? "All programs'" : `${NAME}'s`; });
   const state = { view: A.remember('roomassign-view', 'week') };
   const isBreak = (d, r) => d === 4 && (r === 4 || r === 5);
   const chip = (s, room) => `<span class="wk-chip y${s.year}${s.students > room.seats ? ' oq' : ''}">${esc(s.label)}</span>`;

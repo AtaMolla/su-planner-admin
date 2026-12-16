@@ -14,7 +14,7 @@
   const $ = (id) => document.getElementById(id);
   const SEMESTER = document.body.dataset.page === 'semester';
   // program: ?p=cs in the address, else the last one picked; the Assignment tab is IE only
-  const PROGRAMS = { ie: 'IE', cs: 'CS', combined: 'IE + CS' };
+  const PROGRAMS = { ie: 'IE', cs: 'CS', combined: 'All programs' };
   for (const f of window.SU_PROGRAMS.faculties) for (const g of f.programs) if (!PROGRAMS[g.id]) PROGRAMS[g.id] = g.id.toUpperCase();   // the other programs
   const ask = new URLSearchParams(location.search).get('p');
   const PROG = !SEMESTER ? 'ie' : PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
@@ -119,7 +119,9 @@
   const COMBINED = PROG === 'combined';
   const listCodes = (list) => list.map((c) => c.code);
   // each program: its courses and its core electives
-  const MEMBERS = COMBINED ? [[window.DRAFT_ASSIGNMENT.ie, 'IE'], [window.ALGO_ASSIGNMENT.cs, 'CS']].map(([list, name]) => ({ name, ...model(listCodes(list)), core: new Set(list.filter((c) => c.core).map((c) => c.code)) }))
+  // Combined: every program (IE's courses from the draft's list, as on IE's own page)
+  const MEMBERS = COMBINED ? Object.keys(PROGRAMS).filter((p) => p !== 'combined' && window.ALGO_ASSIGNMENT[p])
+    .map((p) => [p === 'ie' ? window.DRAFT_ASSIGNMENT.ie : window.ALGO_ASSIGNMENT[p], PROGRAMS[p]]).map(([list, name]) => ({ name, ...model(listCodes(list)), core: new Set(list.filter((c) => c.core).map((c) => c.code)) }))
     : [{ name: PROGRAMS[PROG], ...model(CODES), core: CORE }];
   const ALL = COMBINED ? model(CODES) : MEMBERS[0];
   const yearOf = new Map(CODES.map((c) => [c, Math.min(...MEMBERS.filter((m) => m.codes.includes(c)).map((m) => m.yearOf.get(c)))]));   // Combined: the lower year
@@ -128,7 +130,7 @@
   const together = ALL.together;
   const PAIRS = [];
   const PAIR_KIND = new Map();          // pair -> 0, 1 or 2 core electives in it (Combined: the program where it has the fewest)
-  // only pairs of the same year count: a clash with a course of another year is not scored. Combined: a pair counts if it counts in IE or in CS.
+  // only pairs of the same year count: a clash with a course of another year is not scored. Combined: a pair counts if it counts in some program.
   for (const m of MEMBERS) {
     const here = SHOWN.filter((c) => m.codes.includes(c));
     here.forEach((a, i) => here.slice(i + 1).forEach((b) => {
@@ -273,9 +275,9 @@
   if (SEMESTER) {
     $('program').innerHTML = Object.entries(PROGRAMS).filter(([p]) => window.ALGO_ASSIGNMENT[p])
       .map(([p, l]) => `<a href="?p=${p}"${p === PROG ? ' aria-current="true"' : ''}>${p === 'combined' ? 'Combined' : l}</a>`).join('');
-    $('prog-name').textContent = COMBINED ? 'Combined schedules, IE + CS' : PROGRAMS[PROG];
+    $('prog-name').textContent = COMBINED ? 'Combined schedules, all programs\'' : PROGRAMS[PROG];
     $('prog-lead').textContent = COMBINED
-      ? "IE's and CS's courses in one timetable: SU's own Fall 2026-2027 times against the Algorithm timetable (classes placed one by one in rounds, no solver). A course is required if either program requires it (CS 300: IE core elective, CS required) and is placed early. A pair counts if it counts in IE or in CS. IE's own timetable is not changed. Only courses open this semester are here."
+      ? `All ${MEMBERS.length} programs' required courses and core electives in one timetable: SU's own Fall 2026-2027 times against the Algorithm timetable (classes placed one by one in rounds, no solver). A course is required if any program requires it (CS 300: IE core elective, CS required) and is placed early. A pair counts if it counts in some program. Each program's own timetable is not changed. Only courses open this semester are here.`
       : `SU's own Fall 2026-2027 times for ${PROGRAMS[PROG]}'s required courses and core electives, scored against ${DRAFT ? 'our Gurobi draft and ' : ''}the Algorithm timetable (classes placed one by one in rounds, no solver). Only courses open this semester are here.`;
   }
   function render() {
@@ -284,7 +286,7 @@
     if (SEMESTER) {
       renderObjective();
       const noCount = CODES.filter((c) => !SHOWN.includes(c));
-      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date}${window.ENROLMENT.added ? ` (sections read later: ${[...new Set(Object.values(window.ENROLMENT.added))].join(', ')})` : ''} (SU's class search), from all programs, not only ${PROGRAMS[PROG]}. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. ${DRAFT ? 'The draft has' : 'The Algorithm timetable has'} SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses)${DRAFT ? '' : `; courses IE also has use the same sections and groups as in IE${PROG === 'cs' || COMBINED ? '' : ' (then those CS has, as in CS)'}`}.${COMBINED ? ' Combined: years and pairs are worked out in each program on its own; a course shows in its lower year; "Required" = required in IE or CS, "Core electives" = core in every program that has it.' : ''}`;
+      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date}${window.ENROLMENT.added ? ` (sections read later: ${[...new Set(Object.values(window.ENROLMENT.added))].join(', ')})` : ''} (SU's class search), from all programs, not only ${PROGRAMS[PROG]}. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. ${DRAFT ? 'The draft has' : 'The Algorithm timetable has'} SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses)${DRAFT ? '' : `; courses IE also has use the same sections and groups as in IE${PROG === 'cs' || COMBINED ? '' : ' (then those CS has, as in CS)'}`}.${COMBINED ? ' Combined: years and pairs are worked out in each program on its own; a course shows in its lowest year; "Required" = required in some program, "Core electives" = core in every program that has it. Sections: IE\'s, then CS\'s, for courses they have.' : ''}`;
     }
   }
   $('view').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) { state.table = b.dataset.v; render(); $('view').querySelector(`[data-v="${state.table}"]`).focus(); } });
