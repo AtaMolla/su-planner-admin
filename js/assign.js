@@ -2,7 +2,7 @@
    times in the block plans today. Two courses a student could take in the same term (neither is needed
    before the other, as on the Flowchart) must have sections that don't meet. Read only.
    This semester tab (semester.html, <body data-page="semester">): the same view for SU's own timetable of the
-   semester in data/courses.js, scored against the draft and the Algorithm timetable (data/algo-ie.js, ie_fast.py) with objective(). */
+   semester in data/courses.js, scored against the draft and the Algorithm timetable (data/algo-ie.js, ie_fast.py: filled in rounds) with objective(). */
 (() => {
   'use strict';
   const A = window.SUAdmin;

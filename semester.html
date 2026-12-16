@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SU Planner Admin – This semester</title>
   <meta name="description" content="SU's timetable this semester for IE's courses, scored by clashes and number of students.">
-  <link rel="stylesheet" href="css/admin.css?v=202612161217">
-  <link rel="stylesheet" href="css/assign.css?v=202612161217">
+  <link rel="stylesheet" href="css/admin.css?v=202612161229">
+  <link rel="stylesheet" href="css/assign.css?v=202612161229">
 </head>
 <body data-page="semester">
   <header class="topbar">
@@ -29,7 +29,7 @@
   <main>
     <section class="page-head">
       <h2>This semester: IE courses at SU</h2>
-      <p>SU's own Fall 2026-2027 times for IE's required courses and core electives, scored against our Gurobi draft and the Algorithm timetable (a plain search, no solver). Only courses open this semester are here.</p>
+      <p>SU's own Fall 2026-2027 times for IE's required courses and core electives, scored against our Gurobi draft and the Algorithm timetable (classes placed one by one in rounds, no solver). Only courses open this semester are here.</p>
     </section>
     <div id="tiles" class="tiles"></div>
     <p><b>Score = sum over courses of (students in the course × its clashes).</b> Lower is better; 0 means no clashes.</p>
@@ -54,17 +54,17 @@
     <p class="note" id="enrol-note"></p>
   </main>
 
-  <script src="data/courses.js?v=202612161217"></script>
-  <script src="data/schedule-202602.js?v=202612161217"></script>
-  <script src="data/requirements.js?v=202612161217"></script>
-  <script src="data/block-plans.js?v=202612161217"></script>
-  <script src="data/draft-ie.js?v=202612161217"></script>
-  <script src="data/algo-ie.js?v=202612161217"></script>
-  <script src="data/enrolment.js?v=202612161217"></script>
-  <script src="js/programs.js?v=202612161217"></script>
-  <script src="js/shared.js?v=202612161217"></script>
-  <script src="js/common.js?v=202612161217"></script>
-  <script src="js/plan-core.js?v=202612161217"></script>
-  <script src="js/assign.js?v=202612161217"></script>
+  <script src="data/courses.js?v=202612161229"></script>
+  <script src="data/schedule-202602.js?v=202612161229"></script>
+  <script src="data/requirements.js?v=202612161229"></script>
+  <script src="data/block-plans.js?v=202612161229"></script>
+  <script src="data/draft-ie.js?v=202612161229"></script>
+  <script src="data/algo-ie.js?v=202612161229"></script>
+  <script src="data/enrolment.js?v=202612161229"></script>
+  <script src="js/programs.js?v=202612161229"></script>
+  <script src="js/shared.js?v=202612161229"></script>
+  <script src="js/common.js?v=202612161229"></script>
+  <script src="js/plan-core.js?v=202612161229"></script>
+  <script src="js/assign.js?v=202612161229"></script>
 </body>
 </html>
