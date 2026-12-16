@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SU Planner Admin – Room assignment</title>
-  <meta name="description" content="A room for every class of the Algorithm timetable, by number of students.">
-  <link rel="stylesheet" href="css/admin.css?v=202612161259">
-  <style>.ra-short td { background: #fdecea; }</style>
+  <meta name="description" content="IE lectures with more than 80 students placed in the big rooms.">
+  <link rel="stylesheet" href="css/admin.css?v=202612161303">
+  <link rel="stylesheet" href="css/bigrooms.css?v=202612161303">
+  <style>.wk-chip.ra-ours { outline: 2px solid #111; outline-offset: -1px; font-weight: 700; } .ra-row td { background: #fff8e1; } .ra-miss { margin: 0 0 14px; padding: 10px 14px; border: 1px solid #f0c36d; border-radius: 10px; background: #fff8e1; } .ra-miss ul { margin: 6px 0 0; padding-left: 20px; }</style>
 </head>
 <body data-page="roomassign">
   <header class="topbar">
@@ -24,27 +25,29 @@
   <main>
     <section class="page-head">
       <h2>Room assignment</h2>
-      <p>Rooms for the Algorithm timetable (This semester tab). Biggest classes choose first; each class takes the smallest free room that seats its students.</p>
+      <p>The big rooms are the only limit: IE's lectures with more than 80 students (Algorithm timetable) placed in the big rooms, around the lectures that stay.</p>
     </section>
     <div id="tiles" class="tiles"></div>
     <div class="controls">
       <div id="view" class="seg" role="group" aria-label="View"></div>
     </div>
-    <div id="table"></div>
-    <p class="note">Students: lecture sections from SU's class search (13 Dec 2026); a recitation or lab group gets the course's students divided by its groups.
-      If no free room is big enough, the class is split over the biggest free rooms. Labs go first and use the lab room SU uses for that course, else another lab room.
-      Rooms: SU's teaching rooms (classrooms, TEAL rooms, auditoriums; over 18 seats). Only IE's courses are placed: other departments' classes are not counted.</p>
+    <div id="missing"></div>
+    <div id="rooms"></div>
+    <p class="note">Black outline = IE lecture placed by the algorithm; other chips = lectures of other courses that keep SU's time and room this term. Chip colour = course year.
+      Biggest lecture first; each takes the smallest big room free at all its hours that seats its students (else the biggest free one).
+      Students: SU's section with the same letter (class search, 13 Dec 2026), else the course's students divided by its sections. Recitations and labs are left out: they fit in normal rooms.
+      Big rooms = teaching rooms with 81+ seats.</p>
   </main>
 
-  <script src="data/courses.js?v=202612161259"></script>
-  <script src="data/schedule-202602.js?v=202612161259"></script>
-  <script src="data/requirements.js?v=202612161259"></script>
-  <script src="data/rooms.js?v=202612161259"></script>
-  <script src="data/enrolment.js?v=202612161259"></script>
-  <script src="data/algo-ie.js?v=202612161259"></script>
-  <script src="js/programs.js?v=202612161259"></script>
-  <script src="js/shared.js?v=202612161259"></script>
-  <script src="js/common.js?v=202612161259"></script>
-  <script src="js/roomassign.js?v=202612161259"></script>
+  <script src="data/courses.js?v=202612161303"></script>
+  <script src="data/schedule-202602.js?v=202612161303"></script>
+  <script src="data/requirements.js?v=202612161303"></script>
+  <script src="data/rooms.js?v=202612161303"></script>
+  <script src="data/enrolment.js?v=202612161303"></script>
+  <script src="data/algo-ie.js?v=202612161303"></script>
+  <script src="js/programs.js?v=202612161303"></script>
+  <script src="js/shared.js?v=202612161303"></script>
+  <script src="js/common.js?v=202612161303"></script>
+  <script src="js/roomassign.js?v=202612161303"></script>
 </body>
 </html>
