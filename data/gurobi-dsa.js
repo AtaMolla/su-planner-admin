@@ -1,0 +1,33 @@
+/* Gurobi timetable for DSA (gurobi_model.py: the Algorithm's rules as a mathematical model; objective = students x clashes).
+   optimal: proven best; else bound = the lowest score still possible, minutes = solving time. */
+window.GUROBI_ASSIGNMENT = Object.assign(window.GUROBI_ASSIGNMENT || {}, {
+  dsa: { ...{"objective": 0, "bound": 0.0, "optimal": true, "minutes": 0.0005833307902018229}, list: [
+    { code: 'CS 412', lec: { 'A': 'M13,M14,W13,W14', 'B': 'M15,M16,W15,W16' }, type: 'R', grp: ['F9'] },
+    { code: 'DSA 201', lec: { '': 'M9,M10,W9' }, type: 'R', grp: ['F14,F15', 'F16,F17', 'F10,F11'] },
+    { code: 'DSA 210', lec: { 'A': 'M9,M10,W9', 'B': 'M11,W10,W11' }, type: 'R', grp: ['F9', 'F14', 'F15', 'F16'] },
+    { code: 'MATH 203', lec: { 'A': 'M12,M13,W12', 'B': 'M14,W13,W14' }, type: 'R', grp: ['F17', 'F9', 'F10', 'F11'] },
+    { code: 'MATH 212', lec: { 'A': 'M15,M16,W15,W16', 'B': 'M11,M12,W11,W12', 'C': 'M9,M10,W9,W10', 'D': 'M13,M14,W13,W14' }, type: 'R', grp: ['F14', 'F15', 'F16', 'F17'] },
+    { code: 'MATH 306', lec: { 'A': 'M15,M16,W15', 'B': 'M17,W16,W17', 'C': 'M9,M10,W9' }, type: 'R', grp: ['F9', 'F10', 'F11', 'F14', 'F15', 'F16', 'F17'] },
+    { code: 'ECON 301', lec: { '': 'M14,W13,W14' }, type: 'R', grp: ['F9'] },
+    { code: 'OPIM 390', lec: { '': 'M15,M16,W15' }, type: 'R', grp: ['F10'] },
+    { code: 'CS 306', lec: { '': 'M17,W16,W17' }, type: 'R', grp: ['F11', 'F14'] },
+    { code: 'DSA 440', lec: { '': 'T9,T10,R9' } },
+    { code: 'ECON 494', lec: { '': 'T11,R10,R11' } },
+    { code: 'EE 311', lec: { '': 'M11,W10,W11' }, type: 'R', grp: ['F15'] },
+    { code: 'ENS 208', lec: { 'A': 'T14,R13,R14', 'B': 'T15,T16,R15' } },
+    { code: 'ENS 210', lec: { '': 'T17,R16,R17' }, type: 'L', grp: ['F16,F17'] },
+    { code: 'ENS 211', lec: { '': 'M12,M13,W12' }, type: 'R', grp: ['F10,F11', 'F16,F17'] },
+    { code: 'IE 311', lec: { 'A': 'M9,M10,W9', 'B': 'M14,W13,W14' }, type: 'R', grp: ['F10,F11', 'F14,F15'] },
+    { code: 'MATH 204', lec: { 'A': 'M15,M16,W15', 'B': 'M17,W16,W17' }, type: 'R', grp: ['F9', 'F14', 'F15'] },
+    { code: 'OPIM 302', lec: { '': 'M14,W13,W14' }, type: 'R', grp: ['F10'] },
+    { code: 'ORG 405', lec: { '': 'T12,T13,R12' } },
+    { code: 'PSIR 311', lec: { '': 'T14,R13,R14' } },
+    { code: 'PSY 202', lec: { '': 'T15,T16,R15' }, type: 'L', grp: ['F16,F17', 'F10,F11', 'F14,F15'] },
+    { code: 'CS 445', lec: { '': 'T11,R10,R11' } },
+    { code: 'ECON 401', lec: { '': 'T9,T10,R9' } },
+    { code: 'IE 305', lec: { 'A': 'M9,M10,W9', 'B': 'M11,W10,W11', 'C': 'M12,M13,W12' }, type: 'R', grp: ['F16,F17', 'F10,F11'] },
+    { code: 'IE 451', lec: { '': 'T17,R16,R17' } },
+    { code: 'OPIM 402', lec: { '': 'T12,T13,R12' } },
+    { code: 'OPIM 410', lec: { '': 'T14,R13,R14' } },
+  ] },
+});

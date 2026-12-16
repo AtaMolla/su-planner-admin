@@ -1,0 +1,31 @@
+/* Gurobi timetable for BIO (gurobi_model.py: the Algorithm's rules as a mathematical model; objective = students x clashes).
+   optimal: proven best; else bound = the lowest score still possible, minutes = solving time. */
+window.GUROBI_ASSIGNMENT = Object.assign(window.GUROBI_ASSIGNMENT || {}, {
+  bio: { ...{"objective": 371, "bound": 371.0, "optimal": true, "minutes": 0.0468833327293396}, list: [
+    { code: 'BIO 303', lec: { '': 'T9,T10,R9' }, type: 'L', grp: ['F9,F10,F11'] },
+    { code: 'BIO 321', lec: { '': 'T12,T13,R12' }, type: 'L', grp: ['F9,F10,F11'] },
+    { code: 'BIO 335', lec: { '': 'T9,T10,R9' }, type: 'L', grp: ['F9,F10,F11'] },
+    { code: 'CHEM 212', lec: { '': 'T15,T16,R15' }, type: 'L', grp: ['F14,F15'] },
+    { code: 'ENS 210', lec: { '': 'T14,R13,R14' }, type: 'L', grp: ['F14,F15'] },
+    { code: 'NS 201', lec: { '': 'T12,T13,R12' } },
+    { code: 'ENS 491', lec: {  }, type: 'R', grp: ['F16,F17', 'F14,F15', 'F10,F11'] },
+    { code: 'BIO 363', lec: { '': 'M12,M13,W12' } },
+    { code: 'BIO 407', lec: { '': 'M14,W13,W14' } },
+    { code: 'BIO 421', lec: { '': 'T12,T13,R12' }, type: 'L', grp: ['F9,F10,F11'] },
+    { code: 'BIO 423', lec: { '': 'M15,M16,W15' } },
+    { code: 'BIO 444', lec: { '': 'M17,W16,W17' } },
+    { code: 'CHEM 301', lec: { '': 'T9,T10,R9' }, type: 'L', grp: ['F9,F10,F11'] },
+    { code: 'CS 201', lec: { 'A': 'M9,M10,W9', 'B': 'M11,W10,W11' }, type: 'R', grp: ['F14,F15', 'F16,F17', 'F9,F10'] },
+    { code: 'CS 204', lec: { '': 'T11,R10,R11' }, type: 'L', grp: ['F16,F17', 'F9,F10', 'F14,F15'] },
+    { code: 'ENS 202', lec: { '': 'M11,W10,W11' }, type: 'R', grp: ['F16,F17'] },
+    { code: 'ENS 205', lec: { '': 'M9,M10,W9' }, type: 'R', grp: ['F16,F17', 'F9,F10', 'F14,F15'] },
+    { code: 'MATH 203', lec: { 'A': 'M12,M13,W12', 'B': 'M15,M16,W15' }, type: 'R', grp: ['F15', 'F17', 'F11', 'F14'] },
+    { code: 'MATH 204', lec: { 'A': 'M15,M16,W15', 'B': 'M11,W10,W11' }, type: 'R', grp: ['F11', 'F14', 'F16'] },
+    { code: 'MATH 306', lec: { 'A': 'M15,M16,W15', 'B': 'M17,W16,W17', 'C': 'M14,W13,W14' }, type: 'R', grp: ['F14', 'F15', 'F17', 'F9', 'F16', 'F10', 'F11'] },
+    { code: 'PHYS 303', lec: { '': 'T17,R16,R17' } },
+    { code: 'BIO 306', lec: { '': 'T17,R16,R17' }, type: 'L', grp: ['F15,F16,F17'] },
+    { code: 'CS 300', lec: { '': 'M15,M16,W15' }, type: 'R', grp: ['F15,F16', 'F9,F10'] },
+    { code: 'CS 301', lec: { '': 'M15,M16,W15' }, type: 'R', grp: ['F9', 'F11'] },
+    { code: 'CS 306', lec: { '': 'M17,W16,W17' }, type: 'R', grp: ['F14', 'F16'] },
+  ] },
+});

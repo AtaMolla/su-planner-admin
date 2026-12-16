@@ -1,0 +1,32 @@
+/* Gurobi timetable for ME (gurobi_model.py: the Algorithm's rules as a mathematical model; objective = students x clashes).
+   optimal: proven best; else bound = the lowest score still possible, minutes = solving time. */
+window.GUROBI_ASSIGNMENT = Object.assign(window.GUROBI_ASSIGNMENT || {}, {
+  me: { ...{"objective": 97, "bound": 76.0, "optimal": false, "minutes": 20.000566669305165}, list: [
+    { code: 'CS 201', lec: { 'A': 'M17,W16,W17', 'B': 'M15,M16,W15' }, type: 'R', grp: ['F16,F17', 'F9,F10', 'F14,F15'] },
+    { code: 'CS 412', lec: { 'A': 'M9,M10,W9,W10', 'B': 'M15,M16,W15,W16' }, type: 'R', grp: ['F15'] },
+    { code: 'ENS 203', lec: { '': 'M12,M13,W12' }, type: 'R', grp: ['F9', 'F11'] },
+    { code: 'ENS 204', lec: { '': 'M9,M10,W9' }, type: 'R', grp: ['F16,F17', 'F10,F11'] },
+    { code: 'MATH 212', lec: { 'A': 'M11,M12,W11,W12', 'B': 'M15,M16,W15,W16', 'C': 'M9,M10,W9,W10', 'D': 'M13,M14,W13,W14' }, type: 'R', grp: ['F11', 'F15', 'F9', 'F14'] },
+    { code: 'ME 301', lec: { '': 'M9,M10,W9' }, type: 'R', grp: ['F9'] },
+    { code: 'ME 303', lec: { '': 'T12,T13,R12' }, type: 'L', grp: ['F16,F17', 'F10,F11', 'F14,F15'] },
+    { code: 'ME 425', lec: { '': 'M17,W16,W17' }, type: 'L', grp: ['F14,F15', 'F16,F17'] },
+    { code: 'PHYS 113', lec: { 'A': 'T12,T13,R12', 'B': 'M15,M16,W15' }, type: 'L', grp: ['F14,F15', 'F9,F10', 'F16,F17'] },
+    { code: 'ENS 491', lec: {  }, type: 'R', grp: ['F16,F17', 'F14,F15', 'F10,F11'] },
+    { code: 'CS 204', lec: { '': 'T11,R10,R11' }, type: 'L', grp: ['F16,F17', 'F14,F15', 'F10,F11'] },
+    { code: 'CS 303', lec: { 'A': 'T15,T16,R15', 'B': 'T12,T13,R12' }, type: 'L', grp: ['F16,F17', 'F16,F17', 'F9,F10', 'F14,F15', 'F14,F15'] },
+    { code: 'EE 321', lec: { '': 'T15,T16,R15' }, type: 'L', grp: ['F16,F17', 'F14,F15'] },
+    { code: 'EE 407', lec: { '': 'M12,M13,W12' }, type: 'L', grp: ['F9,F10,F11', 'F15,F16,F17', 'F15,F16,F17', 'F15,F16,F17', 'F9,F10,F11', 'F9,F10,F11'] },
+    { code: 'EE 423', lec: { '': 'M14,W13,W14' }, type: 'L', grp: ['F10,F11'] },
+    { code: 'ENS 202', lec: { '': 'M15,M16,W15' }, type: 'R', grp: ['F16,F17'] },
+    { code: 'ENS 205', lec: { '': 'M11,W10,W11' }, type: 'R', grp: ['F14,F15', 'F10,F11', 'F16,F17'] },
+    { code: 'ENS 207', lec: { '': 'M14,W13,W14' }, type: 'R', grp: ['F10,F11'] },
+    { code: 'ENS 209', lec: { '': 'T14,R13,R14' }, type: 'L', grp: ['F14,F15', 'F16,F17'] },
+    { code: 'ENS 211', lec: { '': 'M17,W16,W17' }, type: 'R', grp: ['F16,F17', 'F10,F11'] },
+    { code: 'IE 309', lec: { '': 'M11,W10,W11' }, type: 'R', grp: ['F10,F11', 'F14,F15'] },
+    { code: 'ME 307', lec: { '': 'M14,W13,W14' }, type: 'R', grp: ['F10,F11'] },
+    { code: 'ME 308', lec: { '': 'T9,T10,R9' }, type: 'L', grp: ['F9,F10,F11', 'F15,F16,F17', 'F9,F10,F11', 'F14,F15,F16'] },
+    { code: 'ME 405', lec: { '': 'T17,R16,R17' } },
+    { code: 'ME 435', lec: { '': 'T17,R16,R17' } },
+    { code: 'ME 408', lec: { '': 'T9,T10,R9' } },
+  ] },
+});

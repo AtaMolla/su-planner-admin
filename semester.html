@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SU Planner Admin – This semester</title>
   <meta name="description" content="SU's timetable this semester for IE's and CS's courses, scored by clashes and number of students.">
-  <link rel="stylesheet" href="css/admin.css?v=202612161729">
-  <link rel="stylesheet" href="css/assign.css?v=202612161729">
+  <link rel="stylesheet" href="css/admin.css?v=202612161853">
+  <link rel="stylesheet" href="css/assign.css?v=202612161853">
 </head>
 <body data-page="semester">
   <header class="topbar">
@@ -25,9 +25,10 @@
     <section class="page-head">
       <h2>This semester: <span id="prog-name">IE</span> courses at SU</h2>
       <div id="program" class="seg" role="group" aria-label="Program"></div>
-      <p id="prog-lead">SU's own Fall 2026-2027 times for IE's required courses and core electives, scored against our Gurobi draft and the Algorithm timetable (classes placed one by one in rounds, no solver). Only courses open this semester are here.</p>
+      <p id="prog-lead">SU's own Fall 2026-2027 times for IE's required courses and core electives, scored against our old Gurobi draft, the Algorithm timetable and Gurobi (classes placed one by one in rounds, no solver). Only courses open this semester are here.</p>
     </section>
     <div id="tiles" class="tiles"></div>
+    <p id="gurobi-note" class="small"></p>
     <p><b>Score = sum over courses of (students in the course × its clashes).</b> Lower is better; 0 means no clashes.</p>
     <p class="small muted">A clash is a course of the same year that a student could take in the same term but can't, because every choice of sections meets.
       Point at a number of clashes to see which courses.</p>
@@ -50,29 +51,42 @@
     <p class="note" id="enrol-note"></p>
   </main>
 
-  <script src="data/courses.js?v=202612161729"></script>
-  <script src="data/schedule-202602.js?v=202612161729"></script>
-  <script src="data/requirements.js?v=202612161729"></script>
-  <script src="data/block-plans.js?v=202612161729"></script>
-  <script src="data/draft-ie.js?v=202612161729"></script>
-  <script src="data/algo-ie.js?v=202612161729"></script>
-  <script src="data/algo-cs.js?v=202612161729"></script>
-  <script src="data/algo-combined.js?v=202612161729"></script>
-  <script src="data/algo-dsa.js?v=202612161729"></script>
-  <script src="data/algo-ee.js?v=202612161729"></script>
-  <script src="data/algo-mat.js?v=202612161729"></script>
-  <script src="data/algo-me.js?v=202612161729"></script>
-  <script src="data/algo-bio.js?v=202612161729"></script>
-  <script src="data/algo-econ.js?v=202612161729"></script>
-  <script src="data/algo-psir.js?v=202612161729"></script>
-  <script src="data/algo-psy.js?v=202612161729"></script>
-  <script src="data/algo-vacd.js?v=202612161729"></script>
-  <script src="data/algo-mgmt.js?v=202612161729"></script>
-  <script src="data/enrolment.js?v=202612161729"></script>
-  <script src="js/programs.js?v=202612161729"></script>
-  <script src="js/shared.js?v=202612161729"></script>
-  <script src="js/common.js?v=202612161729"></script>
-  <script src="js/plan-core.js?v=202612161729"></script>
-  <script src="js/assign.js?v=202612161729"></script>
+  <script src="data/courses.js?v=202612161853"></script>
+  <script src="data/schedule-202602.js?v=202612161853"></script>
+  <script src="data/requirements.js?v=202612161853"></script>
+  <script src="data/block-plans.js?v=202612161853"></script>
+  <script src="data/draft-ie.js?v=202612161853"></script>
+  <script src="data/algo-ie.js?v=202612161853"></script>
+  <script src="data/algo-cs.js?v=202612161853"></script>
+  <script src="data/algo-combined.js?v=202612161853"></script>
+  <script src="data/algo-dsa.js?v=202612161853"></script>
+  <script src="data/algo-ee.js?v=202612161853"></script>
+  <script src="data/algo-mat.js?v=202612161853"></script>
+  <script src="data/algo-me.js?v=202612161853"></script>
+  <script src="data/algo-bio.js?v=202612161853"></script>
+  <script src="data/algo-econ.js?v=202612161853"></script>
+  <script src="data/algo-psir.js?v=202612161853"></script>
+  <script src="data/algo-psy.js?v=202612161853"></script>
+  <script src="data/algo-vacd.js?v=202612161853"></script>
+  <script src="data/algo-mgmt.js?v=202612161853"></script>
+  <script src="data/gurobi-ie.js?v=202612161853"></script>
+  <script src="data/gurobi-cs.js?v=202612161853"></script>
+  <script src="data/gurobi-combined.js?v=202612161853"></script>
+  <script src="data/gurobi-dsa.js?v=202612161853"></script>
+  <script src="data/gurobi-ee.js?v=202612161853"></script>
+  <script src="data/gurobi-mat.js?v=202612161853"></script>
+  <script src="data/gurobi-me.js?v=202612161853"></script>
+  <script src="data/gurobi-bio.js?v=202612161853"></script>
+  <script src="data/gurobi-econ.js?v=202612161853"></script>
+  <script src="data/gurobi-psir.js?v=202612161853"></script>
+  <script src="data/gurobi-psy.js?v=202612161853"></script>
+  <script src="data/gurobi-vacd.js?v=202612161853"></script>
+  <script src="data/gurobi-mgmt.js?v=202612161853"></script>
+  <script src="data/enrolment.js?v=202612161853"></script>
+  <script src="js/programs.js?v=202612161853"></script>
+  <script src="js/shared.js?v=202612161853"></script>
+  <script src="js/common.js?v=202612161853"></script>
+  <script src="js/plan-core.js?v=202612161853"></script>
+  <script src="js/assign.js?v=202612161853"></script>
 </body>
 </html>

@@ -75,9 +75,10 @@
     }
     return out;
   }
-  const TABLES = SEMESTER ? { su: fromSU(), ...(draft ? { draft } : {}), algo: fromList(window.ALGO_ASSIGNMENT[PROG]) } : { draft, now: fromPlans() };
+  const GUROBI = SEMESTER && window.GUROBI_ASSIGNMENT?.[PROG];       // gurobi_model.py: the Algorithm's rules solved exactly
+  const TABLES = SEMESTER ? { su: fromSU(), ...(draft ? { draft } : {}), algo: fromList(window.ALGO_ASSIGNMENT[PROG]), ...(GUROBI ? { gurobi: fromList(GUROBI.list) } : {}) } : { draft, now: fromPlans() };
   const BASE = SEMESTER ? 'su' : 'now';
-  const VIEWS = (SEMESTER ? [['su', 'SU this semester'], ['draft', 'Our draft (Gurobi)'], ['algo', 'Algorithm']] : [['draft', 'Draft'], ['now', 'Block plans today']]).filter(([v]) => TABLES[v]);
+  const VIEWS = (SEMESTER ? [['su', 'SU this semester'], ['draft', 'Old Gurobi draft (older rules)'], ['algo', 'Algorithm'], ['gurobi', 'Gurobi']] : [['draft', 'Draft'], ['now', 'Block plans today']]).filter(([v]) => TABLES[v]);
   const NEW = VIEWS.map((v) => v[0]).filter((v) => v !== BASE);     // the timetables compared with BASE
 
   // Demand: students in each course this semester (data/enrolment.js). Courses that aren't open have none and are left out.
@@ -217,6 +218,12 @@
     const cell = (r) => `<td${r.clashes.length ? ` title="${esc(r.clashes.join(', '))}"` : ''}>${r.clashes.length}</td><td>${num(r.score)}</td>`;
     $('tiles').innerHTML = [[NAME.su, num(su.total)], ...ours.map((o) => [NAME[o.t], num(o.total) + lower(o.total)])]
       .map(([l, v]) => `<div class="tile"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+    if (GUROBI) {
+      const t = GUROBI.minutes < 1 ? `${Math.max(1, Math.round(GUROBI.minutes * 60))} s` : `${Math.round(GUROBI.minutes)} min`;
+      $('gurobi-note').innerHTML = GUROBI.optimal
+        ? `<b>Gurobi: proven optimal</b> (${t}). No timetable under these rules can score lower than ${num(GUROBI.objective)}.`
+        : `<b>Gurobi: best found in ${t}, not proven optimal.</b> The best possible score is somewhere between ${num(Math.ceil(GUROBI.bound - 1e-6))} and ${num(GUROBI.objective)} (gap ${Math.round(100 * (GUROBI.objective - GUROBI.bound) / GUROBI.objective)}%).`;
+    }
     const heads = ['su', ...NEW].map((t) => `<th colspan="2">${esc(NAME[t])}</th>`).join('');
     $('objective').innerHTML = `<div class="table-wrap"><table class="data as-score"><thead><tr><th rowspan="2">Course</th><th rowspan="2">Students</th>${heads}</tr><tr>${'<th>Clashes</th><th>Score</th>'.repeat(1 + NEW.length)}</tr></thead><tbody>${[...su.rows].sort((a, b) => b.score - a.score || b.demand - a.demand).map((r) => `<tr><td>${chip(r.code, '', '')}</td><td>${r.demand ? num(r.demand) : 'not listed'}</td>${cell(r)}${ours.map((o) => cell(o.by.get(r.code))).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Total</th><th></th><th></th><th>${num(su.total)}</th>${ours.map((o) => `<th></th><th>${num(o.total)}</th>`).join('')}</tr></tfoot></table></div>`;
   }
@@ -277,8 +284,8 @@
       .map(([p, l]) => `<a href="?p=${p}"${p === PROG ? ' aria-current="true"' : ''}>${p === 'combined' ? 'Combined' : l}</a>`).join('');
     $('prog-name').textContent = COMBINED ? 'Combined schedules, all programs\'' : PROGRAMS[PROG];
     $('prog-lead').textContent = COMBINED
-      ? `All ${MEMBERS.length} programs' required courses and core electives in one timetable: SU's own Fall 2026-2027 times against the Algorithm timetable (classes placed one by one in rounds, no solver). A course is required if any program requires it (CS 300: IE core elective, CS required) and is placed early. A pair counts if it counts in some program. Each program's own timetable is not changed. Only courses open this semester are here.`
-      : `SU's own Fall 2026-2027 times for ${PROGRAMS[PROG]}'s required courses and core electives, scored against ${DRAFT ? 'our Gurobi draft and ' : ''}the Algorithm timetable (classes placed one by one in rounds, no solver). Only courses open this semester are here.`;
+      ? `All ${MEMBERS.length} programs' required courses and core electives in one timetable: SU's own Fall 2026-2027 times against the Algorithm timetable (classes placed one by one in rounds, no solver) and Gurobi (the same rules solved exactly). A course is required if any program requires it (CS 300: IE core elective, CS required) and is placed early. A pair counts if it counts in some program. Each program's own timetable is not changed. Only courses open this semester are here.`
+      : `SU's own Fall 2026-2027 times for ${PROGRAMS[PROG]}'s required courses and core electives, scored against ${DRAFT ? 'our old Gurobi draft (older rules), ' : ''}the Algorithm timetable (classes placed one by one in rounds, no solver)${GUROBI ? ' and Gurobi (the same rules as a mathematical model, solved exactly)' : ''}. Only courses open this semester are here.`;
   }
   function render() {
     $('view').innerHTML = VIEWS.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === state.table}">${l}</button>`).join('');
