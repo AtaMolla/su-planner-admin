@@ -15,6 +15,7 @@
   const SEMESTER = document.body.dataset.page === 'semester';
   // program: ?p=cs in the address, else the last one picked; the Assignment tab is IE only
   const PROGRAMS = { ie: 'IE', cs: 'CS', combined: 'IE + CS' };
+  for (const f of window.SU_PROGRAMS.faculties) for (const g of f.programs) if (!PROGRAMS[g.id]) PROGRAMS[g.id] = g.id.toUpperCase();   // the other programs
   const ask = new URLSearchParams(location.search).get('p');
   const PROG = !SEMESTER ? 'ie' : PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
   if (SEMESTER) A.save('program', PROG);
@@ -22,7 +23,7 @@
   const LIST = DRAFT || window.ALGO_ASSIGNMENT[PROG];
   const CODES = LIST.map((c) => c.code);
   const CORE = new Set(LIST.filter((c) => c.core).map((c) => c.code));
-  const EXAMPLE = PROG === 'cs' ? ['CS 201', 'MATH 203', 'MATH 212', 'PHYS 113'] : ['DSA 201', 'ENS 209', 'IE 303', 'MATH 203', 'PHYS 113'];
+  const EXAMPLE = PROG === 'cs' ? ['CS 201', 'MATH 203', 'MATH 212', 'PHYS 113'] : ['ie', 'combined'].includes(PROG) ? ['DSA 201', 'ENS 209', 'IE 303', 'MATH 203', 'PHYS 113'] : LIST.filter((c) => !c.core).slice(0, 4).map((c) => c.code);
   const STATUS = Object.fromEntries(LIST.filter((c) => c.progs).map((c) => [c.code, c.progs]));   // Combined: required or core in each program
 
   const slots = (text) => text.split(',').map((x) => DAY.indexOf(x[0]) * ROWS + Number(x.slice(1)) - 8);
@@ -283,7 +284,7 @@
     if (SEMESTER) {
       renderObjective();
       const noCount = CODES.filter((c) => !SHOWN.includes(c));
-      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date}${window.ENROLMENT.added ? ` (sections read later: ${[...new Set(Object.values(window.ENROLMENT.added))].join(', ')})` : ''} (SU's class search), from all programs, not only ${PROGRAMS[PROG]}. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. ${DRAFT ? 'The draft has' : 'The Algorithm timetable has'} SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses)${DRAFT ? '' : '; courses IE also has use the same sections and groups as in IE'}.${COMBINED ? ' Combined: years and pairs are worked out in each program on its own; a course shows in its lower year; "Required" = required in IE or CS, "Core electives" = core in every program that has it.' : ''}`;
+      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date}${window.ENROLMENT.added ? ` (sections read later: ${[...new Set(Object.values(window.ENROLMENT.added))].join(', ')})` : ''} (SU's class search), from all programs, not only ${PROGRAMS[PROG]}. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. ${DRAFT ? 'The draft has' : 'The Algorithm timetable has'} SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses)${DRAFT ? '' : `; courses IE also has use the same sections and groups as in IE${PROG === 'cs' || COMBINED ? '' : ' (then those CS has, as in CS)'}`}.${COMBINED ? ' Combined: years and pairs are worked out in each program on its own; a course shows in its lower year; "Required" = required in IE or CS, "Core electives" = core in every program that has it.' : ''}`;
     }
   }
   $('view').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) { state.table = b.dataset.v; render(); $('view').querySelector(`[data-v="${state.table}"]`).focus(); } });

@@ -13,6 +13,7 @@
   const HOURS_PER_ROOM = 5 * GRID_ROWS - 2;                  // minus the Friday 12:40–14:30 break
   const data = window.COURSE_DATA;
   const PROGRAMS = { ie: 'IE', cs: 'CS', combined: 'IE + CS' };
+  for (const f of window.SU_PROGRAMS.faculties) for (const g of f.programs) if (!PROGRAMS[g.id]) PROGRAMS[g.id] = g.id.toUpperCase();   // the other programs
   const ask = new URLSearchParams(location.search).get('p');
   const PROG = PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
   A.save('program', PROG);                                   // the same choice as on This semester
