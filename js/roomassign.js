@@ -56,6 +56,7 @@
     .sort((a, b) => b.seats - a.seats || a.id.localeCompare(b.id));
   const isBig = new Map(bigRooms.map((r) => [r.id, r]));
 
+  const who = (code, sec, type) => (type ? { by: '', byAll: '' } : { by: window.SUTeach.short(code, sec), byAll: window.SUTeach.full(code, sec) });   // the lecture's instructors now
   const uses = [];                                         // the kept classes and this program's lectures: other courses are left out on purpose
 
   // ---------- kept as SU has them: HUM 201/202, SPS 303; with ?f=su also 100-level and lower courses (PHYS 113 is in the timetables) ----------
@@ -71,7 +72,7 @@
     for (const [room, hrs] of byRoom) {
       uses.push({
         kept: true, room, slots: hrs.sort((a, b) => a - b), year: yearOf(c.code), students: window.SECTION_QUOTA?.quota[s.crn] || 0,
-        label: `${c.code}${s.group === '0' ? '' : ` ${s.group}`}`, name: `${A.courseName(c.code) || c.name}${k.type ? ` (${KIND[k.type] || k.type})` : ''}`,
+        label: `${c.code}${s.group === '0' ? '' : ` ${s.group}`}`, name: `${A.courseName(c.code) || c.name}${k.type ? ` (${KIND[k.type] || k.type})` : ''}`, ...who(c.code, s.group, k.type),
       });
     }
   }
@@ -86,7 +87,7 @@
     for (const [sec, t] of secs) {
       const same = su.find((s) => s.group === sec);         // SU's section with this letter, if there is one
       const students = secs.length === 1 ? total : (same && enrolled(same.crn)) || Math.ceil(total / secs.length);
-      if (students >= LARGE) LECTURES.push({ label: `${c.code}${sec && sec !== '0' ? ` ${sec}` : ''}`, name: A.courseName(c.code) || c.code, year: yearOf(c.code), slots: slots(t), students });
+      if (students >= LARGE) LECTURES.push({ label: `${c.code}${sec && sec !== '0' ? ` ${sec}` : ''}`, name: A.courseName(c.code) || c.code, year: yearOf(c.code), slots: slots(t), students, ...who(c.code, sec) });
     }
   }
 
@@ -284,7 +285,7 @@
   document.querySelectorAll('.prog-own').forEach((x) => { x.textContent = FIRST ? 'First-year courses\'' : PROG === 'combined' ? "All programs'" : `${NAME}'s`; });
   const state = { view: A.remember('roomassign-view', 'week') };
   const isBreak = (d, r) => d === 4 && (r === 4 || r === 5);
-  const chip = (s, room) => `<span class="wk-chip ${s.kept ? 'kept' : `y${s.year}`}${!s.kept && s.students > room.seats ? ' oq' : ''}">${esc(s.label)}</span>`;
+  const chip = (s, room) => `<span class="wk-chip ${s.kept ? 'kept' : `y${s.year}`}${!s.kept && s.students > room.seats ? ' oq' : ''}">${esc(s.label)}${s.by ? `<small>${esc(s.by)}</small>` : ''}</span>`;
   function weekGrid(room, own) {
     let html = '<div class="wk"><div class="wk-h"></div>' + A.DAY_NAMES.map((d) => `<div class="wk-h">${d}</div>`).join('');
     for (let r = 0; r < GRID_ROWS; r++) {
@@ -292,7 +293,7 @@
       for (let d = 0; d < 5; d++) {
         const here = own.filter((s) => s.slots.includes(d * ROWS + r));
         const tip = `<b>${room.id} · ${A.DAY_NAMES[d]} ${A.rowStart(r)}–${A.rowEnd(r)}</b><br>`
-          + (here.length ? here.map((s) => `${esc(s.label)} · ${s.kept ? `stays as at SU${s.students ? `, quota ${s.students}` : ''}` : `${s.students} students${s.where ? ` · ${esc(s.where)}` : ''}`} · ${esc(s.name)}`).join('<br>') : 'Free');
+          + (here.length ? here.map((s) => `${esc(s.label)} · ${s.kept ? `stays as at SU${s.students ? `, quota ${s.students}` : ''}` : `${s.students} students${s.where ? ` · ${esc(s.where)}` : ''}`} · ${esc(s.name)}${s.byAll ? ` · ${esc(s.byAll)}` : ''}`).join('<br>') : 'Free');
         html += `<div class="wk-c ${here.length > 1 ? 'over' : here.length ? 'some' : isBreak(d, r) ? 'brk' : ''}" data-tip="${esc(tip)}">`
           + (isBreak(d, r) && !here.length ? '<span class="wk-brk">break</span>' : '') + here.map((s) => chip(s, room)).join('') + '</div>';
       }
@@ -318,7 +319,7 @@
       const hours = own.reduce((h, s) => h + s.slots.length, 0);
       const cat = room.seats >= VERY_LARGE ? '<span class="br-cat vl">Very large</span>' : '<span class="br-cat l">Large</span>';
       const rows = own.map((s) => `<tr><td class="nowrap"><span class="yr-dot ${s.kept ? 'kept' : `y${s.year}`}"></span><b>${esc(s.label)}</b></td>
-          <td class="c-name cname">${esc(s.name)}${s.where ? ` <span class="small muted">${esc(s.where)}</span>` : ''}</td><td class="num">${s.kept ? 'as at SU' : s.students}</td>
+          <td class="c-name cname">${esc(s.name)}${s.where ? ` <span class="small muted">${esc(s.where)}</span>` : ''}</td><td class="c-who small">${esc(s.byAll)}</td><td class="num">${s.kept ? 'as at SU' : s.students}</td>
           <td class="c-time small">${esc(A.slotsLabel(s.slots))}</td></tr>`).join('');
       return `<section class="card br-card">
         <div class="br-head"><h3 class="br-name">${esc(room.id)} <small>${room.seats} seats · ${esc(room.type)}</small></h3>${cat}
@@ -327,7 +328,7 @@
           <span class="meter"><i style="width:${Math.min(100, Math.round((hours / HOURS_PER_ROOM) * 100))}%"></i></span>
           <b>${hours} h</b><span>of ${HOURS_PER_ROOM} h</span></div>
         ${state.view === 'week' ? weekGrid(room, own) : own.length ? `<div class="table-wrap" style="border:0;border-radius:0"><table class="data">
-          <thead><tr><th>Class</th><th class="c-name">Course name</th><th class="num">Students</th><th class="c-time">Time</th></tr></thead><tbody>${rows}</tbody></table></div>`
+          <thead><tr><th>Class</th><th class="c-name">Course name</th><th class="c-who">Instructor</th><th class="num">Students</th><th class="c-time">Time</th></tr></thead><tbody>${rows}</tbody></table></div>`
           : '<p class="br-empty">Nothing held here.</p>'}
       </section>`;
     }).join('');
@@ -350,7 +351,7 @@
       const where = new Set(rooms).size > 1 ? days.map((d, i) => `${A.DAY_NAMES[Math.floor(d[0] / ROWS)]} in ${rooms[i] || 'no room'}`).join(', ') : '';
       for (const id of new Set(rooms.filter(Boolean))) {
         const kind = row[2] ? ` (${row[2]})` : '';
-        all.push({ kept, code, room: id, slots: kept ? hrs : days.filter((_, i) => rooms[i] === id).flat(), year: yearOf(code), students, label: label(row), name: `${A.courseName(code) || code}${kind}`, where });
+        all.push({ kept, code, room: id, slots: kept ? hrs : days.filter((_, i) => rooms[i] === id).flat(), year: yearOf(code), students, label: label(row), name: `${A.courseName(code) || code}${kind}`, where, ...who(code, row[1], row[2]) });
       }
     };
     ALL.rows.forEach((r) => add(r, false));
@@ -371,11 +372,12 @@
     const buildings = ['FASS', 'FENS', 'SBS', 'UC', ...(ALL.extra.length ? ['Other'] : [])];
     const view = { building: A.remember('rooms-building', 'FASS'), find: '' };
     if (!buildings.includes(view.building)) view.building = 'FASS';
+    const plain = (t) => t.toLocaleUpperCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/İ/g, 'I');       // Kılıç = KILIC
     const draw = () => {
       A.save('roomassign-view', state.view); A.save('rooms-building', view.building);
       $('#view').innerHTML = [['week', 'Week grid'], ['list', 'List']].map(([id, l]) => `<button type="button" data-view="${id}" aria-pressed="${id === state.view}">${l}</button>`).join('');
       $('#building').innerHTML = buildings.map((b) => `<button type="button" data-b="${b}" aria-pressed="${!view.find && b === view.building}">${b}</button>`).join('');
-      const has = (s) => s.label.toUpperCase().startsWith(view.find) || s.room.toUpperCase().includes(view.find);
+      const has = (s) => s.label.toUpperCase().startsWith(view.find) || s.room.toUpperCase().includes(view.find) || plain(s.byAll).includes(plain(view.find));
       const rooms = [...seats.values()].filter((r) => (view.find ? all.some((s) => s.room === r.id && has(s)) : r.building === view.building && used.has(r.id)))
         .sort((a, b) => b.seats - a.seats || a.id.localeCompare(b.id));
       const idle = view.find ? [] : [...seats.values()].filter((r) => r.building === view.building && !used.has(r.id));
@@ -383,10 +385,10 @@
         const own = all.filter((s) => s.room === room.id).sort((a, b) => a.slots[0] - b.slots[0]);
         const hours = own.reduce((h, s) => h + s.slots.length, 0);
         const rows = own.map((s) => `<tr${view.find && has(s) ? ' class="hit"' : ''}><td class="nowrap"><span class="yr-dot ${s.kept ? 'kept' : `y${s.year}`}"></span><b>${esc(s.label)}</b></td>
-          <td class="c-name cname">${esc(s.name)}${s.where ? ` <span class="small muted">${esc(s.where)}</span>` : ''}</td><td class="num">${s.kept ? 'as at SU' : s.students}</td><td class="c-time small">${esc(A.slotsLabel(s.slots))}</td></tr>`).join('');
+          <td class="c-name cname">${esc(s.name)}${s.where ? ` <span class="small muted">${esc(s.where)}</span>` : ''}</td><td class="c-who small">${esc(s.byAll)}</td><td class="num">${s.kept ? 'as at SU' : s.students}</td><td class="c-time small">${esc(A.slotsLabel(s.slots))}</td></tr>`).join('');
         return `<section class="card br-card"><div class="br-head"><h3 class="br-name">${esc(room.id)} <small>${room.seats ? `${room.seats} seats · ` : ''}${esc(room.type)}</small></h3><span class="br-count">${own.length} classes</span></div>
           <div class="br-hours"><span>Hours in use a week:</span><span class="meter"><i style="width:${Math.min(100, Math.round((hours / HOURS_PER_ROOM) * 100))}%"></i></span><b>${hours} h</b><span>of ${HOURS_PER_ROOM} h</span></div>
-          ${state.view === 'week' ? weekGrid(room.seats ? room : { ...room, seats: Infinity }, own) : `<div class="table-wrap" style="border:0;border-radius:0"><table class="data"><thead><tr><th>Class</th><th class="c-name">Course name</th><th class="num">Students</th><th class="c-time">Time</th></tr></thead><tbody>${rows}</tbody></table></div>`}</section>`;
+          ${state.view === 'week' ? weekGrid(room.seats ? room : { ...room, seats: Infinity }, own) : `<div class="table-wrap" style="border:0;border-radius:0"><table class="data"><thead><tr><th>Class</th><th class="c-name">Course name</th><th class="c-who">Instructor</th><th class="num">Students</th><th class="c-time">Time</th></tr></thead><tbody>${rows}</tbody></table></div>`}</section>`;
       }).join('') || '<p class="br-empty">Nothing found.</p>') + (idle.length ? `<p class="small muted">Not used: ${esc(idle.map((r) => r.id).join(', '))}.</p>` : '');
     };
     $('#building').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (b) { view.building = b.dataset.b; view.find = ''; $('#find').value = ''; draw(); } });

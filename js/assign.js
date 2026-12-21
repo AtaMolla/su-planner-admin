@@ -202,7 +202,8 @@
   }
 
   // ---------- page ----------
-  const state = { table: VIEWS[0][0], pick: new Set(EXAMPLE), earlier: false };
+  const state = { table: VIEWS[0][0], pick: new Set(EXAMPLE), earlier: false, who: A.remember('week-instructors', 'yes') === 'yes' };
+  const T = SEMESTER ? window.SUTeach : null;                        // who teaches each lecture now (js/instructors.js)
   const isNew = (code, kind, o) => !TABLES[BASE].get(code)[kind].some((x) => keyOf(x.hrs) === keyOf(o.hrs));
   const mark = (code, kind, o) => (state.table !== BASE && isNew(code, kind, o) ? ' <span class="badge warn">New</span>' : '');
 
@@ -240,10 +241,10 @@
   }
   function courseTable(codes) {
     const table = TABLES[state.table];
-    return `<div class="table-wrap"><table class="data"><thead><tr><th>Course</th><th>Lecture</th><th>Recitation or lab (one of these)</th></tr></thead><tbody>${codes.map((code) => {
+    return `<div class="table-wrap"><table class="data"><thead><tr><th>Course</th><th>Lecture${T ? ' and instructor' : ''}</th><th>Recitation or lab (one of these)</th></tr></thead><tbody>${codes.map((code) => {
       const c = table.get(code);
       return `<tr><td>${chip(code, '', '')}<div class="small muted">${esc(SUPlan.info(code).name)}${STATUS[code] ? ` · ${esc(Object.entries(STATUS[code]).map(([p, k]) => `${PROGRAMS[p]} ${k === 'req' ? 'required' : k === 'area' ? 'area elective' : k === 'free' ? 'free elective' : 'core'}`).join(', '))}` : ''}</div></td>`
-        + `<td>${c.lec.map((l) => `<div>${l.sec ? `<b>${esc(l.sec)}</b> ` : ''}${esc(label(l.hrs))}${mark(code, 'lec', l)}</div>`).join('') || '–'}</td>`
+        + `<td>${c.lec.map((l) => `<div>${l.sec ? `<b>${esc(l.sec)}</b> ` : ''}${esc(label(l.hrs))}${mark(code, 'lec', l)}${T ? ` <span class="small muted">${esc(T.full(code, l.sec) || 'no instructor listed')}</span>` : ''}</div>`).join('') || '–'}</td>`
         + `<td>${c.grp.map((g) => `<div>${esc(TYPE[g.type] || g.type)}${g.sec ? ` <b>${esc(g.sec)}</b>` : ''}: ${esc(label(g.hrs))}${mark(code, 'grp', g)}</div>`).join('') || '–'}</td></tr>`;
     }).join('')}</tbody></table></div>`;
   }
@@ -256,7 +257,8 @@
     }
     return `${h}</tbody></table></div>`;
   }
-  const chip = (code, sec, type) => `<div class="as-chip" data-c="${esc(code)}" style="${STYLE.get(code)}">${esc(code)}${sec ? `-${esc(sec)}` : ''}${type ? ` <i>${esc((TYPE[type] || type).toLowerCase())}</i>` : ''} (${demand.get(code) || 0})</div>`;
+  // who: the lecture section whose instructor is written in the chip
+  const chip = (code, sec, type, who) => `<div class="as-chip" data-c="${esc(code)}"${who ? ` title="${esc(T.full(code, who) || 'No instructor listed')}"` : ''} style="${STYLE.get(code)}">${esc(code)}${sec ? `-${esc(sec)}` : ''}${type ? ` <i>${esc((TYPE[type] || type).toLowerCase())}</i>` : ''} (${demand.get(code) || 0})${who && T.short(code, who) ? `<small>${esc(T.short(code, who))}</small>` : ''}</div>`;
   function renderYears() {
     const table = TABLES[state.table];
     const open = new Set([...document.querySelectorAll('#years details[open]')].map((d) => d.dataset.y));
@@ -268,10 +270,29 @@
         + `<p class="small muted">${own.length === 1 ? '1 course opens' : `${own.length} courses open`} in Year ${y}${y > 2 ? '; the courses of earlier years can still be taken' : ''}.${y === 4 ? ' ENS 492 (Spring) has no time set.' : ''}</p>${row(0)}${row(1)}${row(2)}${row(3)}`
         + grid((s) => codes.map((code) => {
           const c = table.get(code);
-          return c.lec.filter((l) => l.hrs.includes(s)).map((l) => chip(code, l.sec, '')).join('') + c.grp.filter((g) => g.hrs.includes(s)).map((g) => chip(code, g.sec, g.type)).join('');
+          return c.lec.filter((l) => l.hrs.includes(s)).map((l) => chip(code, l.sec, '', T && state.who ? l.sec || '0' : null)).join('') + c.grp.filter((g) => g.hrs.includes(s)).map((g) => chip(code, g.sec, g.type)).join('');
         }).join(''))
         + `<details data-y="${y}"${open.has(String(y)) ? ' open' : ''}><summary>Course times</summary>${courseTable(codes)}</details></section>`;
     }).join('');
+  }
+  // ---------- does anyone teach two lectures at the same hour? ----------
+  // Combined: with the first year made for that timetable, and against SU's other courses (mostly graduate), which stay at SU's hours
+  function renderTeachers() {
+    const toCheck = [...TABLES[state.table]].flatMap(([code, c]) => c.lec.map((l) => ({ code, sec: l.sec, hrs: l.hrs.map((h) => Math.floor(h / ROWS) * 100 + (h % ROWS)) })));
+    const firstKey = `first${state.table === 'gurobi' ? '_gurobi' : ''}${AREA_ON ? `_${LEVEL}` : ''}`;
+    const firstList = COMBINED && state.table !== 'su' && (window.ALGO_ASSIGNMENT[firstKey] || window.ALGO_ASSIGNMENT[`first${AREA_ON ? `_${LEVEL}` : ''}`]);
+    if (firstList) for (const c of firstList) for (const [sec, t] of Object.entries(c.lec)) toCheck.push({ code: c.code, sec, hrs: slots(t).map((h) => Math.floor(h / ROWS) * 100 + (h % ROWS)) });
+    const r = T.check(toCheck, COMBINED);
+    const when = (hrs) => A.slotsLabel([...hrs].sort((a, b) => a - b).map((h) => Math.floor(h / 100) * A.ROWS + (h % 100)));
+    const cls = (l) => `${l.code}${l.sec ? ` ${l.sec}` : ''}`;
+    const list = (rows) => `<ul>${rows.map((x) => `<li><b>${esc(x.name)}</b>: ${esc(cls(x.a))} and ${esc(cls(x.b))} · ${esc(when(x.hrs))}</li>`).join('')}</ul>`;
+    const box = (title, note, rows) => (rows.length ? `<details><summary>${title} (${rows.length})</summary><p class="small muted">${note}</p>${list(rows)}</details>` : '');
+    const alike = [...new Map(r.alike.map((x) => { const k = [...new Set([x.a.code, x.b.code])].sort().join(' and '); return [`${x.name}|${k}`, `${x.name} (${k})`]; })).values()];
+    $('teachers').innerHTML = `<p><span class="badge ${r.twice.length ? 'bad' : 'ok'}">${r.twice.length ? `${r.twice.length} double booking${r.twice.length === 1 ? '' : 's'}` : 'No double booking'}</span> ${esc(NAME[state.table])}: ${r.twice.length ? 'the main instructor of two lectures that meet:' : 'no one is the main instructor of two lectures that meet.'} ${r.people} instructors checked${firstList ? ', first-year courses included' : ''}.</p>`
+      + (r.twice.length ? list(r.twice) : '')
+      + box("Meets a course that is not in our timetable", "The same main instructor also has this other course (mostly graduate), which stays at SU's own hours: it would have to move too.", r.others)
+      + box('Co-instructors to check by hand', "At least one of the two courses is taught by several people. SU doesn't say who comes to which lecture, so this may be fine.", r.shared)
+      + (alike.length ? `<details><summary>Left out, because SU does the same now (${alike.length})</summary><p class="small muted">One class with two codes, or a course's coordinator listed for all its sections: ${esc(alike.join('; '))}.</p></details>` : '');
   }
   function renderStudent() {
     $('pick').innerHTML = YEARS.map((y) => `<fieldset class="as-pick"><legend>Year ${y}</legend>${SHOWN.filter((c) => yearOf.get(c) === y).map((c) => `<label class="check"><input type="checkbox" value="${esc(c)}"${state.pick.has(c) ? ' checked' : ''}> ${chip(c, '', '')}</label>`).join('')}</fieldset>`).join('');
@@ -308,7 +329,7 @@
     $('view').innerHTML = VIEWS.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === state.table}">${l}</button>`).join('');
     renderScore(); renderStudent(); renderYears();
     if (SEMESTER) {
-      renderObjective();
+      renderObjective(); renderTeachers();
       const noCount = CODES.filter((c) => !SHOWN.includes(c));
       $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date}${window.ENROLMENT.added ? ` (sections read later: ${[...new Set(Object.values(window.ENROLMENT.added))].join(', ')})` : ''} (SU's class search), from all programs${FIRST ? '' : `, not only ${PROGRAMS[PROG]}`}. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. ${DRAFT ? 'The draft has' : 'The Algorithm timetable has'} SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses)${DRAFT || FIRST ? '' : `; courses IE also has use the same sections and groups as in IE${PROG === 'cs' || COMBINED ? '' : ' (then those CS has, as in CS)'}`}.${COMBINED ? ' Combined: years and pairs are worked out in each program on its own; a course shows in its lowest year; "Required" = required in some program, "Core electives" = core in every program that has it. Sections: IE\'s, then CS\'s, for courses they have.' : ''}`;
     }
@@ -320,6 +341,8 @@
     renderStudent();
     $('pick').querySelector(`input[value="${c}"]`).focus();
   });
+  $('who')?.addEventListener('change', () => { state.who = $('who').checked; A.save('week-instructors', state.who ? 'yes' : 'no'); renderYears(); });
+  if ($('who')) $('who').checked = state.who;
   $('earlier').addEventListener('change', () => { state.earlier = $('earlier').checked; renderYears(); });
   // pointing at a class lights up the same course everywhere in that week
   $('years').addEventListener('mouseover', (ev) => {

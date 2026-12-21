@@ -67,3 +67,7 @@ details.ra-miss > summary { cursor: pointer; }
 .only-all .seg { vertical-align: middle; }
 #find { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
 tr.hit td { background: #fff7dc; }
+
+/* Room assignment: the instructor under the class */
+.wk-chip small { display: block; font-family: var(--sans, inherit); font-size: 10px; font-weight: 400; opacity: .92; white-space: normal; line-height: 1.2; }
+.c-who { min-width: 150px; }
