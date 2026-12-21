@@ -1,4 +1,4 @@
-"""Build data/enrolment.js: how many students are in each lecture section of every program's required courses, core, area and free electives this semester.
+"""Build data/enrolment.js: how many students are in each lecture section of every program's required courses, core, area and free electives, and of the first-year courses, this semester.
 
 Usage:
     python tools/build_enrolment.py          every section again
@@ -49,7 +49,8 @@ def main():
         for g in terms[max(terms)]:
             if not any(k in g["id"] for k in NOT_CORE):
                 wanted |= set(req["pools"][g["pool"]])
-    crns = [s["crn"] for c in courses["courses"] if c["code"] in wanted for k in c["classes"] if not k.get("type") for s in k["sections"]]
+    wanted |= {c["code"] for c in courses["courses"] if re.match(r"[A-Z]+ [01]\d\d", c["code"])}   # first-year courses
+    crns = [s["crn"] for c in courses["courses"] if c["code"] in wanted for k in c["classes"] if not k.get("type") or (c["code"] == "CIP 101" and k["type"] == "N") for s in k["sections"]]
     old = None
     if "--add" in sys.argv:
         text = (DATA / "enrolment.js").read_text(encoding="utf-8")

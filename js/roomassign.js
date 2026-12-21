@@ -1,20 +1,22 @@
 /* Room assignment tab: the big rooms (81+ seats), laid out like the Big rooms tab, with a program's (?p=cs, ?p=combined, ...) lectures of the
    Gurobi timetable (data/gurobi-<p>.js; ?t=algo: the Algorithm timetable, data/algo-<p>.js) placed in them; ?c=area: with area electives, ?c=free: also free electives. Only lectures with more than 80 students need a big room;
    recitations and labs fit in normal rooms. Other courses are left out: this is a picture of IE's lectures only.
-   First-year courses keep SU's own rooms and hours (so do HUM 201/202 and SPS 303, which the timetables keep at SU's hours):
-   those hours are taken before anything is placed. The rest is placed so that the fewest students are left without a seat. */
+   First-year courses: their Algorithm timetable (data/algo-first.js) is placed together with the program's lectures, or (?f=su) they keep
+   SU's own rooms and hours. HUM 201/202 and SPS 303, which the timetables keep at SU's hours, always keep SU's rooms.
+   Kept hours are taken before anything is placed. The rest is placed so that the fewest students are left without a seat. */
 (() => {
   'use strict';
   const A = window.SUAdmin;
   const { esc, ROWS } = A;
   const $ = (sel) => document.querySelector(sel);
   const LARGE = 81;
-  const TRY_LIMIT = 20000;                                   // room choices tried for the 4-hour lectures
+  const REPAIRS = 1200;                                      // times a few of them are taken out and put back
+  const TRY_LIMIT = 5000;                                    // room choices tried for the lectures that share only some hours with others
   const VERY_LARGE = 151;
   const GRID_ROWS = 11;                                      // 08:40 … 18:40
   const HOURS_PER_ROOM = 5 * GRID_ROWS - 2;                  // minus the Friday 12:40–14:30 break
   const data = window.COURSE_DATA;
-  const PROGRAMS = { ie: 'IE', cs: 'CS', combined: 'All programs' };
+  const PROGRAMS = { first: 'First year', ie: 'IE', cs: 'CS', combined: 'All programs' };
   for (const f of window.SU_PROGRAMS.faculties) for (const g of f.programs) if (!PROGRAMS[g.id]) PROGRAMS[g.id] = g.id.toUpperCase();   // the other programs
   const ask = new URLSearchParams(location.search).get('p');
   const PROG = PROGRAMS[ask] && window.ALGO_ASSIGNMENT[ask] ? ask : (window.ALGO_ASSIGNMENT[A.remember('program', 'ie')] ? A.remember('program', 'ie') : 'ie');
@@ -24,13 +26,17 @@
   const q = new URLSearchParams(location.search);
   const askC = q.get('c') || A.remember('courses', 'core');
   const LEVEL = ['area', 'free'].includes(askC) && window.ALGO_ASSIGNMENT[`${PROG}_${askC}`] ? askC : 'core';
-  A.save('courses', LEVEL);
+  const FIRST = PROG === 'first';                            // only the first-year courses
+  if (!FIRST) A.save('courses', LEVEL);
   const AREA_ON = LEVEL !== 'core';
   const KEY = AREA_ON ? `${PROG}_${LEVEL}` : PROG;
   // timetable: Gurobi's (default) or the Algorithm's; Algorithm if Gurobi has none for this choice yet
   const HAS_GUROBI = !!window.GUROBI_ASSIGNMENT?.[KEY];
   const SOURCE = HAS_GUROBI && (q.get('t') || A.remember('rooms-source', 'gurobi')) !== 'algo' ? 'gurobi' : 'algo';
   if (HAS_GUROBI) A.save('rooms-source', SOURCE);
+  // first-year courses: 'algo' = placed at their Algorithm times, 'su' = kept in SU's rooms at SU's hours
+  const FIRST_AT = FIRST || !window.ALGO_ASSIGNMENT.first ? 'algo' : (q.get('f') || A.remember('rooms-first', 'algo')) === 'su' ? 'su' : 'algo';
+  if (!FIRST) A.save('rooms-first', FIRST_AT);
   const ALGO = SOURCE === 'gurobi' ? window.GUROBI_ASSIGNMENT[KEY].list : window.ALGO_ASSIGNMENT[KEY];
   const SOURCE_NAME = SOURCE === 'gurobi' ? 'Gurobi' : 'Algorithm';
     const yearOf = (code) => { const d = Number((String(code).match(/\d/) || ['1'])[0]); return d >= 5 ? 'g' : String(Math.max(1, d)); };
@@ -45,8 +51,8 @@
 
   const uses = [];                                         // the kept classes and this program's lectures: other courses are left out on purpose
 
-  // ---------- kept as SU has them: 100-level and lower courses, HUM 201/202, SPS 303 (PHYS 113 is in the timetables) ----------
-  const KEPT = (code) => (/^[A-Z]+ [01]\d\d/.test(code) && code !== 'PHYS 113') || /^(HUM 20[12]|SPS 303)$/.test(code);
+  // ---------- kept as SU has them: HUM 201/202, SPS 303; with ?f=su also 100-level and lower courses (PHYS 113 is in the timetables) ----------
+  const KEPT = (code) => (FIRST_AT === 'su' && /^[A-Z]+ [01]\d\d/.test(code) && code !== 'PHYS 113') || /^(HUM 20[12]|SPS 303)$/.test(code);
   const KIND = { R: 'recitation', L: 'lab', D: 'discussion' };
   for (const c of data.courses.filter((x) => KEPT(x.code))) for (const k of c.classes) for (const s of k.sections) {
     const byRoom = new Map();
@@ -66,14 +72,14 @@
   // ---------- the program's lectures with more than 80 students ----------
   const enrolled = (crn) => (window.ENROLMENT.seats[crn] || [0, 0])[1];
   const LECTURES = [];
-  for (const c of ALGO) {
+  for (const c of [...ALGO, ...(FIRST_AT === 'algo' && !FIRST ? window.ALGO_ASSIGNMENT.first : [])]) {
     const su = data.courses.find((x) => x.code === c.code)?.classes.find((k) => !k.type)?.sections || [];
     const total = su.reduce((t, s) => t + enrolled(s.crn), 0);
     const secs = Object.entries(c.lec);
     for (const [sec, t] of secs) {
       const same = su.find((s) => s.group === sec);         // SU's section with this letter, if there is one
       const students = secs.length === 1 ? total : (same && enrolled(same.crn)) || Math.ceil(total / secs.length);
-      if (students >= LARGE) LECTURES.push({ label: `${c.code}${sec ? ` ${sec}` : ''}`, name: A.courseName(c.code) || c.code, year: yearOf(c.code), slots: slots(t), students });
+      if (students >= LARGE) LECTURES.push({ label: `${c.code}${sec && sec !== '0' ? ` ${sec}` : ''}`, name: A.courseName(c.code) || c.code, year: yearOf(c.code), slots: slots(t), students });
     }
   }
 
@@ -87,7 +93,8 @@
   for (const u of uses) for (const h of u.slots) free[h] &= ~bit.get(u.room);
   const mark = (room, hrs, on) => { const b = bit.get(room.id); for (const h of hrs) free[h] = on ? free[h] & ~b : free[h] | b; };
   const roomsIn = Array.from({ length: 1 << bigRooms.length }, (_, m) => bigRooms.filter((_r, i) => m & (1 << i)));    // biggest first
-  const openAt = (hrs) => { let m = -1; for (const h of hrs) m &= free[h]; return roomsIn[m]; };
+  const maskOf = (hrs) => { let m = -1; for (const h of hrs) m &= free[h]; return m; };
+  const openAt = (hrs) => roomsIn[maskOf(hrs)];
   const daysOf = (hrs) => [...new Set(hrs.map((h) => Math.floor(h / ROWS)))].map((d) => hrs.filter((h) => Math.floor(h / ROWS) === d));
   const meet = (a, b) => a.some((h) => b.includes(h));
   const seatsOf = (rooms) => Math.min(...rooms.map((r) => r?.seats || 0));
@@ -111,7 +118,15 @@
     }
     return t;
   };
-  const groupCost = (g) => noSeat(g, g[0].days.map(openAt));
+  const known = new Map();                                 // group -> rooms free on its days -> its cost (the same ones come back often)
+  const groupCost = (g) => {
+    if (!known.has(g)) known.set(g, new Map());
+    const mine = known.get(g);
+    let key = 0;
+    for (const hrs of g[0].days) key = key * roomsIn.length + maskOf(hrs);
+    if (!mine.has(key)) mine.set(key, noSeat(g, g[0].days.map(openAt)));
+    return mine.get(key);
+  };
   const allGroups = [...groups.values()];
   const costOf = () => { let t = 0; for (const g of allGroups) t += groupCost(g); return t; };
   const waysFor = (l) => {                                 // every room, or pair of rooms, free for it now: most seats, then no change, then smallest
@@ -163,6 +178,44 @@
       put(mixed[i], x.w, false);
     }
   })(0, 0, []);
+  // if the limit was reached: take a few lectures out and put each back in its best rooms, in another order; go on from it unless it is much worse
+  // (the same "random" order every time, so the page always shows the same rooms)
+  let seed = 1;
+  const pickOne = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+  const now = [...best.rooms];
+  let nowCost = best.cost;
+  mixed.forEach((l, i) => put(l, now[i], true));
+  const lackOf = (i, w) => lack(mixed[i], w ? seatsOf(w) : 0);
+  for (let turn = 0; tries > TRY_LIMIT && turn < REPAIRS && best.cost > 0; turn++) {
+    const out = new Set();
+    const first = pickOne(mixed.length);                   // one lecture and some that meet it
+    const near = mixed.map((_, i) => i).filter((i) => i !== first && meet(mixed[i].slots, mixed[first].slots));
+    out.add(first);
+    for (let k = 2 + pickOne(4); k > 0; k--) out.add(near.length && pickOne(4) ? near[pickOne(near.length)] : pickOne(mixed.length));
+    const order = [...out].sort(() => pickOne(3) - 1);
+    const old = order.map((i) => now[i]);
+    order.forEach((i) => { put(mixed[i], now[i], false); now[i] = null; });
+    for (const i of order) {
+      let pick = { cost: mixed[i].students + costOf(), w: null };
+      for (const x of waysFor(mixed[i])) {
+        if (x.lack >= pick.cost) break;
+        put(mixed[i], x.w, true);
+        const cost = x.lack + costOf() + (pickOne(5) ? 0 : pickOne(12));
+        put(mixed[i], x.w, false);
+        if (cost < pick.cost) pick = { cost, w: x.w };
+      }
+      now[i] = pick.w;
+      put(mixed[i], pick.w, true);
+    }
+    const cost = costOf() + now.reduce((t, w, i) => t + lackOf(i, w), 0);
+    if (cost <= best.cost + 6) nowCost = cost;             // a little worse is fine for a while: it gets out of dead ends
+    else {
+      order.forEach((i) => put(mixed[i], now[i], false));
+      order.forEach((i, k) => { now[i] = old[k]; put(mixed[i], old[k], true); });
+    }
+    if (nowCost < best.cost) best = { cost: nowCost, rooms: [...now] };
+  }
+  mixed.forEach((l, i) => put(l, now[i], false));
   const notPlaced = [];
   const placed = [];                                       // { lecture, rooms: one for each of its days }
   const place = (l, rooms) => {
@@ -205,13 +258,18 @@
   // ---------- page ----------
   $('#program').innerHTML = Object.entries(PROGRAMS).filter(([p]) => window.ALGO_ASSIGNMENT[p])
     .map(([p, l]) => `<a href="?p=${p}&c=${LEVEL}"${p === PROG ? ' aria-current="true"' : ''}>${p === 'combined' ? 'Combined' : l}</a>`).join('');
-  $('#courses').innerHTML = [['core', 'Required + core electives'], ['area', '+ Area electives'], ['free', '+ Free electives']].filter(([c]) => c === 'core' || window.ALGO_ASSIGNMENT[`${PROG}_${c}`])
+  $('#courses').hidden = FIRST;
+  $('#courses').innerHTML = FIRST ? '' : [['core', 'Required + core electives'], ['area', '+ Area electives'], ['free', '+ Free electives']].filter(([c]) => c === 'core' || window.ALGO_ASSIGNMENT[`${PROG}_${c}`])
     .map(([c, l]) => `<a href="?p=${PROG}&c=${c}"${c === LEVEL ? ' aria-current="true"' : ''}>${l}</a>`).join('');
   $('#source').innerHTML = [['gurobi', 'Gurobi timetable'], ['algo', 'Algorithm timetable']]
     .map(([t, l]) => (t === 'gurobi' && !HAS_GUROBI ? `<span class="muted small">Gurobi: not run yet</span>` : `<a href="?p=${PROG}&c=${LEVEL}&t=${t}"${t === SOURCE ? ' aria-current="true"' : ''}>${l}</a>`)).join('');
+  $('#first').hidden = FIRST;
+  $('#first').innerHTML = FIRST ? '' : [['algo', 'First year: Algorithm'], ['su', 'First year: as at SU']]
+    .map(([f, l]) => `<a href="?p=${PROG}&c=${LEVEL}&f=${f}"${f === FIRST_AT ? ' aria-current="true"' : ''}>${l}</a>`).join('');
+  document.querySelectorAll('.first-at').forEach((x) => { x.textContent = FIRST ? '' : FIRST_AT === 'su' ? "First-year courses keep SU's rooms and hours (grey)." : 'First-year courses are placed too, at their Algorithm times (green).'; });
   document.querySelectorAll('.source-name').forEach((x) => { x.textContent = SOURCE_NAME; });
   document.querySelectorAll('.prog-name').forEach((x) => { x.textContent = NAME; });
-  document.querySelectorAll('.prog-own').forEach((x) => { x.textContent = PROG === 'combined' ? "All programs'" : `${NAME}'s`; });
+  document.querySelectorAll('.prog-own').forEach((x) => { x.textContent = FIRST ? 'First-year courses\'' : PROG === 'combined' ? "All programs'" : `${NAME}'s`; });
   const state = { view: A.remember('roomassign-view', 'week') };
   const isBreak = (d, r) => d === 4 && (r === 4 || r === 5);
   const chip = (s, room) => `<span class="wk-chip ${s.kept ? 'kept' : `y${s.year}`}${!s.kept && s.students > room.seats ? ' oq' : ''}">${esc(s.label)}</span>`;
@@ -235,7 +293,7 @@
       .map(([id, label]) => `<button type="button" data-view="${id}" aria-pressed="${id === state.view}">${label}</button>`).join('');
     $('#tiles').innerHTML = `
       <div class="tile"><b>${bigRooms.length}</b><span>big rooms (${LARGE}+ seats)</span></div>
-      <div class="tile"><b>${LECTURES.length}</b><span>${PROG === 'combined' ? 'All programs\'' : NAME} lectures with ${LARGE}+ students (${SOURCE_NAME}${LEVEL === 'free' ? ', with area and free electives' : AREA_ON ? ', with area electives' : ''})</span></div>
+      <div class="tile"><b>${LECTURES.length}</b><span>${PROG === 'combined' ? 'All programs\'' : NAME} lectures with ${LARGE}+ students (${SOURCE_NAME}${LEVEL === 'free' ? ', with area and free electives' : AREA_ON ? ', with area electives' : ''})${FIRST_AT === 'algo' && !FIRST ? ', and of first year' : ''}</span></div>
       <div class="tile"><b>${placed.length - short.length}</b><span>in a big room with a seat for everyone</span></div>
       <div class="tile"><b>${short.length}</b><span>in a big room that is too small</span></div>
       <div class="tile"><b>${notPlaced.length}</b><span>no big room free</span></div>
