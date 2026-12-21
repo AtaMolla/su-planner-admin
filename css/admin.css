@@ -99,7 +99,7 @@ h3 { margin: 22px 0 8px; font-size: 16px; }
 .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; }
 .seg a { padding: 5px 12px; border-radius: 6px; color: var(--muted); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .seg a[aria-current="true"] { background: var(--brand); color: #fff; }
-#program.seg { flex-wrap: wrap; }
+#program.seg, .page-head .seg { flex-wrap: wrap; }
 .count { color: var(--muted); font-size: 13px; }
 
 /* Stat tiles */

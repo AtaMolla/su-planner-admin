@@ -3,6 +3,7 @@
    recitations and labs fit in normal rooms. Other courses are left out: this is a picture of IE's lectures only.
    First-year courses: their Algorithm timetable (data/algo-first.js) is placed together with the program's lectures, or (?f=su) they keep
    SU's own rooms and hours. HUM 201/202 and SPS 303, which the timetables keep at SU's hours, always keep SU's rooms.
+   Combined also has "All classes" (?v=all): every lecture, recitation and lab in every room, from data/allrooms-<timetable>.js (room_model.py, Gurobi).
    Kept hours are taken before anything is placed. The rest is placed so that the fewest students are left without a seat. */
 (() => {
   'use strict';
@@ -39,6 +40,10 @@
   if (!FIRST) A.save('rooms-first', FIRST_AT);
   // each Combined timetable has its own first year, placed where that timetable leaves big rooms free (first_gurobi_area, ...); else the Algorithm's
   const FIRST_LIST = window.ALGO_ASSIGNMENT[`first${SOURCE === 'gurobi' ? '_gurobi' : ''}${AREA_ON ? `_${LEVEL}` : ''}`] || window.ALGO_ASSIGNMENT[`first${AREA_ON ? `_${LEVEL}` : ''}`];
+  // Combined: every class in every room (worked out beforehand by room_model.py), or only the big lectures (worked out here)
+  const ALL_DATA = PROG === 'combined' && window.ALL_ROOMS?.[`${SOURCE}${AREA_ON ? `_${LEVEL}` : ''}`];
+  const ALL = ALL_DATA && (q.get('v') || A.remember('rooms-what', 'all')) !== 'big' ? ALL_DATA : null;
+  if (ALL_DATA) A.save('rooms-what', ALL ? 'all' : 'big');
   const ALGO = SOURCE === 'gurobi' ? window.GUROBI_ASSIGNMENT[KEY].list : window.ALGO_ASSIGNMENT[KEY];
   const SOURCE_NAME = SOURCE === 'gurobi' ? 'Gurobi' : 'Algorithm';
     const yearOf = (code) => { const d = Number((String(code).match(/\d/) || ['1'])[0]); return d >= 5 ? 'g' : String(Math.max(1, d)); };
@@ -56,7 +61,7 @@
   // ---------- kept as SU has them: HUM 201/202, SPS 303; with ?f=su also 100-level and lower courses (PHYS 113 is in the timetables) ----------
   const KEPT = (code) => (FIRST_AT === 'su' && /^[A-Z]+ [01]\d\d/.test(code) && code !== 'PHYS 113') || /^(HUM 20[12]|SPS 303)$/.test(code);
   const KIND = { R: 'recitation', L: 'lab', D: 'discussion' };
-  for (const c of data.courses.filter((x) => KEPT(x.code))) for (const k of c.classes) for (const s of k.sections) {
+  for (const c of ALL ? [] : data.courses.filter((x) => KEPT(x.code))) for (const k of c.classes) for (const s of k.sections) {
     const byRoom = new Map();
     for (const m of s.schedule) {
       const room = m.start >= 0 && m.day >= 0 && m.day <= 4 && A.roomOf(data.places[m.place]);
@@ -74,7 +79,7 @@
   // ---------- the program's lectures with more than 80 students ----------
   const enrolled = (crn) => (window.ENROLMENT.seats[crn] || [0, 0])[1];
   const LECTURES = [];
-  for (const c of [...ALGO, ...(FIRST_AT === 'algo' && !FIRST ? FIRST_LIST : [])]) {
+  for (const c of ALL ? [] : [...ALGO, ...(FIRST_AT === 'algo' && !FIRST ? FIRST_LIST : [])]) {
     const su = data.courses.find((x) => x.code === c.code)?.classes.find((k) => !k.type)?.sections || [];
     const total = su.reduce((t, s) => t + enrolled(s.crn), 0);
     const secs = Object.entries(c.lec);
@@ -265,9 +270,14 @@
     .map(([c, l]) => `<a href="?p=${PROG}&c=${c}"${c === LEVEL ? ' aria-current="true"' : ''}>${l}</a>`).join('');
   $('#source').innerHTML = [['gurobi', 'Gurobi timetable'], ['algo', 'Algorithm timetable']]
     .map(([t, l]) => (t === 'gurobi' && !HAS_GUROBI ? `<span class="muted small">Gurobi: not run yet</span>` : `<a href="?p=${PROG}&c=${LEVEL}&t=${t}"${t === SOURCE ? ' aria-current="true"' : ''}>${l}</a>`)).join('');
-  $('#first').hidden = FIRST;
+  $('#first').hidden = FIRST || !!ALL;                       // All classes: first year is always the Algorithm's
   $('#first').innerHTML = FIRST ? '' : [['algo', 'First year: Algorithm'], ['su', 'First year: as at SU']]
     .map(([f, l]) => `<a href="?p=${PROG}&c=${LEVEL}&f=${f}"${f === FIRST_AT ? ' aria-current="true"' : ''}>${l}</a>`).join('');
+  $('#what').hidden = !ALL_DATA;
+  $('#what').innerHTML = !ALL_DATA ? '' : [['all', 'All classes, all rooms'], ['big', 'Big lectures only']]
+    .map(([v, l]) => `<a href="?p=${PROG}&c=${LEVEL}&v=${v}"${(v === 'all') === !!ALL ? ' aria-current="true"' : ''}>${l}</a>`).join('');
+  document.querySelectorAll('.only-big').forEach((x) => { x.hidden = !!ALL; });
+  document.querySelectorAll('.only-all').forEach((x) => { x.hidden = !ALL; });
   document.querySelectorAll('.first-at').forEach((x) => { x.textContent = FIRST ? '' : FIRST_AT === 'su' ? "First-year courses keep SU's rooms and hours (grey)." : `First-year courses are placed too (green), at Algorithm times made to fit around the big rooms the Combined ${SOURCE_NAME} timetable uses.`; });
   document.querySelectorAll('.source-name').forEach((x) => { x.textContent = SOURCE_NAME; });
   document.querySelectorAll('.prog-name').forEach((x) => { x.textContent = NAME; });
@@ -322,7 +332,66 @@
       </section>`;
     }).join('');
   }
-  $('#view').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) { state.view = b.dataset.view; render(); } });
+  $('#view').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) { state.view = b.dataset.view; if (!ALL) render(); } });
   A.tip(document.querySelector('main'));
-  render();
+  if (ALL) startAll(); else render();
+
+  // ---------- Combined, all classes: rooms from room_model.py ----------
+  function startAll() {
+    const SHORT = { recitation: 'rec', lab: 'lab', discussion: 'disc', group: 'group' };
+    const seats = new Map(window.ROOM_DATA.rooms.map(([b, code, name, type, n]) => [`${b} ${code}`, { id: `${b} ${code}`, building: b, name, type, seats: n }]));
+    for (const id of ALL.extra) seats.set(id, { id, building: 'Other', name: '', type: 'not in the room list', seats: 0 });
+    const label = ([code, sec, kind]) => `${code}${sec ? ` ${sec}` : ''}${kind ? ` ${SHORT[kind]}` : ''}`;
+    const all = [];                                        // one entry for each room a class is in
+    const add = (row, kept) => {
+      const [code, , , students, times, rooms] = row;
+      const hrs = slots(times).sort((a, b) => a - b);
+      const days = daysOf(hrs);
+      const where = new Set(rooms).size > 1 ? days.map((d, i) => `${A.DAY_NAMES[Math.floor(d[0] / ROWS)]} in ${rooms[i] || 'no room'}`).join(', ') : '';
+      for (const id of new Set(rooms.filter(Boolean))) {
+        const kind = row[2] ? ` (${row[2]})` : '';
+        all.push({ kept, code, room: id, slots: kept ? hrs : days.filter((_, i) => rooms[i] === id).flat(), year: yearOf(code), students, label: label(row), name: `${A.courseName(code) || code}${kind}`, where });
+      }
+    };
+    ALL.rows.forEach((r) => add(r, false));
+    ALL.kept.forEach((r) => add(r, true));
+    const cap = (r) => Math.min(...r[5].map((id) => (id ? seats.get(id).seats || Infinity : 0)));
+    const none = ALL.rows.filter((r) => cap(r) === 0);
+    const small = ALL.rows.filter((r) => cap(r) > 0 && cap(r) < r[3]).sort((a, b) => (b[3] - cap(b)) - (a[3] - cap(a)));
+    const used = new Set(all.map((s) => s.room));
+    const list = (rows, more) => rows.map((r) => `<li>${esc(label(r))} · ${r[3]} students${more(r)} · ${esc(A.slotsLabel(slots(r[4]).sort((a, b) => a - b)))}</li>`).join('');
+    const box = (title, rows, more, open) => (rows.length ? `<details class="ra-miss"${open ? ' open' : ''}><summary><b>${title} (${rows.length})</b></summary><ul>${list(rows, more)}</ul></details>` : '');
+    const labs = (r) => (r[7] ? `, needs ${esc(r[7].join(' or '))}` : '');
+    $('#tiles').innerHTML = [[ALL.rows.length, `classes: lectures, recitations and labs (${SOURCE_NAME}, and first year)`], [`${used.size} of ${seats.size}`, 'rooms used'],
+      [ALL.rows.length - none.length - small.length, 'in a room with a seat for everyone'], [small.length, 'in a room that is too small'], [none.length, 'no room free'],
+      [ALL.noSeat, `students without a seat${ALL.optimal ? ' (proven: no other rooms do better)' : ` (at least ${ALL.atLeast})`}`]]
+      .map(([n, t]) => `<div class="tile"><b>${n}</b><span>${t}</span></div>`).join('');
+    $('#missing').innerHTML = box('No room free', none, labs, true) + box('Room too small', small, (r) => ` in ${esc([...new Set(r[5])].join(' and '))} (${cap(r)} seats)`, false)
+      + box('SU gives these no room, so they are left out', ALL.none, () => '', false);
+    const buildings = ['FASS', 'FENS', 'SBS', 'UC', ...(ALL.extra.length ? ['Other'] : [])];
+    const view = { building: A.remember('rooms-building', 'FASS'), find: '' };
+    if (!buildings.includes(view.building)) view.building = 'FASS';
+    const draw = () => {
+      A.save('roomassign-view', state.view); A.save('rooms-building', view.building);
+      $('#view').innerHTML = [['week', 'Week grid'], ['list', 'List']].map(([id, l]) => `<button type="button" data-view="${id}" aria-pressed="${id === state.view}">${l}</button>`).join('');
+      $('#building').innerHTML = buildings.map((b) => `<button type="button" data-b="${b}" aria-pressed="${!view.find && b === view.building}">${b}</button>`).join('');
+      const has = (s) => s.label.toUpperCase().startsWith(view.find) || s.room.toUpperCase().includes(view.find);
+      const rooms = [...seats.values()].filter((r) => (view.find ? all.some((s) => s.room === r.id && has(s)) : r.building === view.building && used.has(r.id)))
+        .sort((a, b) => b.seats - a.seats || a.id.localeCompare(b.id));
+      const idle = view.find ? [] : [...seats.values()].filter((r) => r.building === view.building && !used.has(r.id));
+      $('#rooms').innerHTML = (rooms.map((room) => {
+        const own = all.filter((s) => s.room === room.id).sort((a, b) => a.slots[0] - b.slots[0]);
+        const hours = own.reduce((h, s) => h + s.slots.length, 0);
+        const rows = own.map((s) => `<tr${view.find && has(s) ? ' class="hit"' : ''}><td class="nowrap"><span class="yr-dot ${s.kept ? 'kept' : `y${s.year}`}"></span><b>${esc(s.label)}</b></td>
+          <td class="c-name cname">${esc(s.name)}${s.where ? ` <span class="small muted">${esc(s.where)}</span>` : ''}</td><td class="num">${s.kept ? 'as at SU' : s.students}</td><td class="c-time small">${esc(A.slotsLabel(s.slots))}</td></tr>`).join('');
+        return `<section class="card br-card"><div class="br-head"><h3 class="br-name">${esc(room.id)} <small>${room.seats ? `${room.seats} seats · ` : ''}${esc(room.type)}</small></h3><span class="br-count">${own.length} classes</span></div>
+          <div class="br-hours"><span>Hours in use a week:</span><span class="meter"><i style="width:${Math.min(100, Math.round((hours / HOURS_PER_ROOM) * 100))}%"></i></span><b>${hours} h</b><span>of ${HOURS_PER_ROOM} h</span></div>
+          ${state.view === 'week' ? weekGrid(room.seats ? room : { ...room, seats: Infinity }, own) : `<div class="table-wrap" style="border:0;border-radius:0"><table class="data"><thead><tr><th>Class</th><th class="c-name">Course name</th><th class="num">Students</th><th class="c-time">Time</th></tr></thead><tbody>${rows}</tbody></table></div>`}</section>`;
+      }).join('') || '<p class="br-empty">Nothing found.</p>') + (idle.length ? `<p class="small muted">Not used: ${esc(idle.map((r) => r.id).join(', '))}.</p>` : '');
+    };
+    $('#building').addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (b) { view.building = b.dataset.b; view.find = ''; $('#find').value = ''; draw(); } });
+    $('#find').addEventListener('input', () => { view.find = $('#find').value.trim().toUpperCase(); draw(); });
+    $('#view').addEventListener('click', (e) => { if (e.target.closest('[data-view]')) draw(); });
+    draw();
+  }
 })();

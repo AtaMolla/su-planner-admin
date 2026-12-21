@@ -61,3 +61,9 @@
 .yr.y1 { background: #2f7d45; } .yr.y2 { background: #1b5cb2; } .yr.y3 { background: #c46a12; } .yr.y4 { background: #7a3fa8; } .yr.yg { background: #5b6472; }
 .yr[aria-pressed="false"] { background: var(--card); color: var(--faint); border-color: var(--line); text-decoration: line-through; }
 .yr:focus-visible { outline: 2px solid var(--brand-hi); outline-offset: 1px; }
+
+/* Room assignment, all classes */
+details.ra-miss > summary { cursor: pointer; }
+.only-all .seg { vertical-align: middle; }
+#find { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+tr.hit td { background: #fff7dc; }
