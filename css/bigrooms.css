@@ -52,6 +52,7 @@
 .wk-chip.y3, .yr-dot.y3 { background: #c46a12; }
 .wk-chip.y4, .yr-dot.y4 { background: #7a3fa8; }
 .wk-chip.yg, .yr-dot.yg { background: #5b6472; }
+.wk-chip.kept, .yr-dot.kept { background: #d5dae1; color: #3b4552; }
 .wk-chip.oq { outline: 2px dashed #18212b; outline-offset: 1px; }
 .badge.over-seats { background: #eef0f3; color: var(--muted); }
 .yr-dot { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; vertical-align: 1px; }
