@@ -10,7 +10,7 @@ window.ALGO_ASSIGNMENT = Object.assign(window.ALGO_ASSIGNMENT || {}, {
   ie: [
     { code: 'ENS 208', lec: { A: 'T9,T10,R9', B: 'T11,R10,R11' } },
     { code: 'MATH 203', lec: { A: 'M9,M10,W9', B: 'M12,M13,W12' }, type: 'R', grp: ['F9', 'F14', 'F15', 'F16'] },
-    { code: 'MATH 212', lec: { A: 'M15,M16,W15,W16', B: 'M13,M14,W13,W14', C: 'M9,M10,W9,W10', D: 'M11,M12,W11,W12' }, type: 'R', grp: ['F17', 'F9', 'F10', 'F11'] },
+    { code: 'MATH 212', lec: { A: 'M15,M16,W15,W16', B: 'M11,M12,W11,W12', C: 'M9,M10,W9,W10', D: 'M13,M14,W13,W14' }, type: 'R', grp: ['F17', 'F9', 'F10', 'F11'] },
     { code: 'DSA 201', lec: { '': 'M14,W13,W14' }, type: 'R', grp: ['F14,F15', 'F16,F17', 'F10,F11'] },
     { code: 'ENS 209', lec: { '': 'T14,R13,R14' }, type: 'L', grp: ['F14,F15', 'F16,F17'] },
     { code: 'IE 303', lec: { '': 'T15,T16,R15' } },

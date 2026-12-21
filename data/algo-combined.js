@@ -11,7 +11,7 @@ window.ALGO_ASSIGNMENT = Object.assign(window.ALGO_ASSIGNMENT || {}, {
   combined: [
     { code: 'ENS 208', progs: { ie: 'req', dsa: 'core' }, lec: { A: 'M15,M16,W15', B: 'M17,W16,W17' } },
     { code: 'MATH 203', progs: { ie: 'req', cs: 'req', dsa: 'req', ee: 'req', mat: 'core', bio: 'core', econ: 'req' }, lec: { A: 'M15,M16,W15', B: 'M17,W16,W17' }, type: 'R', grp: ['F11', 'F17', 'F16', 'F9'] },
-    { code: 'MATH 212', progs: { ie: 'req', cs: 'req', dsa: 'req', ee: 'req', mat: 'req', me: 'req', econ: 'core' }, lec: { A: 'M13,M14,W13,W14', B: 'M9,M10,W9,W10', C: 'M11,M12,W11,W12', D: 'M15,M16,W15,W16' }, type: 'R', grp: ['F11', 'F17', 'F14', 'F15'] },
+    { code: 'MATH 212', progs: { ie: 'req', cs: 'req', dsa: 'req', ee: 'req', mat: 'req', me: 'req', econ: 'core' }, lec: { A: 'M13,M14,W13,W14', B: 'M15,M16,W15,W16', C: 'M11,M12,W11,W12', D: 'M9,M10,W9,W10' }, type: 'R', grp: ['F11', 'F17', 'F14', 'F15'] },
     { code: 'DSA 201', progs: { ie: 'req', dsa: 'req' }, lec: { '': 'M9,M10,W9' }, type: 'R', grp: ['F9,F10', 'F14,F15', 'F16,F17'] },
     { code: 'ENS 209', progs: { ie: 'req', mat: 'core', me: 'core' }, lec: { '': 'T9,T10,R9' }, type: 'L', grp: ['F9,F10', 'F14,F15'] },
     { code: 'IE 303', progs: { ie: 'req' }, lec: { '': 'T11,R10,R11' } },

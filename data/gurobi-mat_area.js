@@ -5,7 +5,7 @@ window.GUROBI_ASSIGNMENT = Object.assign(window.GUROBI_ASSIGNMENT || {}, {
     { code: 'CHEM 212', lec: { '': 'T9,T10,R9' }, type: 'L', grp: ['F16,F17'] },
     { code: 'ENS 202', lec: { '': 'M9,M10,W9' }, type: 'R', grp: ['F16,F17'] },
     { code: 'ENS 205', lec: { '': 'M12,M13,W12' }, type: 'R', grp: ['F10,F11', 'F14,F15', 'F16,F17'] },
-    { code: 'MATH 212', lec: { 'A': 'M15,M16,W15,W16', 'B': 'M13,M14,W13,W14', 'C': 'M9,M10,W9,W10', 'D': 'M11,M12,W11,W12' }, type: 'R', grp: ['F17', 'F11', 'F10', 'F14'] },
+    { code: 'MATH 212', lec: { 'A': 'M15,M16,W15,W16', 'B': 'M11,M12,W11,W12', 'C': 'M9,M10,W9,W10', 'D': 'M13,M14,W13,W14' }, type: 'R', grp: ['F17', 'F11', 'F10', 'F14'] },
     { code: 'MAT 312', lec: { '': 'T11,R10,R11' }, type: 'L', grp: ['F15,F16,F17', 'F9,F10,F11'] },
     { code: 'MAT 314', lec: { '': 'T14,R13,R14' } },
     { code: 'PHYS 113', lec: { 'A': 'T15,T16,R15', 'B': 'T17,R16,R17' }, type: 'L', grp: ['F16,F17', 'F14,F15', 'F9,F10'] },

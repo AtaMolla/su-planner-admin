@@ -12,7 +12,7 @@ window.ALGO_ASSIGNMENT = Object.assign(window.ALGO_ASSIGNMENT || {}, {
     { code: 'CS 412', lec: { A: 'M15,M16,W15,W16', B: 'M13,M14,W13,W14' }, type: 'R', grp: ['F9'] },
     { code: 'ENS 203', lec: { '': 'M9,M10,W9' }, type: 'R', grp: ['F11', 'F14'] },
     { code: 'ENS 204', lec: { '': 'M11,W10,W11' }, type: 'R', grp: ['F16,F17', 'F14,F15'] },
-    { code: 'MATH 212', lec: { A: 'M15,M16,W15,W16', B: 'M13,M14,W13,W14', C: 'M11,M12,W11,W12', D: 'M9,M10,W9,W10' }, type: 'R', grp: ['F9', 'F10', 'F11', 'F15'] },
+    { code: 'MATH 212', lec: { A: 'M15,M16,W15,W16', B: 'M11,M12,W11,W12', C: 'M13,M14,W13,W14', D: 'M9,M10,W9,W10' }, type: 'R', grp: ['F9', 'F10', 'F11', 'F15'] },
     { code: 'ME 301', lec: { '': 'M14,W13,W14' }, type: 'R', grp: ['F16'] },
     { code: 'ME 303', lec: { '': 'T9,T10,R9' }, type: 'L', grp: ['F16,F17', 'F14,F15', 'F9,F10'] },
     { code: 'ME 425', lec: { '': 'T11,R10,R11' }, type: 'L', grp: ['F16,F17', 'F14,F15'] },
