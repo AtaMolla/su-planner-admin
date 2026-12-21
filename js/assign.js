@@ -21,7 +21,7 @@
   if (SEMESTER) A.save('program', PROG);
   // courses: required + core electives (?c=core), also area electives (?c=area: the "<program>_area" timetables), also free electives (?c=free)
   const askC = new URLSearchParams(location.search).get('c') || A.remember('courses', 'core');
-  const LEVEL = SEMESTER && ['area', 'free'].includes(askC) && window.ALGO_ASSIGNMENT[`${PROG}_${askC}`] ? askC : 'core';
+  const LEVEL = SEMESTER && PROG !== 'first' && ['area', 'free'].includes(askC) && window.ALGO_ASSIGNMENT[`${PROG}_${askC}`] ? askC : 'core';
   const FIRST = PROG === 'first';
   if (SEMESTER && !FIRST) A.save('courses', LEVEL);
   const AREA_ON = LEVEL !== 'core';
@@ -299,7 +299,7 @@
     $('courses').hidden = FIRST;
     $('prog-name').textContent = FIRST ? 'First-year' : COMBINED ? 'Combined schedules, all programs\'' : PROGRAMS[PROG];
     $('prog-lead').textContent = FIRST
-      ? "SU's own Fall 2026-2027 times for the first-year courses (100-level and lower, the same for every program), scored against the Algorithm timetable (classes placed one by one in rounds, no solver). PHYS 113 is not here: it is in the programs' own timetables. 2-hour lectures take the 2-hour day of a block; recitations are on Friday, Tuesday or Thursday, because a first-year student has four of them; an hour never gets more big lectures than there are rooms big enough for them."
+      ? "SU's own Fall 2026-2027 times for the first-year courses (100-level and lower, the same for every program), scored against the Algorithm timetable (classes placed one by one in rounds, no solver). PHYS 113 is not here: it is in the programs' own timetables. 2-hour lectures take the 2-hour day of a block; recitations are on Friday, Tuesday or Thursday, because a first-year student has four of them; big lectures go to hours when the other years (Combined Algorithm timetable) leave a big enough room free."
       : COMBINED
       ? `All ${MEMBERS.length} programs' ${which} in one timetable: SU's own Fall 2026-2027 times against the Algorithm timetable (classes placed one by one in rounds, no solver) and Gurobi (the same rules solved exactly). A course is required if any program requires it (CS 300: IE core elective, CS required) and is placed early${AREA_ON ? '; an area (free) elective is one only if it is an area or free (only free) elective in every program that has it, and is placed last' : ''}. A pair counts if it counts in some program. Each program's own timetable is not changed. Only courses open this semester are here.`
       : `SU's own Fall 2026-2027 times for ${PROGRAMS[PROG]}'s ${which}, scored against ${DRAFT ? 'our old Gurobi draft (older rules), ' : ''}the Algorithm timetable (classes placed one by one in rounds, no solver${AREA_ON ? (FREE_ON ? '; area, then free electives are placed last' : '; area electives are placed last') : ''})${GUROBI ? ' and Gurobi (the same rules as a mathematical model, solved exactly)' : ''}. Only courses open this semester are here.`;

@@ -10,7 +10,7 @@
   const { esc, ROWS } = A;
   const $ = (sel) => document.querySelector(sel);
   const LARGE = 81;
-  const REPAIRS = 1200;                                      // times a few of them are taken out and put back
+  const REPAIRS = 2500;                                      // times a few of them are taken out and put back
   const TRY_LIMIT = 5000;                                    // room choices tried for the lectures that share only some hours with others
   const VERY_LARGE = 151;
   const GRID_ROWS = 11;                                      // 08:40 … 18:40
@@ -25,7 +25,7 @@
   // courses: required + core electives, also area electives, also free electives (the same choice as on This semester)
   const q = new URLSearchParams(location.search);
   const askC = q.get('c') || A.remember('courses', 'core');
-  const LEVEL = ['area', 'free'].includes(askC) && window.ALGO_ASSIGNMENT[`${PROG}_${askC}`] ? askC : 'core';
+  const LEVEL = PROG !== 'first' && ['area', 'free'].includes(askC) && window.ALGO_ASSIGNMENT[`${PROG}_${askC}`] ? askC : 'core';
   const FIRST = PROG === 'first';                            // only the first-year courses
   if (!FIRST) A.save('courses', LEVEL);
   const AREA_ON = LEVEL !== 'core';
@@ -37,6 +37,8 @@
   // first-year courses: 'algo' = placed at their Algorithm times, 'su' = kept in SU's rooms at SU's hours
   const FIRST_AT = FIRST || !window.ALGO_ASSIGNMENT.first ? 'algo' : (q.get('f') || A.remember('rooms-first', 'algo')) === 'su' ? 'su' : 'algo';
   if (!FIRST) A.save('rooms-first', FIRST_AT);
+  // each Combined timetable has its own first year, placed where that timetable leaves big rooms free (first_gurobi_area, ...); else the Algorithm's
+  const FIRST_LIST = window.ALGO_ASSIGNMENT[`first${SOURCE === 'gurobi' ? '_gurobi' : ''}${AREA_ON ? `_${LEVEL}` : ''}`] || window.ALGO_ASSIGNMENT[`first${AREA_ON ? `_${LEVEL}` : ''}`];
   const ALGO = SOURCE === 'gurobi' ? window.GUROBI_ASSIGNMENT[KEY].list : window.ALGO_ASSIGNMENT[KEY];
   const SOURCE_NAME = SOURCE === 'gurobi' ? 'Gurobi' : 'Algorithm';
     const yearOf = (code) => { const d = Number((String(code).match(/\d/) || ['1'])[0]); return d >= 5 ? 'g' : String(Math.max(1, d)); };
@@ -72,7 +74,7 @@
   // ---------- the program's lectures with more than 80 students ----------
   const enrolled = (crn) => (window.ENROLMENT.seats[crn] || [0, 0])[1];
   const LECTURES = [];
-  for (const c of [...ALGO, ...(FIRST_AT === 'algo' && !FIRST ? window.ALGO_ASSIGNMENT.first : [])]) {
+  for (const c of [...ALGO, ...(FIRST_AT === 'algo' && !FIRST ? FIRST_LIST : [])]) {
     const su = data.courses.find((x) => x.code === c.code)?.classes.find((k) => !k.type)?.sections || [];
     const total = su.reduce((t, s) => t + enrolled(s.crn), 0);
     const secs = Object.entries(c.lec);
@@ -180,7 +182,7 @@
   })(0, 0, []);
   // if the limit was reached: take a few lectures out and put each back in its best rooms, in another order; go on from it unless it is much worse
   // (the same "random" order every time, so the page always shows the same rooms)
-  let seed = 1;
+  let seed = 7;
   const pickOne = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
   const now = [...best.rooms];
   let nowCost = best.cost;
@@ -266,7 +268,7 @@
   $('#first').hidden = FIRST;
   $('#first').innerHTML = FIRST ? '' : [['algo', 'First year: Algorithm'], ['su', 'First year: as at SU']]
     .map(([f, l]) => `<a href="?p=${PROG}&c=${LEVEL}&f=${f}"${f === FIRST_AT ? ' aria-current="true"' : ''}>${l}</a>`).join('');
-  document.querySelectorAll('.first-at').forEach((x) => { x.textContent = FIRST ? '' : FIRST_AT === 'su' ? "First-year courses keep SU's rooms and hours (grey)." : 'First-year courses are placed too, at their Algorithm times (green).'; });
+  document.querySelectorAll('.first-at').forEach((x) => { x.textContent = FIRST ? '' : FIRST_AT === 'su' ? "First-year courses keep SU's rooms and hours (grey)." : `First-year courses are placed too (green), at Algorithm times made to fit around the big rooms the Combined ${SOURCE_NAME} timetable uses.`; });
   document.querySelectorAll('.source-name').forEach((x) => { x.textContent = SOURCE_NAME; });
   document.querySelectorAll('.prog-name').forEach((x) => { x.textContent = NAME; });
   document.querySelectorAll('.prog-own').forEach((x) => { x.textContent = FIRST ? 'First-year courses\'' : PROG === 'combined' ? "All programs'" : `${NAME}'s`; });
