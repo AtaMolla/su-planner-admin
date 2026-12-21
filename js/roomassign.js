@@ -9,6 +9,7 @@
   const { esc, ROWS } = A;
   const $ = (sel) => document.querySelector(sel);
   const LARGE = 81;
+  const TRY_LIMIT = 20000;                                   // room choices tried for the 4-hour lectures
   const VERY_LARGE = 151;
   const GRID_ROWS = 11;                                      // 08:40 … 18:40
   const HOURS_PER_ROOM = 5 * GRID_ROWS - 2;                  // minus the Friday 12:40–14:30 break
@@ -76,51 +77,130 @@
     }
   }
 
-  // ---------- assign: one room for all hours of a lecture, fewest students without a seat ----------
-  // Lectures at the same hours have the same free rooms, so the best is simple: biggest lecture in the biggest free room.
-  // Lectures that share only some hours with others (the 4-hour ones) tie such groups together: every room is tried for them.
-  const taken = new Set(uses.flatMap((u) => u.slots.map((h) => `${u.room}|${h}`)));
-  const isFree = (room, hrs) => !hrs.some((h) => taken.has(`${room.id}|${h}`));
-  const mark = (room, hrs, on) => hrs.forEach((h) => (on ? taken.add(`${room.id}|${h}`) : taken.delete(`${room.id}|${h}`)));
+  // ---------- assign: a room for each day of a lecture, fewest students without a seat (on the lecture's worse day) ----------
+  // Lectures at the same hours have the same free rooms, so the best is simple: on each day the biggest lecture in the
+  // biggest free room. Lectures that share only some hours with others (the 4-hour ones) tie such groups together: rooms are
+  // tried for them one by one. A lecture keeps one room on both days unless changing rooms seats more students.
+  // free[h]: the big rooms free at hour h, one bit each (bit 0 = the biggest)
+  const bit = new Map(bigRooms.map((r, i) => [r.id, 1 << i]));
+  const free = Array(5 * ROWS).fill((1 << bigRooms.length) - 1);
+  for (const u of uses) for (const h of u.slots) free[h] &= ~bit.get(u.room);
+  const mark = (room, hrs, on) => { const b = bit.get(room.id); for (const h of hrs) free[h] = on ? free[h] & ~b : free[h] | b; };
+  const roomsIn = Array.from({ length: 1 << bigRooms.length }, (_, m) => bigRooms.filter((_r, i) => m & (1 << i)));    // biggest first
+  const openAt = (hrs) => { let m = -1; for (const h of hrs) m &= free[h]; return roomsIn[m]; };
+  const daysOf = (hrs) => [...new Set(hrs.map((h) => Math.floor(h / ROWS)))].map((d) => hrs.filter((h) => Math.floor(h / ROWS) === d));
   const meet = (a, b) => a.some((h) => b.includes(h));
+  const seatsOf = (rooms) => Math.min(...rooms.map((r) => r?.seats || 0));
+  const lack = (l, seats) => Math.max(0, l.students - seats);
   const groups = new Map();                                // same hours -> its lectures, biggest first
   for (const l of [...LECTURES].sort((a, b) => b.students - a.students)) {
+    l.days = daysOf(l.slots);
     const k = l.slots.join(',');
     groups.set(k, [...(groups.get(k) || []), l]);
   }
-  const mixed = [];                                        // lectures tried in every room
+  const mixed = [];                                        // lectures tried room by room
   for (const [k, g] of [...groups].sort((a, b) => b[1][0].slots.length - a[1][0].slots.length)) {
     if ([...groups].some(([k2, g2]) => k2 !== k && meet(g[0].slots, g2[0].slots))) { mixed.push(...g); groups.delete(k); }
   }
-  const noSeat = (list, rooms) => list.reduce((t, l, i) => t + Math.max(0, l.students - (rooms[i]?.seats || 0)), 0);   // both biggest first
-  const groupCost = (g) => noSeat(g, bigRooms.filter((r) => isFree(r, g[0].slots)));
-  const totalCost = () => [...groups.values()].reduce((t, g) => t + groupCost(g), 0);
+  const noSeat = (list, byDay) => {                        // lists biggest first
+    let t = 0;
+    for (let i = 0; i < list.length; i++) {
+      let seats = Infinity;
+      for (const rooms of byDay) seats = Math.min(seats, rooms[i] ? rooms[i].seats : 0);
+      t += Math.max(0, list[i].students - seats);
+    }
+    return t;
+  };
+  const groupCost = (g) => noSeat(g, g[0].days.map(openAt));
+  const allGroups = [...groups.values()];
+  const costOf = () => { let t = 0; for (const g of allGroups) t += groupCost(g); return t; };
+  const waysFor = (l) => {                                 // every room, or pair of rooms, free for it now: most seats, then no change, then smallest
+    const byDay = l.days.map(openAt);
+    let ways = [[]];
+    for (const rooms of byDay) ways = ways.flatMap((w) => rooms.map((r) => [...w, r]));
+    return ways.map((w) => ({ w, lack: lack(l, seatsOf(w)), change: w.some((r) => r !== w[0]) ? 1 : 0, spare: w.reduce((t, r) => t + r.seats, 0) }))
+      .sort((a, b) => a.lack - b.lack || a.change - b.change || a.spare - b.spare);
+  };
+  const put = (l, w, on) => { if (w) w.forEach((r, d) => mark(r, l.days[d], on)); };
   let best = { cost: Infinity, rooms: [] };
-  (function tryRooms(i, cost, rooms) {
-    if (cost + totalCost() >= best.cost) return;           // taking more rooms never helps the others
-    if (i === mixed.length) { best = { cost: cost + totalCost(), rooms: [...rooms] }; return; }
-    const l = mixed[i];
-    const open = bigRooms.filter((r) => isFree(r, l.slots));
-    const fit = [...open.filter((r) => r.seats >= l.students).reverse(), ...open.filter((r) => r.seats < l.students)];   // smallest that seats all first
-    for (const r of [...fit, null]) {
-      if (r) mark(r, l.slots, true);
-      tryRooms(i + 1, cost + Math.max(0, l.students - (r?.seats || 0)), [...rooms, r]);
-      if (r) mark(r, l.slots, false);
+  // first a good answer: from several orders, move one lecture at a time while it helps
+  for (let turn = 0; turn < Math.max(1, mixed.length); turn++) {
+    const now = mixed.map(() => null);
+    const order = mixed.map((_, i) => (i + turn) % mixed.length);
+    let last = Infinity;
+    for (;;) {
+      for (const i of order) {
+        put(mixed[i], now[i], false);
+        let pick = { cost: mixed[i].students + costOf(), w: null };
+        for (const x of waysFor(mixed[i])) {
+          if (x.lack >= pick.cost) break;
+          put(mixed[i], x.w, true);
+          const cost = x.lack + costOf();
+          put(mixed[i], x.w, false);
+          if (cost < pick.cost) pick = { cost, w: x.w };
+        }
+        now[i] = pick.w;
+        put(mixed[i], pick.w, true);
+      }
+      const cost = costOf() + mixed.reduce((t, l, i) => t + lack(l, now[i] ? seatsOf(now[i]) : 0), 0);
+      if (cost < best.cost) best = { cost, rooms: [...now] };
+      if (cost >= last) break;
+      last = cost;
+    }
+    mixed.forEach((l, i) => put(l, now[i], false));
+  }
+  // then every other choice that could still be better, up to a limit that keeps the page quick
+  let tries = 0;
+  (function tryRooms(i, cost, picked) {
+    let bound = cost + costOf();                           // taking more rooms never helps the others
+    for (let k = i; k < mixed.length; k++) bound += lack(mixed[k], seatsOf(mixed[k].days.map((hrs) => openAt(hrs)[0])));
+    if (bound >= best.cost) return;
+    if (i === mixed.length) { best = { cost: bound, rooms: [...picked] }; return; }
+    for (const x of [...waysFor(mixed[i]), { w: null, lack: mixed[i].students }]) {
+      if (cost + x.lack >= best.cost || tries++ > TRY_LIMIT) break;
+      put(mixed[i], x.w, true);
+      tryRooms(i + 1, cost + x.lack, [...picked, x.w]);
+      put(mixed[i], x.w, false);
     }
   })(0, 0, []);
   const notPlaced = [];
-  const place = (l, room) => { if (room) { mark(room, l.slots, true); uses.push({ ...l, room: room.id }); } else notPlaced.push(l); };
+  const placed = [];                                       // { lecture, rooms: one for each of its days }
+  const place = (l, rooms) => {
+    if (!rooms || rooms.some((r) => !r)) { notPlaced.push(l); return; }
+    placed.push({ l, rooms });
+    rooms.forEach((r, d) => mark(r, l.days[d], true));
+    const where = l.days.map((hrs, d) => `${A.DAY_NAMES[Math.floor(hrs[0] / ROWS)]} in ${rooms[d].id}`).join(', ');
+    for (const room of new Set(rooms)) {
+      uses.push({ ...l, room: room.id, slots: l.days.filter((_, d) => rooms[d] === room).flat(), where: new Set(rooms).size > 1 ? where : '' });
+    }
+  };
   mixed.forEach((l, i) => place(l, best.rooms[i]));
-  for (const g of groups.values()) {
-    let rooms = bigRooms.filter((r) => isFree(r, g[0].slots));
-    g.forEach((l, i) => {                                  // the smallest room that leaves the group's total as low as it can be
-      const goal = noSeat(g.slice(i), rooms);
-      const room = [...rooms].reverse().find((r) => Math.max(0, l.students - r.seats) + noSeat(g.slice(i + 1), rooms.filter((x) => x !== r)) === goal);
-      rooms = rooms.filter((r) => r !== room);
-      place(l, room);
-    });
+  // the group's total as low as it can be; then as few room changes as possible; then the smallest rooms
+  function placeGroup(g) {
+    const goal = groupCost(g);
+    let found = null;
+    let steps = 0;
+    const go = (i, byDay, left, changes, picked) => {
+      if ((found && changes >= found.changes) || steps++ > 4000) return;
+      if (i === g.length) { found = { changes, picked: [...picked] }; return; }
+      const l = g[i];
+      const rest = g.slice(i + 1);
+      const next = (w) => {
+        const after = byDay.map((rooms, d) => rooms.filter((r) => r !== w?.[d]));
+        const own = lack(l, w ? seatsOf(w) : 0);
+        if (own + noSeat(rest, after) <= left) go(i + 1, after, left - own, changes + (w && w.some((r) => r !== w[0]) ? 1 : 0), [...picked, w]);
+      };
+      [...byDay[0]].reverse().filter((r) => byDay.every((rooms) => rooms.includes(r))).forEach((r) => next(byDay.map(() => r)));
+      if (byDay.length > 1) for (const a of [...byDay[0]].reverse()) for (const b of [...byDay[1]].reverse()) if (a !== b) next([a, b]);
+      next(null);
+    };
+    go(0, g[0].days.map(openAt), goal, 0, []);
+    g.forEach((l, i) => place(l, found.picked[i]));
   }
-  const short = uses.filter((u) => !u.kept && u.students > isBig.get(u.room).seats).sort((a, b) => (b.students - isBig.get(b.room).seats) - (a.students - isBig.get(a.room).seats));
+  for (const g of groups.values()) placeGroup(g);
+  const short = placed.map(({ l, rooms }) => ({ ...l, room: rooms.reduce((a, b) => (b.seats < a.seats ? b : a)).id })).filter((l) => l.students > isBig.get(l.room).seats)
+    .sort((a, b) => (b.students - isBig.get(b.room).seats) - (a.students - isBig.get(a.room).seats));
+  const moving = placed.filter(({ rooms }) => new Set(rooms).size > 1);
 
   // ---------- page ----------
   $('#program').innerHTML = Object.entries(PROGRAMS).filter(([p]) => window.ALGO_ASSIGNMENT[p])
@@ -142,7 +222,7 @@
       for (let d = 0; d < 5; d++) {
         const here = own.filter((s) => s.slots.includes(d * ROWS + r));
         const tip = `<b>${room.id} · ${A.DAY_NAMES[d]} ${A.rowStart(r)}–${A.rowEnd(r)}</b><br>`
-          + (here.length ? here.map((s) => `${esc(s.label)} · ${s.kept ? `stays as at SU${s.students ? `, quota ${s.students}` : ''}` : `${s.students} students`} · ${esc(s.name)}`).join('<br>') : 'Free');
+          + (here.length ? here.map((s) => `${esc(s.label)} · ${s.kept ? `stays as at SU${s.students ? `, quota ${s.students}` : ''}` : `${s.students} students${s.where ? ` · ${esc(s.where)}` : ''}`} · ${esc(s.name)}`).join('<br>') : 'Free');
         html += `<div class="wk-c ${here.length > 1 ? 'over' : here.length ? 'some' : isBreak(d, r) ? 'brk' : ''}" data-tip="${esc(tip)}">`
           + (isBreak(d, r) && !here.length ? '<span class="wk-brk">break</span>' : '') + here.map((s) => chip(s, room)).join('') + '</div>';
       }
@@ -153,14 +233,14 @@
     A.save('roomassign-view', state.view);
     $('#view').innerHTML = [['week', 'Week grid'], ['list', 'List']]
       .map(([id, label]) => `<button type="button" data-view="${id}" aria-pressed="${id === state.view}">${label}</button>`).join('');
-    const placed = LECTURES.length - notPlaced.length;
     $('#tiles').innerHTML = `
       <div class="tile"><b>${bigRooms.length}</b><span>big rooms (${LARGE}+ seats)</span></div>
       <div class="tile"><b>${LECTURES.length}</b><span>${PROG === 'combined' ? 'All programs\'' : NAME} lectures with ${LARGE}+ students (${SOURCE_NAME}${LEVEL === 'free' ? ', with area and free electives' : AREA_ON ? ', with area electives' : ''})</span></div>
-      <div class="tile"><b>${placed - short.length}</b><span>in a big room with a seat for everyone</span></div>
+      <div class="tile"><b>${placed.length - short.length}</b><span>in a big room with a seat for everyone</span></div>
       <div class="tile"><b>${short.length}</b><span>in a big room that is too small</span></div>
       <div class="tile"><b>${notPlaced.length}</b><span>no big room free</span></div>
-      <div class="tile" id="no-seat"><b>${best.cost}</b><span>students without a seat</span></div>`;
+      <div class="tile" id="no-seat"><b>${best.cost}</b><span>students without a seat</span></div>
+      <div class="tile"><b>${moving.length}</b><span>lectures in a different room on their other day</span></div>`;
     $('#missing').innerHTML = (notPlaced.length ? `<div class="ra-miss"><b>No big room free:</b><ul>${notPlaced.map((l) => `<li>${esc(l.label)} · ${l.students} students · ${esc(A.slotsLabel(l.slots))}</li>`).join('')}</ul></div>` : '')
       + (short.length ? `<div class="ra-miss"><b>Room too small:</b><ul>${short.map((l) => `<li>${esc(l.label)} · ${l.students} students in ${esc(l.room)} (${isBig.get(l.room).seats} seats) · ${esc(A.slotsLabel(l.slots))}</li>`).join('')}</ul></div>` : '');
     $('#rooms').innerHTML = bigRooms.map((room) => {
@@ -168,7 +248,7 @@
       const hours = own.reduce((h, s) => h + s.slots.length, 0);
       const cat = room.seats >= VERY_LARGE ? '<span class="br-cat vl">Very large</span>' : '<span class="br-cat l">Large</span>';
       const rows = own.map((s) => `<tr><td class="nowrap"><span class="yr-dot ${s.kept ? 'kept' : `y${s.year}`}"></span><b>${esc(s.label)}</b></td>
-          <td class="c-name cname">${esc(s.name)}</td><td class="num">${s.kept ? 'as at SU' : s.students}</td>
+          <td class="c-name cname">${esc(s.name)}${s.where ? ` <span class="small muted">${esc(s.where)}</span>` : ''}</td><td class="num">${s.kept ? 'as at SU' : s.students}</td>
           <td class="c-time small">${esc(A.slotsLabel(s.slots))}</td></tr>`).join('');
       return `<section class="card br-card">
         <div class="br-head"><h3 class="br-name">${esc(room.id)} <small>${room.seats} seats · ${esc(room.type)}</small></h3>${cat}
