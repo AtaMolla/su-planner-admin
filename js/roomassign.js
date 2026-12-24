@@ -17,6 +17,7 @@
   const GRID_ROWS = 11;                                      // 08:40 … 18:40
   const HOURS_PER_ROOM = 5 * GRID_ROWS - 2;                  // minus the Friday 12:40–14:30 break
   const data = window.COURSE_DATA;
+  const SPRING = window.SPRING;                              // springrooms.html: this page with spring data (js/spring-data.js)
   const PROGRAMS = { first: 'First year', ie: 'IE', cs: 'CS', combined: 'All programs' };
   for (const f of window.SU_PROGRAMS.faculties) for (const g of f.programs) if (!PROGRAMS[g.id]) PROGRAMS[g.id] = g.id.toUpperCase();   // the other programs
   const ask = new URLSearchParams(location.search).get('p');
@@ -28,7 +29,7 @@
   const askC = q.get('c') || A.remember('courses', 'core');
   const LEVEL = PROG !== 'first' && ['area', 'free'].includes(askC) && window.ALGO_ASSIGNMENT[`${PROG}_${askC}`] ? askC : 'core';
   const FIRST = PROG === 'first';                            // only the first-year courses
-  if (!FIRST) A.save('courses', LEVEL);
+  if (!FIRST && !SPRING) A.save('courses', LEVEL);
   const AREA_ON = LEVEL !== 'core';
   const KEY = AREA_ON ? `${PROG}_${LEVEL}` : PROG;
   // timetable: Gurobi's (default) or the Algorithm's; Algorithm if Gurobi has none for this choice yet
@@ -36,8 +37,8 @@
   const SOURCE = HAS_GUROBI && (q.get('t') || A.remember('rooms-source', 'gurobi')) !== 'algo' ? 'gurobi' : 'algo';
   if (HAS_GUROBI) A.save('rooms-source', SOURCE);
   // first-year courses: 'algo' = placed at their Algorithm times, 'su' = kept in SU's rooms at SU's hours
-  const FIRST_AT = FIRST || !window.ALGO_ASSIGNMENT.first ? 'algo' : (q.get('f') || A.remember('rooms-first', 'algo')) === 'su' ? 'su' : 'algo';
-  if (!FIRST) A.save('rooms-first', FIRST_AT);
+  const FIRST_AT = SPRING ? 'su' : FIRST || !window.ALGO_ASSIGNMENT.first ? 'algo' : (q.get('f') || A.remember('rooms-first', 'algo')) === 'su' ? 'su' : 'algo';
+  if (!FIRST && !SPRING) A.save('rooms-first', FIRST_AT);
   // each Combined timetable has its own first year, placed where that timetable leaves big rooms free (first_gurobi_area, ...); else the Algorithm's
   const FIRST_LIST = window.ALGO_ASSIGNMENT[`first${SOURCE === 'gurobi' ? '_gurobi' : ''}${AREA_ON ? `_${LEVEL}` : ''}`] || window.ALGO_ASSIGNMENT[`first${AREA_ON ? `_${LEVEL}` : ''}`];
   // Combined: every class in every room (worked out beforehand by room_model.py), or only the big lectures (worked out here)
@@ -45,7 +46,7 @@
   const ALL = ALL_DATA && (q.get('v') || A.remember('rooms-what', 'all')) !== 'big' ? ALL_DATA : null;
   if (ALL_DATA) A.save('rooms-what', ALL ? 'all' : 'big');
   const ALGO = SOURCE === 'gurobi' ? window.GUROBI_ASSIGNMENT[KEY].list : window.ALGO_ASSIGNMENT[KEY];
-  const SOURCE_NAME = SOURCE === 'gurobi' ? 'Gurobi' : 'Algorithm';
+  const SOURCE_NAME = SPRING ? 'our spring' : SOURCE === 'gurobi' ? 'Gurobi' : 'Algorithm';
     const yearOf = (code) => { const d = Number((String(code).match(/\d/) || ['1'])[0]); return d >= 5 ? 'g' : String(Math.max(1, d)); };
   const slots = (text) => text.split(',').map((x) => 'MTWRF'.indexOf(x[0]) * ROWS + Number(x.slice(1)) - 8);   // 'M9' = Mon 09:40
 
@@ -271,7 +272,8 @@
     .map(([c, l]) => `<a href="?p=${PROG}&c=${c}"${c === LEVEL ? ' aria-current="true"' : ''}>${l}</a>`).join('');
   $('#source').innerHTML = [['gurobi', 'Gurobi timetable'], ['algo', 'Algorithm timetable']]
     .map(([t, l]) => (t === 'gurobi' && !HAS_GUROBI ? `<span class="muted small">Gurobi: not run yet</span>` : `<a href="?p=${PROG}&c=${LEVEL}&t=${t}"${t === SOURCE ? ' aria-current="true"' : ''}>${l}</a>`)).join('');
-  $('#first').hidden = FIRST || !!ALL;                       // All classes: first year is always the Algorithm's
+  $('#source').hidden = !!SPRING;                            // spring has one timetable, with first year as at SU
+  $('#first').hidden = FIRST || !!ALL || !!SPRING;                       // All classes: first year is always the Algorithm's
   $('#first').innerHTML = FIRST ? '' : [['algo', 'First year: Algorithm'], ['su', 'First year: as at SU']]
     .map(([f, l]) => `<a href="?p=${PROG}&c=${LEVEL}&f=${f}"${f === FIRST_AT ? ' aria-current="true"' : ''}>${l}</a>`).join('');
   $('#what').hidden = !ALL_DATA;
@@ -294,7 +296,7 @@
         const here = own.filter((s) => s.slots.includes(d * ROWS + r));
         const tip = `<b>${room.id} · ${A.DAY_NAMES[d]} ${A.rowStart(r)}–${A.rowEnd(r)}</b><br>`
           + (here.length ? here.map((s) => `${esc(s.label)} · ${s.kept ? `stays as at SU${s.students ? `, quota ${s.students}` : ''}` : `${s.students} students${s.where ? ` · ${esc(s.where)}` : ''}`} · ${esc(s.name)}${s.byAll ? ` · ${esc(s.byAll)}` : ''}`).join('<br>') : 'Free');
-        html += `<div class="wk-c ${here.length > 1 ? 'over' : here.length ? 'some' : isBreak(d, r) ? 'brk' : ''}" data-tip="${esc(tip)}">`
+        html += `<div class="wk-c ${here.length > 1 && !(SPRING && here.every((s) => s.kept)) ? 'over' : here.length ? 'some' : isBreak(d, r) ? 'brk' : ''}" data-tip="${esc(tip)}">`
           + (isBreak(d, r) && !here.length ? '<span class="wk-brk">break</span>' : '') + here.map((s) => chip(s, room)).join('') + '</div>';
       }
     }
@@ -363,7 +365,7 @@
     const list = (rows, more) => rows.map((r) => `<li>${esc(label(r))} · ${r[3]} students${more(r)} · ${esc(A.slotsLabel(slots(r[4]).sort((a, b) => a - b)))}</li>`).join('');
     const box = (title, rows, more, open) => (rows.length ? `<details class="ra-miss"${open ? ' open' : ''}><summary><b>${title} (${rows.length})</b></summary><ul>${list(rows, more)}</ul></details>` : '');
     const labs = (r) => (r[7] ? `, needs ${esc(r[7].join(' or '))}` : '');
-    $('#tiles').innerHTML = [[ALL.rows.length, `classes: lectures, recitations and labs (${SOURCE_NAME}, and first year)`], [`${used.size} of ${seats.size}`, 'rooms used'],
+    $('#tiles').innerHTML = [[ALL.rows.length, `classes: lectures, recitations and labs (${SPRING ? 'first year as at SU, not counted' : `${SOURCE_NAME}, and first year`})`], [`${used.size} of ${seats.size}`, 'rooms used'],
       [ALL.rows.length - none.length - small.length, 'in a room with a seat for everyone'], [small.length, 'in a room that is too small'], [none.length, 'no room free'],
       [ALL.noSeat, `students without a seat${ALL.optimal ? ' (proven: no other rooms do better)' : ` (at least ${ALL.atLeast})`}`]]
       .map(([n, t]) => `<div class="tile"><b>${n}</b><span>${t}</span></div>`).join('');

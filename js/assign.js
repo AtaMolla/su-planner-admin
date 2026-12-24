@@ -13,6 +13,7 @@
   const TYPE = { R: 'Recitation', L: 'Lab', D: 'Discussion', N: 'Group' };
   const $ = (id) => document.getElementById(id);
   const SEMESTER = document.body.dataset.page === 'semester';
+  const SPRING = window.SPRING;                      // spring.html: this page with spring data (js/spring-data.js)
   // program: ?p=cs in the address, else the last one picked; the Assignment tab is IE only
   const PROGRAMS = { first: 'First year', ie: 'IE', cs: 'CS', combined: 'All programs' };   // first: first-year courses, the same for every program
   for (const f of window.SU_PROGRAMS.faculties) for (const g of f.programs) if (!PROGRAMS[g.id]) PROGRAMS[g.id] = g.id.toUpperCase();   // the other programs
@@ -23,11 +24,11 @@
   const askC = new URLSearchParams(location.search).get('c') || A.remember('courses', 'core');
   const LEVEL = SEMESTER && PROG !== 'first' && ['area', 'free'].includes(askC) && window.ALGO_ASSIGNMENT[`${PROG}_${askC}`] ? askC : 'core';
   const FIRST = PROG === 'first';
-  if (SEMESTER && !FIRST) A.save('courses', LEVEL);
+  if (SEMESTER && !FIRST && !SPRING) A.save('courses', LEVEL);
   const AREA_ON = LEVEL !== 'core';
   const FREE_ON = LEVEL === 'free';
   const KEY = AREA_ON ? `${PROG}_${LEVEL}` : PROG;
-  const DRAFT = KEY === 'ie' ? window.DRAFT_ASSIGNMENT.ie : null;      // our Gurobi draft: IE only, without area electives
+  const DRAFT = KEY === 'ie' && !SPRING ? window.DRAFT_ASSIGNMENT.ie : null;      // our Gurobi draft: IE only, without area electives
   const LIST = DRAFT || window.ALGO_ASSIGNMENT[KEY];
   const CODES = LIST.map((c) => c.code);
   const CORE = new Set(LIST.filter((c) => c.core).map((c) => c.code));     // every elective (core or area)
@@ -46,7 +47,7 @@
     const c = list.find((x) => x.code === code) || { lec: {} };
     return [code, {
       lec: Object.entries(c.lec).map(([sec, t]) => ({ sec, hrs: slots(t) })),
-      grp: (c.grp || []).map((t, i, all) => ({ type: c.type, sec: all.length > 1 ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i] : '', hrs: slots(t) })),
+      grp: [[c.type, c.grp], ['L', c.labs]].flatMap(([type, times]) => (times || []).map((t, i, all) => ({ type, sec: all.length > 1 ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i] : '', hrs: slots(t) }))),      // labs: only spring has courses with both
     }];
   }));
   const draft = DRAFT && fromList(DRAFT);
@@ -88,7 +89,7 @@
   const GUROBI = SEMESTER && window.GUROBI_ASSIGNMENT?.[KEY];       // gurobi_model.py: the Algorithm's rules solved exactly
   const TABLES = SEMESTER ? { su: fromSU(), ...(draft ? { draft } : {}), algo: fromList(window.ALGO_ASSIGNMENT[KEY]), ...(GUROBI ? { gurobi: fromList(GUROBI.list) } : {}) } : { draft, now: fromPlans() };
   const BASE = SEMESTER ? 'su' : 'now';
-  const VIEWS = (SEMESTER ? [['su', 'SU this semester'], ['draft', 'Old Gurobi draft (older rules)'], ['algo', 'Algorithm'], ['gurobi', 'Gurobi']] : [['draft', 'Draft'], ['now', 'Block plans today']]).filter(([v]) => TABLES[v]);
+  const VIEWS = (SEMESTER ? [['su', 'SU this semester'], ['draft', 'Old Gurobi draft (older rules)'], ['algo', SPRING ? SPRING.name : 'Algorithm'], ['gurobi', 'Gurobi']] : [['draft', 'Draft'], ['now', 'Block plans today']]).filter(([v]) => TABLES[v]);
   const NEW = VIEWS.map((v) => v[0]).filter((v) => v !== BASE);     // the timetables compared with BASE
 
   // Demand: students in each course this semester (data/enrolment.js). Courses that aren't open have none and are left out.
@@ -106,8 +107,9 @@
   // Worked out for each program on its own courses (Combined: IE and CS each, then put together).
   // Courses that must be done before a course. Of an "A or B" prerequisite only what every option needs
   // counts (CS 306 needs CS 204 or DSA 201, so a student with DSA 201 can take CS 204 and CS 306 together).
-  function model(codes) {
-    const onChart = (group) => { const here = group.filter((p) => codes.includes(p)); return here.length ? here : group; };
+  function model(codes, id) {
+    const pool = SPRING ? SPRING.pools[id] : codes;
+    const onChart = (group) => { const here = group.filter((p) => pool.includes(p)); return here.length ? here : group; };
     function needs(code, path = []) {
       const out = new Set();
       if (path.includes(code)) return out;
@@ -119,11 +121,11 @@
     }
     // First term a course can be taken, as on the Flowchart: 2 = Year 2 Fall ... 7 = Year 4 Spring
     function firstTerm(code) {
-      if (!codes.includes(code)) return 1;
+      if (!pool.includes(code)) return 1;
       if (code === 'ENS 491') return 6;
       return Math.max(2, ...SUPlan.prereqOf(code).map((g) => Math.min(...onChart(g).map(firstTerm)) + 1));
     }
-    const yearOf = new Map(codes.map((c) => [c, FIRST ? 1 : Math.floor(firstTerm(c) / 2) + 1]));
+    const yearOf = new Map(codes.map((c) => [c, FIRST ? 1 : Math.min(SPRING ? 4 : 99, Math.floor(firstTerm(c) / 2) + 1)]));
     const before = new Map(codes.map((c) => [c, needs(c)]));
     return { codes, yearOf, before, together: (a, b) => !before.get(a).has(b) && !before.get(b).has(a) };
   }
@@ -132,9 +134,9 @@
   // each program: its courses and its core electives
   // Combined: every program (IE's courses from the draft's list, as on IE's own page)
   const MEMBERS = COMBINED ? Object.keys(PROGRAMS).filter((p) => p !== 'combined' && p !== 'first' && window.ALGO_ASSIGNMENT[p])
-    .map((p) => [p === 'ie' && !AREA_ON ? window.DRAFT_ASSIGNMENT.ie : window.ALGO_ASSIGNMENT[AREA_ON ? `${p}_${LEVEL}` : p], PROGRAMS[p]]).map(([list, name]) => ({ name, ...model(listCodes(list)), core: new Set(list.filter((c) => c.core).map((c) => c.code)) }))
-    : [{ name: PROGRAMS[PROG], ...model(CODES), core: CORE }];
-  const ALL = COMBINED ? model(CODES) : MEMBERS[0];
+    .map((p) => [p === 'ie' && !AREA_ON && !SPRING ? window.DRAFT_ASSIGNMENT.ie : window.ALGO_ASSIGNMENT[AREA_ON ? `${p}_${LEVEL}` : p], PROGRAMS[p], p]).map(([list, name, p]) => ({ name, ...model(listCodes(list), p), core: new Set(list.filter((c) => c.core).map((c) => c.code)) }))
+    : [{ name: PROGRAMS[PROG], ...model(CODES, PROG), core: CORE }];
+  const ALL = COMBINED ? model(CODES, 'combined') : MEMBERS[0];
   const yearOf = new Map(CODES.map((c) => [c, Math.min(...MEMBERS.filter((m) => m.codes.includes(c)).map((m) => m.yearOf.get(c)))]));   // Combined: the lower year
   const YEARS = FIRST ? [1] : [2, 3, 4];
   const before = ALL.before;
@@ -230,6 +232,7 @@
     const cell = (r) => `<td${r.clashes.length ? ` title="${esc(r.clashes.join(', '))}"` : ''}>${r.clashes.length}</td><td>${num(r.score)}</td>`;
     $('tiles').innerHTML = [[NAME.su, num(su.total)], ...ours.map((o) => [NAME[o.t], num(o.total) + lower(o.total)])]
       .map(([l, v]) => `<div class="tile"><b>${v}</b><span>${esc(l)}</span></div>`).join('');
+    if (SPRING) $('gurobi-note').innerHTML = SPRING.note;
     if (GUROBI) {
       const t = GUROBI.minutes < 1 ? `${Math.max(1, Math.round(GUROBI.minutes * 60))} s` : `${Math.round(GUROBI.minutes)} min`;
       $('gurobi-note').innerHTML = GUROBI.optimal
@@ -283,6 +286,9 @@
     const firstList = COMBINED && state.table !== 'su' && (window.ALGO_ASSIGNMENT[firstKey] || window.ALGO_ASSIGNMENT[`first${AREA_ON ? `_${LEVEL}` : ''}`]);
     if (firstList) for (const c of firstList) for (const [sec, t] of Object.entries(c.lec)) toCheck.push({ code: c.code, sec, hrs: slots(t).map((h) => Math.floor(h / ROWS) * 100 + (h % ROWS)) });
     const r = T.check(toCheck, COMBINED);
+    const along = SPRING && state.table !== 'su' ? r.others.filter((x) => SPRING.joint[x.a.code] || SPRING.joint[x.b.code]) : [];
+    r.others = r.others.filter((x) => !along.includes(x));
+    const pairs = [...new Set(along.map((x) => { const c = SPRING.joint[x.a.code] ? x.a.code : x.b.code; return `${x.name} (${SPRING.joint[c]} and ${c})`; }))];
     const when = (hrs) => A.slotsLabel([...hrs].sort((a, b) => a - b).map((h) => Math.floor(h / 100) * A.ROWS + (h % 100)));
     const cls = (l) => `${l.code}${l.sec ? ` ${l.sec}` : ''}`;
     const list = (rows) => `<ul>${rows.map((x) => `<li><b>${esc(x.name)}</b>: ${esc(cls(x.a))} and ${esc(cls(x.b))} · ${esc(when(x.hrs))}</li>`).join('')}</ul>`;
@@ -292,7 +298,8 @@
       + (r.twice.length ? list(r.twice) : '')
       + box("Meets a course that is not in our timetable", "The same main instructor also has this other course (mostly graduate), which stays at SU's own hours: it would have to move too.", r.others)
       + box('Co-instructors to check by hand', "At least one of the two courses is taught by several people. SU doesn't say who comes to which lecture, so this may be fine.", r.shared)
-      + (alike.length ? `<details><summary>Left out, because SU does the same now (${alike.length})</summary><p class="small muted">One class with two codes, or a course's coordinator listed for all its sections: ${esc(alike.join('; '))}.</p></details>` : '');
+      + (alike.length ? `<details><summary>Left out, because SU does the same now (${alike.length})</summary><p class="small muted">One class with two codes, or a course's coordinator listed for all its sections: ${esc(alike.join('; '))}.</p></details>` : '')
+      + (pairs.length ? `<details><summary>Left out, because it moves with ours (${pairs.length})</summary><p class="small muted">One class with two codes: ${esc(pairs.join('; '))}.</p></details>` : '');
   }
   function renderStudent() {
     $('pick').innerHTML = YEARS.map((y) => `<fieldset class="as-pick"><legend>Year ${y}</legend>${SHOWN.filter((c) => yearOf.get(c) === y).map((c) => `<label class="check"><input type="checkbox" value="${esc(c)}"${state.pick.has(c) ? ' checked' : ''}> ${chip(c, '', '')}</label>`).join('')}</fieldset>`).join('');
@@ -319,7 +326,7 @@
     const which = FREE_ON ? 'required courses and core, area and free electives' : AREA_ON ? 'required courses, core electives and area electives' : 'required courses and core electives';
     $('courses').hidden = FIRST;
     $('prog-name').textContent = FIRST ? 'First-year' : COMBINED ? 'Combined schedules, all programs\'' : PROGRAMS[PROG];
-    $('prog-lead').textContent = FIRST
+    $('prog-lead').textContent = SPRING ? SPRING.lead(PROGRAMS[PROG], COMBINED) : FIRST
       ? "SU's own Fall 2026-2027 times for the first-year courses (100-level and lower, the same for every program), scored against the Algorithm timetable (classes placed one by one in rounds, no solver). PHYS 113 is not here: it is in the programs' own timetables. 2-hour lectures take the 2-hour day of a block; recitations are on Friday, Tuesday or Thursday, because a first-year student has four of them; big lectures go to hours when the other years (Combined Algorithm timetable) leave a big enough room free."
       : COMBINED
       ? `All ${MEMBERS.length} programs' ${which} in one timetable: SU's own Fall 2026-2027 times against the Algorithm timetable (classes placed one by one in rounds, no solver) and Gurobi. Both follow the same rules; a lab that needs a special room (such as FENS G049/G050) may use another day when that room is taken on Friday. A course is required if any program requires it (CS 300: IE core elective, CS required) and is placed early${AREA_ON ? '; an area (free) elective is one only if it is an area or free (only free) elective in every program that has it, and is placed last' : ''}. A pair counts if it counts in some program. Each program's own timetable is not changed. Only courses open this semester are here.`
@@ -331,7 +338,7 @@
     if (SEMESTER) {
       renderObjective(); renderTeachers();
       const noCount = CODES.filter((c) => !SHOWN.includes(c));
-      $('enrol-note').textContent = `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date}${window.ENROLMENT.added ? ` (sections read later: ${[...new Set(Object.values(window.ENROLMENT.added))].join(', ')})` : ''} (SU's class search), from all programs${FIRST ? '' : `, not only ${PROGRAMS[PROG]}`}. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. ${DRAFT ? 'The draft has' : 'The Algorithm timetable has'} SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses)${DRAFT || FIRST ? '' : `; courses IE also has use the same sections and groups as in IE${PROG === 'cs' || COMBINED ? '' : ' (then those CS has, as in CS)'}`}.${COMBINED ? ' Combined: years and pairs are worked out in each program on its own; a course shows in its lowest year; "Required" = required in some program, "Core electives" = core in every program that has it. Sections: IE\'s, then CS\'s, for courses they have.' : ''}`;
+      $('enrol-note').textContent = SPRING ? SPRING.students : `Students = everyone enrolled in the course's lectures on ${window.ENROLMENT.date}${window.ENROLMENT.added ? ` (sections read later: ${[...new Set(Object.values(window.ENROLMENT.added))].join(', ')})` : ''} (SU's class search), from all programs${FIRST ? '' : `, not only ${PROGRAMS[PROG]}`}. Only clashes between courses of the same year count. SU doesn't say which courses a student wants together, so every pair counts the same apart from the number of students.${noCount.length ? ` ${noCount.join(', ')}: no students in the class search, so left out.` : ''} Assumes a student may pick any recitation or lab group. ${DRAFT ? 'The draft has' : 'The Algorithm timetable has'} SU's lecture sections, and one recitation or lab group for each different time (SU runs several at once in big courses)${DRAFT || FIRST ? '' : `; courses IE also has use the same sections and groups as in IE${PROG === 'cs' || COMBINED ? '' : ' (then those CS has, as in CS)'}`}.${COMBINED ? ' Combined: years and pairs are worked out in each program on its own; a course shows in its lowest year; "Required" = required in some program, "Core electives" = core in every program that has it. Sections: IE\'s, then CS\'s, for courses they have.' : ''}`;
     }
   }
   $('view').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) { state.table = b.dataset.v; render(); $('view').querySelector(`[data-v="${state.table}"]`).focus(); } });

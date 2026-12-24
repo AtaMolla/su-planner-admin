@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SU Planner Admin – Spring timetable</title>
-  <meta name="description" content="A Spring 2026-27 timetable for every program's required courses and core electives, next to SU's own times.">
-  <link rel="stylesheet" href="css/admin.css?v=202612241953">
-  <link rel="stylesheet" href="css/assign.css?v=202612241953">
+  <title>SU Planner Admin – Spring semester</title>
+  <meta name="description" content="Our Spring 2026-27 timetable for every program, next to SU's own times, scored by clashes and number of students.">
+  <link rel="stylesheet" href="css/admin.css?v=202612242021">
+  <link rel="stylesheet" href="css/assign.css?v=202612242021">
 </head>
-<body data-page="spring">
+<body data-page="semester">
   <header class="topbar">
     <h1 class="brand"><a href="bigrooms.html">SU<span class="bp"> Planner</span> <small>Admin</small></a></h1>
     <nav class="page-tabs" aria-label="Pages">
@@ -23,35 +23,49 @@
 
   <main>
     <section class="page-head">
-      <h2>Spring 2026-27: <span id="prog-name">all programs'</span> courses</h2>
+      <h2>Spring semester: <span id="prog-name">IE</span> courses at SU</h2>
       <div class="seg" role="group" aria-label="Semester"><a href="semester.html">Fall 2026-27</a><a href="spring.html" aria-current="true">Spring 2026-27</a></div>
       <div id="program" class="seg" role="group" aria-label="Program"></div>
-      <p>One timetable for the required courses and core electives of all 12 programs, next to SU's own spring times. Same rules as the Fall timetables.
-        First-year courses, HUM 201/202 and SPS 303 keep SU's times. Area electives, free electives and graduate courses are not placed. <a href="springrooms.html">See the rooms</a>.</p>
+      <div id="courses" class="seg" role="group" aria-label="Courses"></div>
+      <p id="prog-lead">SU's own Fall 2026-2027 times for IE's required courses and core electives, scored against our old Gurobi draft, the Algorithm timetable and Gurobi (classes placed one by one in rounds, no solver). Only courses open this semester are here.</p>
     </section>
     <div id="tiles" class="tiles"></div>
-    <p id="proof" class="small"></p>
-    <p><b>Score = students in both courses, added up over every pair that clashes.</b> Lower is better; 0 means no clashes.</p>
-    <p class="small muted">A clash is two courses of the same year that a student could take in the same term but can't, because every choice of sections meets.</p>
-    <details><summary id="pairs-title">Clashes left</summary><div id="pairs"></div></details>
-    <details><summary id="seats-title">Classes bigger than their room</summary><div id="seats"></div></details>
+    <p id="gurobi-note" class="small"></p>
+    <p><b>Score = sum over courses of (students in the course × its clashes).</b> Lower is better; 0 means no clashes.</p>
+    <p class="small muted">A clash is a course of the same year that a student could take in the same term but can't, because every choice of sections meets.
+      Point at a number of clashes to see which courses.</p>
+    <details open><summary>Score of every course</summary><div id="objective"></div></details>
     <h3 class="as-h">The week</h3>
     <div class="controls">
       <div id="view" class="seg" role="group" aria-label="Timetable"></div>
       <label class="check"><input type="checkbox" id="earlier"> Show courses of earlier years in each week</label>
       <label class="check"><input type="checkbox" id="who" checked> Show instructors</label>
     </div>
-    <p class="small muted">Dark = required, light = core elective; students in brackets. Point at a class to light up the whole course. Recitations and labs: one entry for each different time, often with several groups at once.</p>
+    <p class="small muted">Dark = required, light = core elective, white = area elective, grey = free elective. Point at a class to light up the whole course.
+      Under a lecture: its main instructor at SU this spring; +2 = two more teach it. Recitations and labs have none, because SU lists the course's instructor for them, not the assistant.</p>
     <div id="years"></div>
-    <p class="note" id="students-note"></p>
+    <h3 class="as-h">Does an instructor teach two lectures at the same time?</h3>
+    <div id="teachers"></div>
+    <h3 class="as-h">Try a student</h3>
+    <p class="small muted">Tick courses to see whether they fit in one week.</p>
+    <div id="pick"></div>
+    <p id="answer" aria-live="polite"></p>
+    <div id="student"></div>
+    <h3 class="as-h">Clashing pairs, without the number of students</h3>
+    <div id="score"></div>
+    <details><summary>Which pairs always meet</summary><div id="bad" class="small"></div></details>
+    <p class="note" id="enrol-note"></p>
   </main>
 
-  <script src="data/courses.js?v=202612241953"></script>
-  <script src="data/requirements.js?v=202612241953"></script>
-  <script src="data/spring-timetable.js?v=202612241953"></script>
-  <script src="js/programs.js?v=202612241953"></script>
-  <script src="js/shared.js?v=202612241953"></script>
-  <script src="js/common.js?v=202612241953"></script>
-  <script src="js/spring.js?v=202612241953"></script>
+  <script src="data/schedule-202602.js?v=202612242021"></script>
+  <script src="data/requirements.js?v=202612242021"></script>
+  <script src="data/spring-timetable.js?v=202612242021"></script>
+  <script src="js/spring-data.js?v=202612242021"></script>
+  <script src="js/programs.js?v=202612242021"></script>
+  <script src="js/shared.js?v=202612242021"></script>
+  <script src="js/common.js?v=202612242021"></script>
+  <script src="js/instructors.js?v=202612242021"></script>
+  <script src="js/plan-core.js?v=202612242021"></script>
+  <script src="js/assign.js?v=202612242021"></script>
 </body>
 </html>
