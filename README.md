@@ -101,6 +101,7 @@ Copied from SU Planner, which has the scripts that read them from SU's public pa
 - Our Spring 2026-27 timetable for every program's required courses and core electives, next to SU's own
   spring times; opened with the Fall / Spring switch on This semester. `?p=ie` shows one program's part of it.
 - `data/spring-timetable.js` is written by `spring_to_site.py` in `ie312-class-scheduling`; the page counts the clashes itself.
+- `springrooms.html`: its rooms, opened with the Fall / Spring switch on Room assignment (rooms from `room_model.py spring`).
 - Students are last spring's numbers, because registration is not open yet. Not proven to be the best timetable.
 
 ### Big rooms (`bigrooms.html`)

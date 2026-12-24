@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SU Planner Admin – Spring room assignment</title>
+  <meta name="description" content="A room for every class of our Spring 2026-27 timetable.">
+  <link rel="stylesheet" href="css/admin.css?v=202612241953">
+  <link rel="stylesheet" href="css/bigrooms.css?v=202612241953">
+  <style>.ra-miss { margin: 0 0 14px; padding: 10px 14px; border: 1px solid #f0c36d; border-radius: 10px; background: #fff8e1; } .ra-miss ul { margin: 6px 0 0; padding-left: 20px; }</style>
+</head>
+<body data-page="roomassign">
+  <header class="topbar">
+    <h1 class="brand"><a href="bigrooms.html">SU<span class="bp"> Planner</span> <small>Admin</small></a></h1>
+    <nav class="page-tabs" aria-label="Pages">
+      <a href="bigrooms.html"><span class="long">Big rooms</span><span class="short">Big rooms</span></a>
+      <a href="flow.html"><span class="long">Flowchart</span><span class="short">Flow</span></a>
+      <a href="semester.html"><span class="long">This semester</span><span class="short">Semester</span></a>
+      <a href="roomassign.html" aria-current="page"><span class="long">Room assignment</span><span class="short">Rooms</span></a>
+      <a href="others.html"><span class="long">Others</span><span class="short">Others</span></a>
+    </nav>
+    <a class="student-link" href="https://atamolla.github.io/su-planner/">Student site ↗</a>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h2>Room assignment, spring: <span id="prog-name">all programs</span></h2>
+      <div class="seg" role="group" aria-label="Semester"><a href="roomassign.html">Fall 2026-27</a><a href="springrooms.html" aria-current="true">Spring 2026-27</a></div>
+      <div id="program" class="seg" role="group" aria-label="Program"></div>
+      <p>A room for every lecture, recitation and lab of our <a href="spring.html">Spring 2026-27 timetable</a>. Gurobi picks the rooms so that the fewest students are left without a seat.
+        <span id="faded" hidden>Only the rooms this program's courses use; the other classes in them are faded.</span></p>
+    </section>
+    <div id="tiles" class="tiles"></div>
+    <div class="controls">
+      <div id="view" class="seg" role="group" aria-label="View"></div>
+      <div id="building" class="seg" style="flex-wrap:wrap" role="group" aria-label="Rooms"></div>
+      <input type="search" id="find" placeholder="Find a course, room or instructor" aria-label="Find a course, room or instructor">
+    </div>
+    <div id="missing"></div>
+    <div id="rooms"></div>
+    <p class="note">Required courses and core electives only. Area electives, free electives and graduate courses are left out, although they use rooms too. Chip colour = course year; dashed outline = more students than seats;
+      grey = first-year courses, HUM 201, HUM 202 and SPS 303, kept in SU's own rooms and hours. Recitations and labs: as many parallel groups as SU has. A class that SU holds in a lab may only use the labs SU uses for it.
+      Students: last spring's numbers, because registration for Spring 2026-27 is not open yet; a group has the course's students divided over its groups. A lecture may be in a different room on its other day, when that seats more students.</p>
+  </main>
+
+  <script src="data/courses.js?v=202612241953"></script>
+  <script src="data/requirements.js?v=202612241953"></script>
+  <script src="data/rooms.js?v=202612241953"></script>
+  <script src="data/spring-timetable.js?v=202612241953"></script>
+  <script src="js/programs.js?v=202612241953"></script>
+  <script src="js/shared.js?v=202612241953"></script>
+  <script src="js/common.js?v=202612241953"></script>
+  <script src="js/springrooms.js?v=202612241953"></script>
+</body>
+</html>
