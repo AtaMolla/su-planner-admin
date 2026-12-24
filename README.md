@@ -96,6 +96,13 @@ Copied from SU Planner, which has the scripts that read them from SU's public pa
 - Class list: the moved classes with SU time, model time and the rule their SU time breaks; or every
   class, with a search box.
 
+### Spring timetable (`spring.html`)
+
+- Our Spring 2026-27 timetable for every program's required courses and core electives, next to SU's own
+  spring times; opened with the Fall / Spring switch on This semester. `?p=ie` shows one program's part of it.
+- `data/spring-timetable.js` is written by `spring_to_site.py` in `ie312-class-scheduling`; the page counts the clashes itself.
+- Students are last spring's numbers, because registration is not open yet. Not proven to be the best timetable.
+
 ### Big rooms (`bigrooms.html`)
 
 - The Large (81–150 seats) and Very large (151+) teaching rooms, biggest first; rooms with the same

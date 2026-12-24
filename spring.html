@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SU Planner Admin – Spring timetable</title>
+  <meta name="description" content="A Spring 2026-27 timetable for every program's required courses and core electives, next to SU's own times.">
+  <link rel="stylesheet" href="css/admin.css?v=202612241949">
+  <link rel="stylesheet" href="css/assign.css?v=202612241949">
+</head>
+<body data-page="spring">
+  <header class="topbar">
+    <h1 class="brand"><a href="bigrooms.html">SU<span class="bp"> Planner</span> <small>Admin</small></a></h1>
+    <nav class="page-tabs" aria-label="Pages">
+      <a href="bigrooms.html"><span class="long">Big rooms</span><span class="short">Big rooms</span></a>
+      <a href="flow.html"><span class="long">Flowchart</span><span class="short">Flow</span></a>
+      <a href="semester.html" aria-current="page"><span class="long">This semester</span><span class="short">Semester</span></a>
+      <a href="roomassign.html"><span class="long">Room assignment</span><span class="short">Rooms</span></a>
+      <a href="others.html"><span class="long">Others</span><span class="short">Others</span></a>
+    </nav>
+    <a class="student-link" href="https://atamolla.github.io/su-planner/">Student site ↗</a>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h2>Spring 2026-27: <span id="prog-name">all programs'</span> courses</h2>
+      <div class="seg" role="group" aria-label="Semester"><a href="semester.html">Fall 2026-27</a><a href="spring.html" aria-current="true">Spring 2026-27</a></div>
+      <div id="program" class="seg" role="group" aria-label="Program"></div>
+      <p>One timetable for the required courses and core electives of all 12 programs, next to SU's own spring times. Same rules as the Fall timetables.
+        First-year courses, HUM 201/202 and SPS 303 keep SU's times. Area electives, free electives and graduate courses are not placed.</p>
+    </section>
+    <div id="tiles" class="tiles"></div>
+    <p id="proof" class="small"></p>
+    <p><b>Score = students in both courses, added up over every pair that clashes.</b> Lower is better; 0 means no clashes.</p>
+    <p class="small muted">A clash is two courses of the same year that a student could take in the same term but can't, because every choice of sections meets.</p>
+    <details><summary id="pairs-title">Clashes left</summary><div id="pairs"></div></details>
+    <details><summary id="seats-title">Classes bigger than their room</summary><div id="seats"></div></details>
+    <h3 class="as-h">The week</h3>
+    <div class="controls">
+      <div id="view" class="seg" role="group" aria-label="Timetable"></div>
+      <label class="check"><input type="checkbox" id="earlier"> Show courses of earlier years in each week</label>
+      <label class="check"><input type="checkbox" id="who" checked> Show instructors</label>
+    </div>
+    <p class="small muted">Dark = required, light = core elective; students in brackets. Point at a class to light up the whole course. Recitations and labs: one entry for each different time, often with several groups at once.</p>
+    <div id="years"></div>
+    <p class="note" id="students-note"></p>
+  </main>
+
+  <script src="data/courses.js?v=202612241949"></script>
+  <script src="data/requirements.js?v=202612241949"></script>
+  <script src="data/spring-timetable.js?v=202612241949"></script>
+  <script src="js/programs.js?v=202612241949"></script>
+  <script src="js/shared.js?v=202612241949"></script>
+  <script src="js/common.js?v=202612241949"></script>
+  <script src="js/spring.js?v=202612241949"></script>
+</body>
+</html>
