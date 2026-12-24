@@ -367,7 +367,7 @@
       [ALL.rows.length - none.length - small.length, 'in a room with a seat for everyone'], [small.length, 'in a room that is too small'], [none.length, 'no room free'],
       [ALL.noSeat, `students without a seat${ALL.optimal ? ' (proven: no other rooms do better)' : ` (at least ${ALL.atLeast})`}`]]
       .map(([n, t]) => `<div class="tile"><b>${n}</b><span>${t}</span></div>`).join('');
-    $('#missing').innerHTML = box(`No room free${SOURCE === 'gurobi' ? ': the Gurobi timetable has every lab on Friday, the Algorithm also uses other days' : ''}`, none, labs, true) + box('Room too small', small, (r) => ` in ${esc([...new Set(r[5])].join(' and '))} (${cap(r)} seats)`, false)
+    $('#missing').innerHTML = box(`No room free`, none, labs, true) + box('Room too small', small, (r) => ` in ${esc([...new Set(r[5])].join(' and '))} (${cap(r)} seats)`, false)
       + box('SU gives these no room, so they are left out', ALL.none, () => '', false);
     const buildings = ['FASS', 'FENS', 'SBS', 'UC', ...(ALL.extra.length ? ['Other'] : [])];
     const view = { building: A.remember('rooms-building', 'FASS'), find: '' };
